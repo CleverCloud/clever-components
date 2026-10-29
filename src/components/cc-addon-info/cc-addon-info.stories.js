@@ -3,6 +3,7 @@ import {
   azimuttInfo,
   cellarInfo,
   elasticInfo,
+  fsBucketInfo,
   jenkinsInfo,
   keycloakInfo,
   kubernetesInfo,
@@ -459,6 +460,34 @@ export const pulsar = makeStory(conf, {
       docLink: {
         text: i18n('cc-addon-info.doc-link.pulsar'),
         href: getDocUrl('/addons/pulsar'),
+      },
+    },
+  ],
+});
+
+export const FSBucket = makeStory(conf, {
+  /** @type {Partial<CcAddonInfo>[]} */
+  items: [
+    {
+      /** @type {AddonInfoStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...fsBucketInfo,
+      },
+      docLink: {
+        text: i18n('cc-addon-info.doc-link.fs-bucket'),
+        href: getDocUrl('/addons/fs-bucket'),
+      },
+    },
+    {
+      /** @type {AddonInfoStateLoading} */
+      state: {
+        type: 'loading',
+        ...fsBucketInfo,
+      },
+      docLink: {
+        text: i18n('cc-addon-info.doc-link.fs-bucket'),
+        href: getDocUrl('/addons/fs-bucket'),
       },
     },
   ],
