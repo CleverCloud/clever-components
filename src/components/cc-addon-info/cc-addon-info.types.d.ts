@@ -25,7 +25,6 @@ export interface AddonInfoStateBaseProperties {
   specifications?: Array<FormattedFeature>;
   encryption?: boolean;
   creationDate?: string | number;
-  role?: string;
   openGrafanaLink?: string;
   openScalabilityLink?: string;
   linkedServices?: Array<LinkedService>;
@@ -41,6 +40,7 @@ export interface AddonInfoStateBaseProperties {
   usedSpaces?: {
     size: number;
   };
+  replicationRole?: string;
 }
 
 export type AddonVersionState =

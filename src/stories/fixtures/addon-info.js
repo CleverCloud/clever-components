@@ -351,7 +351,7 @@ export const postgresqlInfo = {
   ],
   encryption: true,
   creationDate: '2025-06-15T10:30:00Z',
-  role: 'Primary',
+  replicationRole: 'Primary',
 }
 
 /** @type {AddonInfoStateBaseProperties} */
