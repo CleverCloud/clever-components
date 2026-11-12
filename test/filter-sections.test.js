@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { filterSections, matchesFilterQuery, parseFilterQuery } from '../src/lib/filter-sections.js';
 
 const SECTIONS = [

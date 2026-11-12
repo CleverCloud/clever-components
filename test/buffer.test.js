@@ -1,5 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
-import * as hanbi from 'hanbi';
+import { describe, expect, it, vi } from 'vitest';
 import { Buffer } from '../src/lib/buffer.js';
 import { sleep } from '../src/lib/utils.js';
 
@@ -10,30 +9,30 @@ describe('Buffer', () => {
 
   describe('flush() method', () => {
     it('should not call flush callback when nothing in buffer', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
 
       buffer.flush();
 
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('should call flush callback even if flush condition is not met', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
       buffer.add(1);
 
       buffer.flush();
 
-      expect(spy.callCount).to.equal(1);
-      expect(spy.getCall(0).args[0]).to.eql([1]);
+      expect(spy.mock.calls.length).to.equal(1);
+      expect(spy.mock.calls[0][0]).to.eql([1]);
     });
   });
 
   describe('clear() method', () => {
     it('should clear the buffer', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
       buffer.add(1);
 
       buffer.clear();
@@ -44,16 +43,16 @@ describe('Buffer', () => {
 
   describe('length getter', () => {
     it('should return 0 after creating buffer', () => {
-      const spy = hanbi.spy();
+      const spy = vi.fn();
 
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const buffer = new Buffer(spy, { length: 2 });
 
       expect(buffer.length).to.equal(0);
     });
 
     it('should return 1 after adding an item to buffer', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
 
       buffer.add(1);
 
@@ -61,8 +60,8 @@ describe('Buffer', () => {
     });
 
     it('should return 0 after calling the clear() method', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
       buffer.add(1);
 
       buffer.clear();
@@ -81,23 +80,23 @@ describe('Buffer', () => {
     });
 
     it('should not flush when max length is not reached', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
 
       buffer.add(1);
 
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('should flush when max length is reached', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { length: 2 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { length: 2 });
 
       buffer.add(1);
       buffer.add(2);
 
-      expect(spy.callCount).to.equal(1);
-      expect(spy.getCall(0).args[0]).to.eql([1, 2]);
+      expect(spy.mock.calls.length).to.equal(1);
+      expect(spy.mock.calls[0][0]).to.eql([1, 2]);
     });
   });
 
@@ -111,27 +110,27 @@ describe('Buffer', () => {
     });
 
     it('should not flush when timeout is not reached', () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { timeout: 100 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { timeout: 100 });
 
       buffer.add(1);
       buffer.add(2);
       buffer.add(3);
 
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('should flush when timeout is reached', async () => {
-      const spy = hanbi.spy();
-      const buffer = new Buffer(spy.handler, { timeout: 100 });
+      const spy = vi.fn();
+      const buffer = new Buffer(spy, { timeout: 100 });
 
       buffer.add(1);
       buffer.add(2);
       buffer.add(3);
       await sleep(100);
 
-      expect(spy.callCount).to.equal(1);
-      expect(spy.getCall(0).args[0]).to.eql([1, 2, 3]);
+      expect(spy.mock.calls.length).to.equal(1);
+      expect(spy.mock.calls[0][0]).to.eql([1, 2, 3]);
     });
   });
 });

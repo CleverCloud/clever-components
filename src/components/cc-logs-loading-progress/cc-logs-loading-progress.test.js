@@ -1,6 +1,9 @@
-import { elementUpdated, expect, fixture } from '@open-wc/testing';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
+import { fixture } from '../../../vitest/lit-fixture.js';
 import { CcLogsLoadingPauseEvent, CcLogsLoadingResumeEvent } from './cc-logs-loading-progress.events.js';
 import './cc-logs-loading-progress.js';
 
@@ -27,9 +30,9 @@ function getPlayPauseButton(element) {
  */
 async function clickPlayPauseButton(element) {
   const button = getPlayPauseButton(element);
-  await elementUpdated(button);
+  await button.updateComplete;
   // `cc-button` dispatches `cc-click` from its inner native button only
-  button.shadowRoot.querySelector('button').click();
+  await userEvent.click(page.elementLocator(button.shadowRoot.querySelector('button')));
 }
 
 describe('cc-logs-loading-progress', () => {
@@ -49,8 +52,8 @@ describe('cc-logs-loading-progress', () => {
         await clickPlayPauseButton(element);
 
         expect(getPlayPauseButton(element).a11yName).to.eql('Pause');
-        expect(pauseSpy.callCount).to.eql(1);
-        expect(resumeSpy.callCount).to.eql(0);
+        expect(pauseSpy.mock.calls.length).to.eql(1);
+        expect(resumeSpy.mock.calls.length).to.eql(0);
       });
     });
 
@@ -62,8 +65,8 @@ describe('cc-logs-loading-progress', () => {
       await clickPlayPauseButton(element);
 
       expect(getPlayPauseButton(element).a11yName).to.eql('Resume');
-      expect(resumeSpy.callCount).to.eql(1);
-      expect(pauseSpy.callCount).to.eql(0);
+      expect(resumeSpy.mock.calls.length).to.eql(1);
+      expect(pauseSpy.mock.calls.length).to.eql(0);
     });
 
     /** @type {Array<LogsLoadingProgressState>} */

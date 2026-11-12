@@ -1,7 +1,9 @@
-import { elementUpdated, expect, fixture, nextFrame } from '@open-wc/testing';
-import { sendKeys } from '@web/test-runner-commands';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
+import { fixture, nextFrame } from '../../../vitest/lit-fixture.js';
 import { findActiveElement } from '../../lib/shadow-dom-utils.js';
 import { CcCloseEvent, CcFocusRestorationFailEvent } from '../common.events.js';
 import './cc-dialog.js';
@@ -26,7 +28,7 @@ describe('cc-dialog component', () => {
       expect(dialog.open).to.equal(false);
 
       dialog.show();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       expect(dialog.open).to.equal(true);
     });
@@ -42,7 +44,7 @@ describe('cc-dialog component', () => {
       const dialog = container.querySelector('cc-dialog');
       const nativeDialog = dialog.shadowRoot.querySelector('dialog');
       dialog.open = true;
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       expect(nativeDialog.open).to.equal(true);
     });
@@ -63,10 +65,10 @@ describe('cc-dialog component', () => {
       expect(dialog.open).to.equal(true);
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       expect(dialog.open).to.equal(false);
-      expect(closeSpy.called).to.equal(true);
+      expect(closeSpy).toHaveBeenCalled();
     });
 
     it('should dispatch CcCloseEvent when dialog closes', async () => {
@@ -81,12 +83,12 @@ describe('cc-dialog component', () => {
       const closeSpy = createEventSpy(dialog, CcCloseEvent.TYPE);
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Verify CcCloseEvent was dispatched exactly once
-      expect(closeSpy.callCount).to.equal(1);
+      expect(closeSpy.mock.calls.length).to.equal(1);
       // Verify event type
-      const event = closeSpy.lastCall.args[0];
+      const event = closeSpy.mock.lastCall[0];
       expect(event).to.be.instanceOf(CcCloseEvent);
     });
 
@@ -101,17 +103,17 @@ describe('cc-dialog component', () => {
       const dialog = container.querySelector('cc-dialog');
       const closeSpy = createEventSpy(dialog, CcCloseEvent.TYPE);
 
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Get close button and click it
       const closeButton = getCloseButton(dialog);
-      closeButton.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(closeButton));
+      await dialog.updateComplete;
 
       // Verify dialog closes
       expect(dialog.open).to.equal(false);
       // Verify CcCloseEvent is dispatched
-      expect(closeSpy.called).to.equal(true);
+      expect(closeSpy).toHaveBeenCalled();
     });
 
     it('should close dialog when Escape key is pressed', async () => {
@@ -126,14 +128,14 @@ describe('cc-dialog component', () => {
       const closeSpy = createEventSpy(dialog, CcCloseEvent.TYPE);
 
       // Press Escape key
-      await sendKeys({ press: 'Escape' });
-      await elementUpdated(dialog);
+      await userEvent.keyboard('{Escape}');
+      await dialog.updateComplete;
       await nextFrame();
 
       // Verify dialog closes
       expect(dialog.open).to.equal(false);
       // Verify CcCloseEvent is dispatched
-      expect(closeSpy.called).to.equal(true);
+      expect(closeSpy).toHaveBeenCalled();
     });
 
     it('should close dialog when open is set to false', async () => {
@@ -148,12 +150,12 @@ describe('cc-dialog component', () => {
       const closeSpy = createEventSpy(dialog, CcCloseEvent.TYPE);
 
       dialog.open = false;
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Verify dialog closes
       expect(dialog.open).to.equal(false);
       // Verify CcCloseEvent is dispatched
-      expect(closeSpy.called).to.equal(true);
+      expect(closeSpy).toHaveBeenCalled();
     });
   });
 
@@ -171,8 +173,8 @@ describe('cc-dialog component', () => {
       const dialog = container.querySelector('cc-dialog');
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
       const activeElement = findActiveElement();
 
       // Verify focus was restored to the opener button
@@ -195,8 +197,8 @@ describe('cc-dialog component', () => {
       opener.focus();
       expect(findActiveElement()).to.equal(opener);
 
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       // Try to focus the external button while dialog is open
       opener.focus();
@@ -223,12 +225,12 @@ describe('cc-dialog component', () => {
 
       ccButton.focus();
       expect(findActiveElement()).to.equal(nativeButton);
-      ccButton.click();
+      await userEvent.click(page.elementLocator(ccButton));
 
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
       const activeElement = findActiveElement();
 
       // Verify focus was restored to the nested button
@@ -249,14 +251,14 @@ describe('cc-dialog component', () => {
       const failSpy = createEventSpy(dialog, CcFocusRestorationFailEvent.TYPE);
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Verify no focus restoration fail event was dispatched
-      expect(failSpy.called).to.equal(false);
+      expect(failSpy).not.toHaveBeenCalled();
     });
   });
 
@@ -275,18 +277,18 @@ describe('cc-dialog component', () => {
       const failSpy = createEventSpy(dialog, CcFocusRestorationFailEvent.TYPE);
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       // Remove the opener button from DOM while dialog is open
       opener.remove();
       await nextFrame();
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Verify focus restoration fail event was dispatched
-      expect(failSpy.called).to.equal(true);
+      expect(failSpy).toHaveBeenCalled();
     });
 
     it('should provide disconnected element in focus restoration fail event detail', async () => {
@@ -303,19 +305,19 @@ describe('cc-dialog component', () => {
       const failSpy = createEventSpy(dialog, CcFocusRestorationFailEvent.TYPE);
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       // Remove the opener button from DOM while dialog is open
       opener.remove();
       await nextFrame();
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
 
       // Verify focus restoration fail event was dispatched with correct detail
-      expect(failSpy.called).to.equal(true);
-      const event = failSpy.lastCall.args[0];
+      expect(failSpy).toHaveBeenCalled();
+      const event = failSpy.mock.lastCall[0];
       expect(event).to.be.instanceOf(CcFocusRestorationFailEvent);
       expect(event.detail).to.equal(opener);
     });
@@ -335,8 +337,8 @@ describe('cc-dialog component', () => {
       const dialog = container.querySelector('cc-dialog');
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       // Remove dialog from DOM while it's open (simulating conditional rendering)
       dialog.remove();
@@ -363,11 +365,11 @@ describe('cc-dialog component', () => {
       const failSpy = createEventSpy(dialog, CcFocusRestorationFailEvent.TYPE);
 
       opener.focus();
-      opener.click();
-      await elementUpdated(dialog);
+      await userEvent.click(page.elementLocator(opener));
+      await dialog.updateComplete;
 
       dialog.hide();
-      await elementUpdated(dialog);
+      await dialog.updateComplete;
       // Focus should be back on opener
       expect(findActiveElement()).to.equal(opener);
 
@@ -382,7 +384,7 @@ describe('cc-dialog component', () => {
       // Focus should remain on other button (no restoration attempted)
       expect(findActiveElement()).to.equal(otherButton);
       // No additional focus restoration fail event
-      expect(failSpy.called).to.equal(false);
+      expect(failSpy).not.toHaveBeenCalled();
     });
   });
 });

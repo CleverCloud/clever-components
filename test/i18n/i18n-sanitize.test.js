@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { sanitize } from '../../src/lib/i18n/i18n-sanitize.js';
 
 function compareChildNodes(domFragment, referenceChildNodes) {

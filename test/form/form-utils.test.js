@@ -1,4 +1,4 @@
-import { expect } from '@open-wc/testing';
+import { describe, expect, it } from 'vitest';
 import '../../src/components/cc-input-date/cc-input-date.js';
 import '../../src/components/cc-input-number/cc-input-number.js';
 import '../../src/components/cc-input-text/cc-input-text.js';
@@ -10,7 +10,7 @@ import {
   isCcFormControlElement,
   isFormControlElementLike,
 } from '../../src/lib/form/form-utils.js';
-import { getElement } from '../helpers/element-helper.js';
+import { fixture as getElement } from '../../vitest/lit-fixture.js';
 
 describe('getFormDataMap', () => {
   it('should be empty on empty form', async () => {

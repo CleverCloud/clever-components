@@ -1,7 +1,7 @@
-import { expect } from '@bundled-es-modules/chai';
-import { defineCE, fixture } from '@open-wc/testing-helpers';
 import { LitElement, html } from 'lit';
+import { describe, expect, it } from 'vitest';
 import { findActiveElement, isParentOf, querySelectorDeep } from '../src/lib/shadow-dom-utils.js';
+import { defineCE, fixture } from '../vitest/lit-fixture.js';
 
 describe('shadow-dom-utils', () => {
   const ce = defineCE(

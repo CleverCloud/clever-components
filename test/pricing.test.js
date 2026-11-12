@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { getIntervalQuantity, PricingConsumptionSimulator } from '../src/lib/pricing.js';
 
 const INTERVALS_FOO = [

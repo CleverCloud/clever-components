@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { isExpirationClose } from '../../src/lib/tokens.js';
 
 describe('isExpirationClose function', () => {

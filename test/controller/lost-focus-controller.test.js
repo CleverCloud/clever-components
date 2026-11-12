@@ -1,18 +1,17 @@
-import { expect } from '@bundled-es-modules/chai';
-import { defineCE, fixture, nextFrame } from '@open-wc/testing';
-import * as hanbi from 'hanbi';
 import { LitElement, html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
+import { describe, expect, it, vi } from 'vitest';
 import { CcFocusRestorationFailEvent } from '../../src/components/common.events.js';
 import { LostFocusController } from '../../src/controllers/lost-focus-controller.js';
+import { defineCE, fixture, nextFrame } from '../../vitest/lit-fixture.js';
 
 describe('lost-focus-controller', () => {
   describe('typical focus lost scenario', () => {
     /**
-     * @return {Promise<{element: Element, spy: Stub}>}
+     * @return {Promise<{element: Element, spy: import('vitest').Mock}>}
      */
     const createElement = async () => {
-      const spy = hanbi.spy();
+      const spy = vi.fn();
 
       const ce = defineCE(
         class extends LitElement {
@@ -27,7 +26,7 @@ describe('lost-focus-controller', () => {
             this.items = ['1', '2', '3'];
 
             new LostFocusController(this, '.item', (event) => {
-              spy.handler(event);
+              spy(event);
             });
           }
 
@@ -83,7 +82,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(true);
+      expect(spy).toHaveBeenCalled();
     });
 
     it('should notify focus lost when a child of item is focused', async () => {
@@ -94,7 +93,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(true);
+      expect(spy).toHaveBeenCalled();
     });
 
     it('should not notify focus lost when an item is not focused', async () => {
@@ -105,7 +104,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(false);
+      expect(spy).not.toHaveBeenCalled();
     });
 
     it('should not notify focus lost when no elements is not focused', async () => {
@@ -116,7 +115,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(false);
+      expect(spy).not.toHaveBeenCalled();
     });
 
     it('should not notify focus lost when an item is not focused', async () => {
@@ -127,7 +126,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(false);
+      expect(spy).not.toHaveBeenCalled();
     });
 
     it('should identify the deleted and focused item properly', async () => {
@@ -141,7 +140,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.index).to.equal(1);
       expect(event.removedElement).to.equal(expectedRemovedItem);
       expect(event.focusedElement).to.equal(expectedFocusedItem);
@@ -157,7 +156,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(expectedSuggestedItem);
     });
 
@@ -171,7 +170,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(expectedSuggestedItem);
     });
 
@@ -183,17 +182,17 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(null);
     });
   });
 
   describe('dialog focus lost scenario', () => {
     /**
-     * @return {Promise<{element: Element, spy: Stub}>}
+     * @return {Promise<{element: Element, spy: import('vitest').Mock}>}
      */
     const createElement = async () => {
-      const spy = hanbi.spy();
+      const spy = vi.fn();
 
       const ce = defineCE(
         // eslint-disable-next-line wc/max-elements-per-file
@@ -209,7 +208,7 @@ describe('lost-focus-controller', () => {
             this.items = ['1', '2', '3'];
 
             new LostFocusController(this, '.item', (event) => {
-              spy.handler(event);
+              spy(event);
             });
           }
 
@@ -264,7 +263,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(true);
+      expect(spy).toHaveBeenCalled();
     });
 
     it('should not notify when dialog fails to restore focus to an element that was not removed', async () => {
@@ -280,7 +279,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      expect(spy.called).to.equal(false);
+      expect(spy).not.toHaveBeenCalled();
     });
 
     it('should identify the removed item when dialog fails to restore focus to its child button', async () => {
@@ -297,7 +296,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.removedElement).to.equal(expectedRemovedItem);
       expect(event.index).to.equal(1);
     });
@@ -315,7 +314,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.removedElement).to.equal(expectedRemovedItem);
       expect(event.index).to.equal(1);
     });
@@ -334,7 +333,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(expectedSuggestedItem);
     });
 
@@ -352,7 +351,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(expectedSuggestedItem);
     });
 
@@ -369,7 +368,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       expect(event.suggestedElement).to.equal(null);
     });
 
@@ -388,7 +387,7 @@ describe('lost-focus-controller', () => {
 
       await nextFrame();
 
-      const event = spy.lastCall.args[0];
+      const event = spy.mock.lastCall[0];
       // Should suggest item 3 since items 1 and 2 are gone
       expect(event.suggestedElement).to.equal(element.getItemElement('3'));
     });

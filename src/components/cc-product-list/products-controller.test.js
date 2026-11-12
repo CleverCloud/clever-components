@@ -1,10 +1,9 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 /**
  * @import { Product } from './cc-product-list.types.js'
- * @import { Stub } from 'hanbi'
+ * @import { Mock } from 'vitest'
  */
 
-import { expect } from '@bundled-es-modules/chai';
-import * as hanbi from 'hanbi';
 import { ProductsController } from './products-controller.js';
 
 /**
@@ -22,18 +21,18 @@ function generateProduct({ name = '', description = '', searchTerms = [] }) {
 }
 
 describe('ProductsController()', function () {
-  /** @type {Stub<() => void>} */
+  /** @type {Mock<() => void>} */
   let requestUpdateSpy;
 
   /** @type {ProductsController} */
   let productsCtrl;
 
   beforeEach(() => {
-    requestUpdateSpy = hanbi.spy();
+    requestUpdateSpy = vi.fn();
 
     // @ts-expect-error - TypeScript wants a CcProductList however it's not relevant here.
     productsCtrl = new ProductsController({
-      requestUpdate: requestUpdateSpy.handler,
+      requestUpdate: requestUpdateSpy,
     });
   });
 
@@ -52,7 +51,7 @@ describe('ProductsController()', function () {
 
       productsCtrl.textFilter = 'aaa';
 
-      expect(requestUpdateSpy.callCount).to.equal(1);
+      expect(requestUpdateSpy.mock.calls.length).to.equal(1);
     });
 
     it('should return all products matching with name', function () {

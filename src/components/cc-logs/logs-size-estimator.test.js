@@ -1,5 +1,6 @@
-import { expect, fixture } from '@open-wc/testing';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+import { fixture } from '../../../vitest/lit-fixture.js';
 import { LogsSizeEstimator } from './logs-size-estimator.js';
 
 /**

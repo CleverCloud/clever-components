@@ -1,11 +1,40 @@
-import { elementUpdated, expect, fixture } from '@open-wc/testing';
-import { sendKeys } from '@web/test-runner-commands';
 import { html } from 'lit';
-import { getElement, moveInputCaretToPosition, replaceText, typeText } from '../../../test/helpers/element-helper.js';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
+import { fixture, fixture as getElement } from '../../../vitest/lit-fixture.js';
 import './cc-input-date.js';
 
 function getInternalInput(element) {
   return element.shadowRoot.querySelector('#input');
+}
+
+function inputLocator(element) {
+  return page.elementLocator(element).getByRole('textbox');
+}
+
+async function typeText(element, value) {
+  await inputLocator(element).click();
+  await userEvent.keyboard('{End}');
+  await userEvent.type(inputLocator(element), value, { skipClick: true });
+  await element.updateComplete;
+}
+
+async function replaceText(element, value) {
+  await inputLocator(element).click();
+  // Vitest userEvent notation: hold Control, press a, release Control, then press Backspace.
+  // The Playwright provider executes these actions as native browser keyboard events.
+  await userEvent.keyboard('{Control>}a{/Control}{Backspace}');
+  await element.updateComplete;
+  await typeText(element, value);
+}
+
+async function moveInputCaretToPosition(element, position) {
+  await inputLocator(element).click();
+  await userEvent.keyboard('{Control>}a{/Control}{ArrowLeft}');
+  for (let i = 0; i < position; i++) {
+    await userEvent.keyboard('{ArrowRight}');
+  }
 }
 
 describe('Component cc-input-date', () => {
@@ -98,7 +127,7 @@ describe('Component cc-input-date', () => {
       const element = await getElement(`<cc-input-date value=""></cc-input-date>`);
       assertValid(element);
       element.required = true;
-      await elementUpdated(element);
+      await element.updateComplete;
       assertInvalid(element, 'empty');
     });
 
@@ -106,7 +135,7 @@ describe('Component cc-input-date', () => {
       const element = await getElement(`<cc-input-date required value="2023-07-31T20:11:12.259Z"></cc-input-date>`);
       assertValid(element);
       element.value = '';
-      await elementUpdated(element);
+      await element.updateComplete;
       assertInvalid(element, 'empty');
     });
 
@@ -114,7 +143,7 @@ describe('Component cc-input-date', () => {
       const element = await getElement(`<cc-input-date required value=""></cc-input-date>`);
       assertInvalid(element, 'empty');
       element.required = false;
-      await elementUpdated(element);
+      await element.updateComplete;
       assertValid(element);
     });
 
@@ -122,7 +151,7 @@ describe('Component cc-input-date', () => {
       const element = await getElement(`<cc-input-date required value=""></cc-input-date>`);
       assertInvalid(element, 'empty');
       element.value = '2023-07-31T20:11:12.259Z';
-      await elementUpdated(element);
+      await element.updateComplete;
       assertValid(element);
     });
 
@@ -166,7 +195,7 @@ describe('Component cc-input-date', () => {
         `<cc-input-date min="2023-07-31T20:00:00.000Z" value="2023-07-31T20:11:12.259Z"></cc-input-date>`,
       );
       element.min = '2023-07-31T21:00:00.000Z';
-      await elementUpdated(element);
+      await element.updateComplete;
       assertInvalid(element, 'rangeUnderflow');
     });
 
@@ -190,7 +219,7 @@ describe('Component cc-input-date', () => {
         `<cc-input-date max="2023-07-31T21:00:00.000Z" value="2023-07-31T20:11:12.259Z"></cc-input-date>`,
       );
       element.max = '2023-07-31T20:00:00.000Z';
-      await elementUpdated(element);
+      await element.updateComplete;
       assertInvalid(element, 'rangeOverflow');
     });
 
@@ -216,30 +245,30 @@ describe('Component cc-input-date', () => {
       const element = await fixture('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
 
       element.errorMessage = 'Error';
-      await elementUpdated(element);
+      await element.updateComplete;
 
       const input = getInternalInput(element);
-      expect(input).to.have.class('error');
+      expect(input.classList.contains('error')).toBe(true);
     });
 
     it('should be removed from internal input when error message is removed', async () => {
       const element = await fixture('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.errorMessage = 'Error';
-      await elementUpdated(element);
+      await element.updateComplete;
 
       element.errorMessage = '';
-      await elementUpdated(element);
+      await element.updateComplete;
 
       const input = getInternalInput(element);
-      expect(input).to.not.have.class('error');
+      expect(input.classList.contains('error')).toBe(false);
     });
 
     it('should be not set on internal input when no error message defined', async () => {
       const element = await fixture('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
-      await elementUpdated(element);
+      await element.updateComplete;
 
       const input = getInternalInput(element);
-      expect(input).to.not.have.class('error');
+      expect(input.classList.contains('error')).toBe(false);
     });
   });
 
@@ -252,7 +281,7 @@ describe('Component cc-input-date', () => {
     it('should return the invalid value when changing value property to an invalid value', async () => {
       const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.value = 'invalid value';
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(element.value).to.equal('invalid value');
     });
 
@@ -280,7 +309,7 @@ describe('Component cc-input-date', () => {
     it('should return the right value when modifying value with simple format string', async () => {
       const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.value = '2023-07-31 20:11:12';
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(element.value).to.equal('2023-07-31T20:11:12.000Z');
     });
 
@@ -289,21 +318,21 @@ describe('Component cc-input-date', () => {
         '<cc-input-date value="2023-07-31T19:11:12.259Z" timezone="local"></cc-input-date>',
       );
       element.value = '2023-07-31 20:11:12';
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(element.value).to.equal('2023-07-31T18:11:12.000Z');
     });
 
     it('should return the right value when modifying value with iso string', async () => {
       const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.value = '2023-07-31T20:11:12.259Z';
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(element.value).to.equal('2023-07-31T20:11:12.259Z');
     });
 
     it('should return the right value when setting value from date', async () => {
       const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.value = new Date('2023-07-31T20:11:12.259Z');
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(element.value).to.equal('2023-07-31T20:11:12.259Z');
     });
   });
@@ -319,7 +348,7 @@ describe('Component cc-input-date', () => {
       it('should have the right value after modifying value', async () => {
         const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
         element.value = '2023-07-31T20:11:12.259Z';
-        await elementUpdated(element);
+        await element.updateComplete;
         const input = getInternalInput(element);
         expect(input.value).to.equal('2023-07-31 20:11:12');
       });
@@ -347,7 +376,7 @@ describe('Component cc-input-date', () => {
           '<cc-input-date value="2023-07-31T19:11:12.259Z" timezone="local"></cc-input-date>',
         );
         element.value = '2023-07-31T20:11:12.259Z';
-        await elementUpdated(element);
+        await element.updateComplete;
         const input = getInternalInput(element);
         expect(input.value).to.equal('2023-07-31 22:11:12');
       });
@@ -358,7 +387,7 @@ describe('Component cc-input-date', () => {
 
         await typeText(element, '2023-07-31T20:11:12.259Z');
         expect(input.value).to.equal('2023-07-31 22:11:12');
-        await elementUpdated(element);
+        await element.updateComplete;
         expect(input.value).to.equal('2023-07-31 22:11:12');
       });
     });
@@ -374,7 +403,7 @@ describe('Component cc-input-date', () => {
         '<cc-input-date value="2023-07-31T19:11:12.259Z" timezone="local"></cc-input-date>',
       );
       element.value = 'invalid value';
-      await elementUpdated(element);
+      await element.updateComplete;
       const input = getInternalInput(element);
       expect(input.value).to.equal('invalid value');
     });
@@ -385,12 +414,12 @@ describe('Component cc-input-date', () => {
 
       await typeText(element, 'invalid');
       expect(input.value).to.equal('invalid');
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(input.value).to.equal('invalid');
 
       await typeText(element, ' value');
       expect(input.value).to.equal('invalid value');
-      await elementUpdated(element);
+      await element.updateComplete;
       expect(input.value).to.equal('invalid value');
     });
 
@@ -400,7 +429,7 @@ describe('Component cc-input-date', () => {
       );
 
       element.timezone = 'UTC';
-      await elementUpdated(element);
+      await element.updateComplete;
       const input = getInternalInput(element);
       expect(input.value).to.equal('2023-07-31 19:11:12');
     });
@@ -408,44 +437,59 @@ describe('Component cc-input-date', () => {
     it('should have the right value after changing the timezone from UTC to local', async () => {
       const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.259Z"></cc-input-date>');
       element.timezone = 'local';
-      await elementUpdated(element);
+      await element.updateComplete;
       const input = getInternalInput(element);
       expect(input.value).to.equal('2023-07-31 21:11:12');
     });
 
-    it('should have the formatted value when setting the same value with iso string', async () => {
-      // this test case tests:
-      // Arrange:
-      //   input has value "2023-07-31T19:11:12.000Z"
-      //   internal native input has formatted value "2023-07-31 19:11:12"
-      // Action:
-      //   user focus in the native input
-      //   user selects all (CTRL+A)
-      //   user paste "2023-07-31T19:11:12.000Z" (CTRL+V) which is the same value with the ISO representation
-      // ? Note that this is not feasible with the web test runner API, but we have a kind of workaround that simulate that.
-      // Assert:
-      //   we expect the value to be formatted and the internal input to have the formatted value.
-      // ? Note that this is achieved by the live directive.
-
-      const element = await getElement('<cc-input-date value="2023-07-31T19:11:12.000Z"></cc-input-date>');
+    it('should reformat an actual paste of the same ISO value without changing the model', async () => {
+      // The normalized date stays unchanged, but the pasted text must still be reformatted.
+      // This exercises the live directive rather than a model change triggering a new binding.
+      const value = '2023-07-31T19:11:12.000Z';
+      const element = await getElement(html`<cc-input-date .value=${value}></cc-input-date>`);
       const input = getInternalInput(element);
+      let paste;
+      let inputType;
+      input.addEventListener(
+        'paste',
+        (event) => {
+          paste = { trusted: event.isTrusted, text: event.clipboardData.getData('text/plain') };
+        },
+        { once: true },
+      );
+      input.addEventListener(
+        'input',
+        (event) => {
+          inputType = event.inputType;
+        },
+        { once: true },
+      );
 
-      // this doesn't trigger input event on internal input
-      element.value = '2023-07-31T19:11:12.000';
-      // this triggers input event on internal input.
-      await typeText(input, 'Z');
+      await inputLocator(element).click();
+      await userEvent.keyboard('{Control>}a{/Control}');
+      await navigator.clipboard.writeText(value);
+      await userEvent.keyboard('{Control>}v{/Control}');
+      await element.updateComplete;
 
-      expect(input.value).to.equal('2023-07-31 19:11:12');
+      expect(paste).toEqual({ trusted: true, text: value });
+      expect(inputType).toBe('insertFromPaste');
+      expect(element.value).toBe(value);
+      expect(input.value).toBe('2023-07-31 19:11:12');
     });
   });
 
   describe('when user presses key', () => {
     async function checkAfterShift(initialDate, position, key, expectedDate) {
       const element = await getElement(html` <cc-input-date .value="${initialDate}"></cc-input-date>`);
+      const input = getInternalInput(element);
       await moveInputCaretToPosition(element, position);
-      await sendKeys({ press: key });
-      await elementUpdated(element);
-      expect(element.value).to.equal(expectedDate);
+      expect(input.selectionStart).toBe(position);
+      expect(input.selectionEnd).toBe(position);
+      await userEvent.keyboard(`{${key}}`);
+      await element.updateComplete;
+      expect(element.value).toBe(expectedDate);
+      expect(input.selectionStart).toBe(position);
+      expect(input.selectionEnd).toBe(position);
     }
 
     describe('ArrowUp', () => {

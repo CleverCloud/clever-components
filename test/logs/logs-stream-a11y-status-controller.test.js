@@ -1,4 +1,4 @@
-import { expect } from '@open-wc/testing';
+import { describe, expect, it } from 'vitest';
 import { LogsStreamA11yStatusController } from '../../src/lib/logs/logs-stream-a11y-status-controller.js';
 
 /**

@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { DateDisplayer } from './date-displayer.js';
 
 const date = new Date(1679581653888);

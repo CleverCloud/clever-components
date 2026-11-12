@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { DateFormatter } from '../../src/lib/date/date-formatter.js';
 
 const date = new Date('2023-03-23T14:27:33.888Z');

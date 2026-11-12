@@ -1,5 +1,4 @@
-import { expect } from '@open-wc/testing';
-import * as hanbi from 'hanbi';
+import { describe, expect, it, vi } from 'vitest';
 import { LogsStream } from '../../src/lib/logs/logs-stream.js';
 import { sleep } from '../../src/lib/utils.js';
 
@@ -24,10 +23,10 @@ class FakeLogsStream extends LogsStream {
   constructor(waitingTimeout, { deferStreamCreation = false, openOnStart = true, convertLogDelay = null } = {}) {
     super(LIMIT, { waitingTimeout: { live: waitingTimeout, cold: waitingTimeout }, bufferTimeout: BUFFER_TIMEOUT });
     this._spies = {
-      createStream: hanbi.spy(),
-      updateStreamState: hanbi.spy(),
-      convertLog: hanbi.spy(),
-      appendLogs: hanbi.spy(),
+      createStream: vi.fn(),
+      updateStreamState: vi.fn(),
+      convertLog: vi.fn(),
+      appendLogs: vi.fn(),
     };
     this._fakeSse = new FakeSse({ openOnStart });
     this._deferStreamCreation = deferStreamCreation;
@@ -44,7 +43,7 @@ class FakeLogsStream extends LogsStream {
 
   resetSpies() {
     [...Object.values(this.spies), ...Object.values(this.sseSpies)].forEach((spy) => {
-      spy.reset();
+      spy.mockClear();
     });
   }
 
@@ -66,7 +65,7 @@ class FakeLogsStream extends LogsStream {
   }
 
   _createStream(_dateRange, _maxRetryCount, _throttleElements, _throttlePerInMilliseconds) {
-    this._spies.createStream.handler(_dateRange, _maxRetryCount, _throttleElements, _throttlePerInMilliseconds);
+    this._spies.createStream(_dateRange, _maxRetryCount, _throttleElements, _throttlePerInMilliseconds);
     this._fakeSse.maxRetryCount = _maxRetryCount;
 
     if (this._deferStreamCreation) {
@@ -79,7 +78,7 @@ class FakeLogsStream extends LogsStream {
   }
 
   async _convertLog(rawLog) {
-    this._spies.convertLog.handler(rawLog);
+    this._spies.convertLog(rawLog);
     if (this._convertLogDelay != null) {
       await sleep(this._convertLogDelay);
     }
@@ -88,12 +87,12 @@ class FakeLogsStream extends LogsStream {
 
   _updateStreamState(streamState) {
     super._updateStreamState(streamState);
-    this._spies.updateStreamState.handler(streamState);
+    this._spies.updateStreamState(streamState);
   }
 
   _appendLogs(logs) {
     super._appendLogs(logs);
-    this._spies.appendLogs.handler(logs);
+    this._spies.appendLogs(logs);
   }
 }
 
@@ -120,10 +119,10 @@ class FakeSse {
     this.isWaitingToRetry = false;
     this._openOnStart = openOnStart;
     this._spies = {
-      start: hanbi.spy(),
-      pause: hanbi.spy(),
-      resume: hanbi.spy(),
-      close: hanbi.spy(),
+      start: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+      close: vi.fn(),
     };
     this._fakeApi = {
       log: (log) => {
@@ -203,7 +202,7 @@ class FakeSse {
   }
 
   async start() {
-    this._spies.start.handler();
+    this._spies.start();
     this.state = 'connecting';
     if (this._openOnStart) {
       // like the real client, the stream does not open synchronously: it can still be paused while connecting
@@ -227,7 +226,7 @@ class FakeSse {
     }
     this.state = 'paused';
     this.isWaitingToRetry = false;
-    this._spies.pause.handler();
+    this._spies.pause();
   }
 
   resume() {
@@ -238,12 +237,12 @@ class FakeSse {
     this.isWaitingToRetry = false;
     this.retryCount = 0;
     this.state = 'connecting';
-    this._spies.resume.handler();
+    this._spies.resume();
   }
 
   close(reason = { type: 'UNKNOWN' }) {
     this._closeAndForgetListeners();
-    this._spies.close.handler(reason);
+    this._spies.close(reason);
   }
 
   _closeAndForgetListeners() {
@@ -271,14 +270,14 @@ async function openLogsStream(logsStream, dateRange) {
  * @param {FakeLogsStream} logsStream
  */
 function lastState(logsStream) {
-  return logsStream.spies.updateStreamState.lastCall?.args[0];
+  return logsStream.spies.updateStreamState.mock.lastCall?.[0];
 }
 
 /**
  * @param {FakeLogsStream} logsStream
  */
 function allStates(logsStream) {
-  return Array.from(logsStream.spies.updateStreamState.calls, (call) => call.args[0]);
+  return logsStream.spies.updateStreamState.mock.calls.map((args) => args[0]);
 }
 
 describe('logs-stream', () => {
@@ -287,8 +286,8 @@ describe('logs-stream', () => {
       const logsStream = new FakeLogsStream();
 
       logsStream.stop();
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({ type: 'idle' });
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({ type: 'idle' });
     });
 
     it('should close the Sse', async () => {
@@ -296,14 +295,14 @@ describe('logs-stream', () => {
       await openLogsStream(logsStream, { since: new Date().toISOString() });
 
       logsStream.stop();
-      expect(logsStream.sseSpies.close.callCount).to.eql(1);
+      expect(logsStream.sseSpies.close.mock.calls.length).to.eql(1);
     });
 
     it('should not close the Sse if it was not started', () => {
       const logsStream = new FakeLogsStream();
 
       logsStream.stop();
-      expect(logsStream.sseSpies.close.callCount).to.eql(0);
+      expect(logsStream.sseSpies.close.mock.calls.length).to.eql(0);
     });
 
     it('should not flush logs even if some logs remains in the buffer', async () => {
@@ -314,7 +313,7 @@ describe('logs-stream', () => {
       await fakeLogsReceived(logsStream); // this one goes in the buffer
 
       logsStream.stop();
-      expect(logsStream.spies.appendLogs.callCount).to.eql(0);
+      expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(0);
     });
   });
 
@@ -329,8 +328,8 @@ describe('logs-stream', () => {
 
       const [log] = await fakeLogsReceived(logsStream);
 
-      expect(logsStream.spies.convertLog.callCount).to.eql(1);
-      expect(logsStream.spies.convertLog.getCall(0).args[0]).to.eql(log);
+      expect(logsStream.spies.convertLog.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.convertLog.mock.calls[0][0]).to.eql(log);
     });
 
     it('should flush the first log received immediately', async () => {
@@ -339,8 +338,8 @@ describe('logs-stream', () => {
 
       const [log] = await fakeLogsReceived(logsStream);
 
-      expect(logsStream.spies.appendLogs.callCount).to.eql(1);
-      expect(logsStream.spies.appendLogs.getCall(0).args[0]).to.eql([log]);
+      expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.appendLogs.mock.calls[0][0]).to.eql([log]);
     });
 
     it('should not flush the second log received immediately', async () => {
@@ -351,7 +350,7 @@ describe('logs-stream', () => {
 
       await fakeLogsReceived(logsStream);
 
-      expect(logsStream.spies.appendLogs.callCount).to.eql(0);
+      expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(0);
     });
 
     it('should flush the logs when buffer flushes', async () => {
@@ -361,10 +360,10 @@ describe('logs-stream', () => {
       logsStream.resetSpies();
 
       await fakeLogsReceived(logsStream); // should not flush buffer
-      expect(logsStream.spies.appendLogs.callCount).to.eql(0);
+      expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(0);
 
       await waitForFlush(); // should flush buffer
-      expect(logsStream.spies.appendLogs.callCount).to.eql(1);
+      expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(1);
     });
 
     it('should set the running state at the right moment', async () => {
@@ -373,8 +372,8 @@ describe('logs-stream', () => {
       logsStream.resetSpies();
 
       await fakeLogsReceived(logsStream); // should update state
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'running',
         progress: { value: 1 },
         overflowing: false,
@@ -382,12 +381,12 @@ describe('logs-stream', () => {
       logsStream.resetSpies();
 
       await fakeLogsReceived(logsStream); // should not update state
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
       logsStream.resetSpies();
 
       await sleep(10); // should update state
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'running',
         progress: { value: 2 },
         overflowing: false,
@@ -410,8 +409,8 @@ describe('logs-stream', () => {
 
         await reachWatermark(logsStream);
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-        expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+        expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
           type: 'paused',
           reason: 'overflow',
           progress: { value: LIMIT + 1 },
@@ -423,7 +422,7 @@ describe('logs-stream', () => {
 
         await reachWatermark(logsStream);
 
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
       });
 
       describe('acceptOverflow()', () => {
@@ -434,8 +433,8 @@ describe('logs-stream', () => {
 
           logsStream.acceptOverflow();
 
-          expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-          expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+          expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+          expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
             type: 'running',
             progress: { value: LIMIT + 1 },
             overflowing: true,
@@ -449,7 +448,7 @@ describe('logs-stream', () => {
 
           logsStream.acceptOverflow();
 
-          expect(logsStream.sseSpies.resume.callCount).to.eql(1);
+          expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(1);
         });
       });
 
@@ -461,7 +460,7 @@ describe('logs-stream', () => {
 
           logsStream.discardOverflow();
 
-          expect(logsStream.sseSpies.close.callCount).to.eql(1);
+          expect(logsStream.sseSpies.close.mock.calls.length).to.eql(1);
         });
       });
     });
@@ -476,8 +475,8 @@ describe('logs-stream', () => {
 
       await logsStream.sseFakeApi.end();
 
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'completed',
         progress: { value: 1, percent: 100 },
         overflowing: false,
@@ -495,7 +494,7 @@ describe('logs-stream', () => {
       await logsStream.sseFakeApi.end();
 
       // the ended stream cannot be paused for the overflow
-      expect(logsStream.sseSpies.pause.callCount).to.eql(0);
+      expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(0);
       expect(allStates(logsStream).map((state) => state.type)).not.to.include('error');
       expect(lastState(logsStream)).to.eql({
         type: 'completed',
@@ -514,8 +513,8 @@ describe('logs-stream', () => {
 
       logsStream.pause();
 
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'paused',
         reason: 'user',
         progress: { value: 1 },
@@ -531,7 +530,7 @@ describe('logs-stream', () => {
 
       logsStream.pause();
 
-      expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+      expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
     });
 
     it('should do nothing if already paused', async () => {
@@ -543,7 +542,7 @@ describe('logs-stream', () => {
 
       logsStream.pause();
 
-      expect(logsStream.sseSpies.pause.callCount).to.eql(0);
+      expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(0);
     });
 
     it('should pause for the overflow, once, when the logs it flushes reach the limit', async () => {
@@ -556,7 +555,7 @@ describe('logs-stream', () => {
 
       logsStream.pause();
 
-      expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+      expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
       expect(lastState(logsStream)).to.eql({ type: 'paused', reason: 'overflow', progress: { value: LIMIT } });
     });
 
@@ -568,7 +567,7 @@ describe('logs-stream', () => {
 
       await sleep(55);
 
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
     });
 
     it('should do nothing if not started paused', async () => {
@@ -577,7 +576,7 @@ describe('logs-stream', () => {
 
       logsStream.pause();
 
-      expect(logsStream.sseSpies.pause.callCount).to.eql(0);
+      expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(0);
     });
 
     describe('while the stream connects for the first time', () => {
@@ -588,7 +587,7 @@ describe('logs-stream', () => {
 
         logsStream.pause();
 
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('paused');
         expect(allStates(logsStream)).to.eql([
           { type: 'paused', reason: 'user', progress: { value: 0, percent: null }, overflowing: false },
@@ -616,11 +615,11 @@ describe('logs-stream', () => {
         logsStream.openLogsStream({ since: new Date().toISOString() });
 
         logsStream.pause();
-        expect(logsStream.sseSpies.pause.callCount).to.eql(0);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(0);
 
         await logsStream.completeStreamCreation();
-        expect(logsStream.sseSpies.start.callCount).to.eql(1);
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.start.mock.calls.length).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('paused');
       });
 
@@ -631,8 +630,8 @@ describe('logs-stream', () => {
 
         logsStream.pause();
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-        expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+        expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
           type: 'paused',
           reason: 'user',
           // the progression is only started when the stream opens, so it is not live yet
@@ -649,8 +648,8 @@ describe('logs-stream', () => {
         logsStream.resume();
         await logsStream.completeStreamCreation();
 
-        expect(logsStream.sseSpies.pause.callCount).to.eql(0);
-        expect(logsStream.sseSpies.resume.callCount).to.eql(0);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(0);
+        expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(0);
       });
 
       it('should still start the progression when the stream opens', async () => {
@@ -665,8 +664,8 @@ describe('logs-stream', () => {
         await fakeLogsReceived(logsStream);
 
         // a progression that was never started reports a live date range as a closed one
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-        expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+        expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
           type: 'running',
           progress: { value: 1 },
           overflowing: false,
@@ -683,7 +682,7 @@ describe('logs-stream', () => {
         await sleep(55);
 
         // with a closed date range, the waiting timer completes the stream: it must not run while paused
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
       });
     });
   });
@@ -698,8 +697,8 @@ describe('logs-stream', () => {
 
       logsStream.resume();
 
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'running',
         progress: { value: 1 },
         overflowing: false,
@@ -715,7 +714,7 @@ describe('logs-stream', () => {
 
       logsStream.resume();
 
-      expect(logsStream.sseSpies.resume.callCount).to.eql(1);
+      expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(1);
     });
 
     it('should start the waiting timer back when no log has been received yet', async () => {
@@ -727,8 +726,8 @@ describe('logs-stream', () => {
       logsStream.resetSpies();
 
       await sleep(55);
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({ type: 'waitingForFirstLog' });
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({ type: 'waitingForFirstLog' });
     });
 
     it('should start the waiting timer once the stream opens when it was paused before it ever opened', async () => {
@@ -742,8 +741,8 @@ describe('logs-stream', () => {
       logsStream.resetSpies();
 
       await sleep(55);
-      expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({ type: 'waitingForFirstLog' });
+      expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({ type: 'waitingForFirstLog' });
     });
 
     it('should do nothing if not paused', async () => {
@@ -754,7 +753,7 @@ describe('logs-stream', () => {
 
       logsStream.resume();
 
-      expect(logsStream.sseSpies.resume.callCount).to.eql(0);
+      expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(0);
     });
   });
 
@@ -766,8 +765,8 @@ describe('logs-stream', () => {
 
       await sleep(55);
 
-      await expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
-      expect(logsStream.spies.updateStreamState.firstCall.args[0]).to.eql({
+      await expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
+      expect(logsStream.spies.updateStreamState.mock.calls[0][0]).to.eql({
         type: 'waitingForFirstLog',
       });
     });
@@ -780,7 +779,7 @@ describe('logs-stream', () => {
 
       await sleep(55);
 
-      await expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+      await expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
     });
   });
 
@@ -818,7 +817,7 @@ describe('logs-stream', () => {
       it('should display every attempt up to the max retry count', async () => {
         const logsStream = new FakeLogsStream();
         await openLogsStream(logsStream, liveDateRange());
-        const maxRetryCount = logsStream.spies.createStream.firstCall.args[1];
+        const maxRetryCount = logsStream.spies.createStream.mock.calls[0][1];
         logsStream.resetSpies();
 
         for (let i = 0; i < maxRetryCount; i++) {
@@ -927,7 +926,7 @@ describe('logs-stream', () => {
 
         // a log was received before the timeout: the stream must not be completed
         expect(allStates(logsStream).map((state) => state.type)).not.to.include('completed');
-        expect(logsStream.sseSpies.close.callCount).to.eql(0);
+        expect(logsStream.sseSpies.close.mock.calls.length).to.eql(0);
       });
     });
 
@@ -944,7 +943,7 @@ describe('logs-stream', () => {
         expect(allStates(logsStream)).to.eql([
           { type: 'paused', reason: 'user', progress: { value: 1 }, overflowing: false },
         ]);
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.isWaitingToRetry).to.eql(false);
 
         // the retry is due, but it was cancelled
@@ -966,7 +965,7 @@ describe('logs-stream', () => {
 
         logsStream.resume();
 
-        expect(logsStream.sseSpies.resume.callCount).to.eql(1);
+        expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('connecting');
         expect(allStates(logsStream)).to.eql([{ type: 'running', progress: { value: 1 }, overflowing: false }]);
 
@@ -984,7 +983,7 @@ describe('logs-stream', () => {
 
         await sleep(55);
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
 
         logsStream.resume();
         await logsStream.sseFakeApi.open();
@@ -1005,7 +1004,7 @@ describe('logs-stream', () => {
 
         logsStream.pause();
 
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('paused');
         expect(allStates(logsStream)).to.eql([
           { type: 'paused', reason: 'user', progress: { value: 1 }, overflowing: false },
@@ -1014,11 +1013,11 @@ describe('logs-stream', () => {
         logsStream.sseFakeApi.error();
 
         // still paused: no "Reconnecting" over the play button
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
 
         logsStream.resume();
 
-        expect(logsStream.sseSpies.resume.callCount).to.eql(1);
+        expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(1);
         expect(lastState(logsStream)).to.eql({ type: 'running', progress: { value: 1 }, overflowing: false });
       });
     });
@@ -1049,7 +1048,7 @@ describe('logs-stream', () => {
           { type: 'paused', reason: 'overflow', progress: { value: LIMIT } },
         ]);
         // paused from the retry listener, which cancels the retry
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.isWaitingToRetry).to.eql(false);
       });
 
@@ -1060,13 +1059,13 @@ describe('logs-stream', () => {
 
         logsStream.acceptOverflow();
 
-        expect(logsStream.sseSpies.resume.callCount).to.eql(1);
+        expect(logsStream.sseSpies.resume.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('connecting');
         expect(allStates(logsStream)).to.eql([{ type: 'running', progress: { value: LIMIT }, overflowing: true }]);
 
         await logsStream.sseFakeApi.open();
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(1);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(1);
       });
 
       it('should close the sse when the overflow is discarded', async () => {
@@ -1075,7 +1074,7 @@ describe('logs-stream', () => {
 
         logsStream.discardOverflow();
 
-        expect(logsStream.sseSpies.close.callCount).to.eql(1);
+        expect(logsStream.sseSpies.close.mock.calls.length).to.eql(1);
       });
     });
 
@@ -1088,7 +1087,7 @@ describe('logs-stream', () => {
 
         logsStream.stop();
 
-        expect(logsStream.sseSpies.close.callCount).to.eql(1);
+        expect(logsStream.sseSpies.close.mock.calls.length).to.eql(1);
         expect(lastState(logsStream)).to.eql({ type: 'idle' });
 
         logsStream.resetSpies();
@@ -1096,7 +1095,7 @@ describe('logs-stream', () => {
         await logsStream.sseFakeApi.open();
         logsStream.sseFakeApi.error();
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
       });
     });
 
@@ -1155,7 +1154,7 @@ describe('logs-stream', () => {
         logsStream.resetSpies();
         await sleep(55);
 
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
       });
 
       it('should ask for the overflow decision right away when they reach the limit while retrying', async () => {
@@ -1170,7 +1169,7 @@ describe('logs-stream', () => {
 
         // paused while waiting to retry, which cancels the retry
         expect(lastState(logsStream)).to.eql({ type: 'paused', reason: 'overflow', progress: { value: LIMIT } });
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.isWaitingToRetry).to.eql(false);
       });
 
@@ -1188,7 +1187,7 @@ describe('logs-stream', () => {
 
         // the attempt is aborted
         expect(lastState(logsStream)).to.eql({ type: 'paused', reason: 'overflow', progress: { value: LIMIT } });
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
         expect(logsStream.sse.state).to.eql('paused');
       });
 
@@ -1205,7 +1204,7 @@ describe('logs-stream', () => {
         await sleep(CONVERT_DELAY + BUFFER_TIMEOUT + 10);
 
         expect(lastState(logsStream)).to.eql({ type: 'paused', reason: 'overflow', progress: { value: LIMIT } });
-        expect(logsStream.sseSpies.pause.callCount).to.eql(1);
+        expect(logsStream.sseSpies.pause.mock.calls.length).to.eql(1);
       });
 
       it('should not append them after a stop()', async () => {
@@ -1218,8 +1217,8 @@ describe('logs-stream', () => {
 
         await sleep(CONVERT_DELAY + BUFFER_TIMEOUT + 10);
 
-        expect(logsStream.spies.appendLogs.callCount).to.eql(0);
-        expect(logsStream.spies.updateStreamState.callCount).to.eql(0);
+        expect(logsStream.spies.appendLogs.mock.calls.length).to.eql(0);
+        expect(logsStream.spies.updateStreamState.mock.calls.length).to.eql(0);
       });
     });
   });

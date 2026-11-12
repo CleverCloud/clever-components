@@ -1,8 +1,10 @@
-import { expect } from '@open-wc/testing';
-import { elementUpdated, fixture } from '@open-wc/testing-helpers';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
-import { CcInputEvent } from '../common.events.js';
+import { fixture } from '../../../vitest/lit-fixture.js';
+
 import { CcProductListFilterChangeEvent } from './cc-product-list.events.js';
 import './cc-product-list.js';
 
@@ -41,18 +43,23 @@ function getCheckedCategories(element) {
 
 async function clickCategory(element, value) {
   const radios = Array.from(element.shadowRoot.querySelectorAll('input[type="radio"]:not([data-all-categories])'));
-  radios.find((radio) => radio.value === value).click();
-  await elementUpdated(element);
+  const radio = radios.find((radio) => radio.value === value);
+  const label = element.shadowRoot.querySelector(`label[for="${radio.id}"]`);
+  await userEvent.click(page.elementLocator(label));
+  await element.updateComplete;
 }
 
 async function clickAllCategories(element) {
-  element.shadowRoot.querySelector('input[type="radio"][data-all-categories]').click();
-  await elementUpdated(element);
+  const radio = element.shadowRoot.querySelector('input[type="radio"][data-all-categories]');
+  const label = element.shadowRoot.querySelector(`label[for="${radio.id}"]`);
+  await userEvent.click(page.elementLocator(label));
+  await element.updateComplete;
 }
 
 async function typeInSearch(element, value) {
-  element.shadowRoot.querySelector('cc-input-text').dispatchEvent(new CcInputEvent(value));
-  await elementUpdated(element);
+  const input = element.shadowRoot.querySelector('cc-input-text').shadowRoot.querySelector('input');
+  await userEvent.type(page.elementLocator(input), value);
+  await element.updateComplete;
 }
 
 describe('cc-product-list', () => {
@@ -76,7 +83,7 @@ describe('cc-product-list', () => {
       const element = await fixture(html`<cc-product-list category-filter="Tools"></cc-product-list>`);
 
       element.productsByCategories = PRODUCTS_BY_CATEGORIES;
-      await elementUpdated(element);
+      await element.updateComplete;
 
       expect(getDisplayedCategories(element)).to.deep.equal(['Tools']);
     });
@@ -119,13 +126,13 @@ describe('cc-product-list', () => {
       const filterChangeSpy = createEventSpy(element, CcProductListFilterChangeEvent.TYPE);
 
       await clickCategory(element, 'databases');
-      expect(filterChangeSpy.lastCall.args[0].detail).to.deep.equal({ categoryFilter: 'databases', textFilter: '' });
+      expect(filterChangeSpy.mock.lastCall[0].detail).to.deep.equal({ categoryFilter: 'databases', textFilter: '' });
 
       await clickCategory(element, 'Tools');
-      expect(filterChangeSpy.lastCall.args[0].detail).to.deep.equal({ categoryFilter: 'Tools', textFilter: '' });
+      expect(filterChangeSpy.mock.lastCall[0].detail).to.deep.equal({ categoryFilter: 'Tools', textFilter: '' });
 
       await clickAllCategories(element);
-      expect(filterChangeSpy.lastCall.args[0].detail).to.deep.equal({ categoryFilter: null, textFilter: '' });
+      expect(filterChangeSpy.mock.lastCall[0].detail).to.deep.equal({ categoryFilter: null, textFilter: '' });
     });
 
     it('reports null when the category filter matches no category', async () => {
@@ -139,7 +146,7 @@ describe('cc-product-list', () => {
 
       await typeInSearch(element, 'postgre');
 
-      expect(filterChangeSpy.lastCall.args[0].detail).to.deep.equal({ categoryFilter: null, textFilter: 'postgre' });
+      expect(filterChangeSpy.mock.lastCall[0].detail).to.deep.equal({ categoryFilter: null, textFilter: 'postgre' });
     });
   });
 });

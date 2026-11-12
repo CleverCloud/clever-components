@@ -1,41 +1,40 @@
-import { defineCE, elementUpdated, expect } from '@open-wc/testing';
-import * as hanbi from 'hanbi';
 import { LitElement, html } from 'lit';
+import { describe, expect, it, vi } from 'vitest';
 import '../../src/components/cc-button/cc-button.js';
 import '../../src/components/cc-input-date/cc-input-date.js';
 import '../../src/components/cc-input-number/cc-input-number.js';
 import '../../src/components/cc-input-text/cc-input-text.js';
 import '../../src/components/cc-select/cc-select.js';
 import { formSubmit } from '../../src/lib/form/form-submit-directive.js';
-import { getElement } from '../helpers/element-helper.js';
+import { defineCE, fixture as getElement } from '../../vitest/lit-fixture.js';
 
 async function spyElement(formContent) {
-  const validCallbackSpy = hanbi.spy();
-  const invalidCallbackSpy = hanbi.spy();
+  const validCallbackSpy = vi.fn();
+  const invalidCallbackSpy = vi.fn();
 
   const form = defineCE(
     class extends LitElement {
       render() {
-        return html`<form ${formSubmit(validCallbackSpy.handler, invalidCallbackSpy.handler)}>${formContent}</form>`;
+        return html`<form ${formSubmit(validCallbackSpy, invalidCallbackSpy)}>${formContent}</form>`;
       }
     },
   );
 
   const element = await getElement(`<${form}></${form}>`);
 
-  const validEventSpy = hanbi.spy();
-  const invalidEventSpy = hanbi.spy();
+  const validEventSpy = vi.fn();
+  const invalidEventSpy = vi.fn();
   element.addEventListener('cc-form-valid', (e) => {
-    validEventSpy.handler(e.detail);
+    validEventSpy(e.detail);
   });
   element.addEventListener('cc-form-invalid', (e) => {
-    invalidEventSpy.handler(e.detail);
+    invalidEventSpy(e.detail);
   });
 
   return {
     element,
     submit: async () => {
-      await elementUpdated(element);
+      await element.updateComplete;
       element.shadowRoot.querySelector('form').requestSubmit();
     },
     get formElement() {
@@ -107,12 +106,12 @@ describe('FormSubmitDirective', () => {
         },
       ];
 
-      expect(spy.callbacks.valid.callCount).to.equal(0);
-      expect(spy.callbacks.invalid.callCount).to.equal(1);
-      expect(spy.callbacks.invalid.getCall(0).args[0]).to.eql(expectedValidity);
-      expect(spy.events.valid.callCount).to.equal(0);
-      expect(spy.events.invalid.callCount).to.equal(1);
-      expect(spy.events.invalid.getCall(0).args[0]).to.eql(expectedValidity);
+      expect(spy.callbacks.valid.mock.calls.length).to.equal(0);
+      expect(spy.callbacks.invalid.mock.calls.length).to.equal(1);
+      expect(spy.callbacks.invalid.mock.calls[0][0]).to.eql(expectedValidity);
+      expect(spy.events.valid.mock.calls.length).to.equal(0);
+      expect(spy.events.invalid.mock.calls.length).to.equal(1);
+      expect(spy.events.invalid.mock.calls[0][0]).to.eql(expectedValidity);
     });
 
     it('should focus invalid input (first)', async () => {
@@ -164,12 +163,12 @@ describe('FormSubmitDirective', () => {
         input4: 'value for input4',
         input5: 'value for input5',
       };
-      expect(spy.callbacks.invalid.callCount).to.equal(0);
-      expect(spy.callbacks.valid.callCount).to.equal(1);
-      expect(spy.callbacks.valid.getCall(0).args[0]).to.eql(expectedFormData);
-      expect(spy.events.invalid.callCount).to.equal(0);
-      expect(spy.events.valid.callCount).to.equal(1);
-      expect(spy.events.valid.getCall(0).args[0]).to.eql(expectedFormData);
+      expect(spy.callbacks.invalid.mock.calls.length).to.equal(0);
+      expect(spy.callbacks.valid.mock.calls.length).to.equal(1);
+      expect(spy.callbacks.valid.mock.calls[0][0]).to.eql(expectedFormData);
+      expect(spy.events.invalid.mock.calls.length).to.equal(0);
+      expect(spy.events.valid.mock.calls.length).to.equal(1);
+      expect(spy.events.valid.mock.calls[0][0]).to.eql(expectedFormData);
     });
   });
   describe('with cc form controls', () => {
@@ -223,12 +222,12 @@ describe('FormSubmitDirective', () => {
           },
         },
       ];
-      expect(spy.callbacks.valid.callCount).to.equal(0);
-      expect(spy.callbacks.invalid.callCount).to.equal(1);
-      expect(spy.callbacks.invalid.getCall(0).args[0]).to.eql(expectedValidity);
-      expect(spy.events.valid.callCount).to.equal(0);
-      expect(spy.events.invalid.callCount).to.equal(1);
-      expect(spy.events.invalid.getCall(0).args[0]).to.eql(expectedValidity);
+      expect(spy.callbacks.valid.mock.calls.length).to.equal(0);
+      expect(spy.callbacks.invalid.mock.calls.length).to.equal(1);
+      expect(spy.callbacks.invalid.mock.calls[0][0]).to.eql(expectedValidity);
+      expect(spy.events.valid.mock.calls.length).to.equal(0);
+      expect(spy.events.invalid.mock.calls.length).to.equal(1);
+      expect(spy.events.invalid.mock.calls[0][0]).to.eql(expectedValidity);
     });
 
     it('should focus invalid input (first)', async () => {
@@ -282,12 +281,12 @@ describe('FormSubmitDirective', () => {
         'input-date': '2024-03-22T15:20:00.000Z',
         'input-select': 'option1',
       };
-      expect(spy.callbacks.invalid.callCount).to.equal(0);
-      expect(spy.callbacks.valid.callCount).to.equal(1);
-      expect(spy.callbacks.valid.getCall(0).args[0]).to.eql(expectedFormData);
-      expect(spy.events.invalid.callCount).to.equal(0);
-      expect(spy.events.valid.callCount).to.equal(1);
-      expect(spy.events.valid.getCall(0).args[0]).to.eql(expectedFormData);
+      expect(spy.callbacks.invalid.mock.calls.length).to.equal(0);
+      expect(spy.callbacks.valid.mock.calls.length).to.equal(1);
+      expect(spy.callbacks.valid.mock.calls[0][0]).to.eql(expectedFormData);
+      expect(spy.events.invalid.mock.calls.length).to.equal(0);
+      expect(spy.events.valid.mock.calls.length).to.equal(1);
+      expect(spy.events.valid.mock.calls[0][0]).to.eql(expectedFormData);
     });
   });
 });

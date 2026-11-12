@@ -1,7 +1,9 @@
-import { expect } from '@open-wc/testing';
-import { elementUpdated, fixture } from '@open-wc/testing-helpers';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
+import { fixture, nextFrame } from '../../../vitest/lit-fixture.js';
 import { findActiveElement } from '../../lib/shadow-dom-utils.js';
 import '../cc-dialog/cc-dialog.js';
 import { CcConfirmEvent } from '../common.events.js';
@@ -11,7 +13,7 @@ import './cc-dialog-confirm-form.js';
 
 /** @param {CcDialog} ccDialogElement */
 async function getCancelButton(ccDialogElement) {
-  await elementUpdated(ccDialogElement);
+  await ccDialogElement.updateComplete;
   return ccDialogElement
     .querySelector('cc-dialog-confirm-form')
     .shadowRoot.querySelector('cc-dialog-confirm-actions')
@@ -21,7 +23,7 @@ async function getCancelButton(ccDialogElement) {
 
 /** @param {CcDialog} ccDialogElement */
 async function getSubmitButton(ccDialogElement) {
-  await elementUpdated(ccDialogElement);
+  await ccDialogElement.updateComplete;
   return ccDialogElement
     .querySelector('cc-dialog-confirm-form')
     .shadowRoot.querySelector('cc-dialog-confirm-actions')
@@ -31,7 +33,7 @@ async function getSubmitButton(ccDialogElement) {
 
 /** @param {CcDialog} ccDialogElement */
 async function getCcInputText(ccDialogElement) {
-  await elementUpdated(ccDialogElement);
+  await ccDialogElement.updateComplete;
   return ccDialogElement.querySelector('cc-dialog-confirm-form').shadowRoot.querySelector('cc-input-text');
 }
 
@@ -45,8 +47,8 @@ describe('cc-dialog-confirm-form', () => {
     `);
 
     const cancelButton = await getCancelButton(ccDialogElement);
-    cancelButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(cancelButton));
+    await ccDialogElement.updateComplete;
 
     expect(ccDialogElement.open).to.be.false;
   });
@@ -64,11 +66,11 @@ describe('cc-dialog-confirm-form', () => {
 
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'some text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     const cancelButton = await getCancelButton(ccDialogElement);
-    cancelButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(cancelButton));
+    await ccDialogElement.updateComplete;
 
     expect(ccInputText.value).to.equal('');
   });
@@ -84,8 +86,8 @@ describe('cc-dialog-confirm-form', () => {
       </cc-dialog>
     `);
     const submitButton = await getSubmitButton(ccDialogElement);
-    submitButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(submitButton));
+    await ccDialogElement.updateComplete;
 
     const ccInputText = await getCcInputText(ccDialogElement);
     expect(ccInputText.errorMessage).to.be.equal('You must enter a value');
@@ -103,11 +105,11 @@ describe('cc-dialog-confirm-form', () => {
     `);
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'wrong-text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     const submitButton = await getSubmitButton(ccDialogElement);
-    submitButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(submitButton));
+    await ccDialogElement.updateComplete;
 
     expect(ccInputText.errorMessage).to.be.equal('Invalid value. Enter "delete-me" as value');
   });
@@ -128,13 +130,13 @@ describe('cc-dialog-confirm-form', () => {
     );
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'wong-text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     const submitButton = await getSubmitButton(ccDialogElement);
-    submitButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(submitButton));
+    await ccDialogElement.updateComplete;
 
-    expect(confirmEventSpy.callCount).to.equal(0);
+    expect(confirmEventSpy.mock.calls.length).to.equal(0);
   });
 
   it('emits confirm event when form is successfully submitted', async () => {
@@ -153,13 +155,13 @@ describe('cc-dialog-confirm-form', () => {
     );
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'delete-me';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     const submitButton = await getSubmitButton(ccDialogElement);
-    submitButton.click();
-    await elementUpdated(ccDialogElement);
+    await userEvent.click(page.elementLocator(submitButton));
+    await ccDialogElement.updateComplete;
 
-    expect(confirmEventSpy.callCount).to.equal(1);
+    expect(confirmEventSpy.mock.calls.length).to.equal(1);
   });
 
   it('resets the form when the resetForm() method is called', async () => {
@@ -175,11 +177,11 @@ describe('cc-dialog-confirm-form', () => {
 
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'some text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     const confirmationForm = ccDialogElement.querySelector('cc-dialog-confirm-form');
     confirmationForm.resetForm();
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
     expect(ccInputText.value).to.equal('');
   });
 
@@ -198,8 +200,8 @@ describe('cc-dialog-confirm-form', () => {
       </div>
     `);
 
-    testTemplate.querySelector('button').click();
-    await elementUpdated(testTemplate);
+    await userEvent.click(page.elementLocator(testTemplate.querySelector('button')));
+    await nextFrame();
     const activeElement = findActiveElement();
     const ccDialogElement = testTemplate.querySelector('cc-dialog');
     const ccInputText = await getCcInputText(ccDialogElement);
@@ -221,11 +223,11 @@ describe('cc-dialog-confirm-form', () => {
 
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'some text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     // Close the dialog programmatically
     ccDialogElement.open = false;
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     expect(ccInputText.value).to.equal('');
   });
@@ -250,17 +252,17 @@ describe('cc-dialog-confirm-form', () => {
     const secondDialog = testTemplate.querySelector('cc-dialog:last-of-type');
     const ccInputText = await getCcInputText(firstDialog);
     ccInputText.value = 'some text';
-    await elementUpdated(testTemplate);
+    await nextFrame();
 
     // Close second dialog - should NOT reset the first dialog's form
     secondDialog.open = false;
-    await elementUpdated(testTemplate);
+    await nextFrame();
 
     expect(ccInputText.value).to.equal('some text');
 
     // Close first dialog - should reset the form
     firstDialog.open = false;
-    await elementUpdated(testTemplate);
+    await nextFrame();
 
     expect(ccInputText.value).to.equal('');
   });
@@ -280,11 +282,11 @@ describe('cc-dialog-confirm-form', () => {
 
     const ccInputText = await getCcInputText(ccDialogElement);
     ccInputText.value = 'some text';
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     // Close the dialog programmatically
     ccDialogElement.open = false;
-    await elementUpdated(ccDialogElement);
+    await ccDialogElement.updateComplete;
 
     expect(ccInputText.value).to.equal('');
   });

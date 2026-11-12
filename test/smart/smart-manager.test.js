@@ -1,14 +1,7 @@
-import { expect } from '@bundled-es-modules/chai';
-import { stub as rawStub } from 'hanbi';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../src/components/cc-smart-container/cc-smart-container.js';
 import { defineSmartComponentCore, updateRootContext } from '../../src/lib/smart/smart-manager.js';
-
-// hanbi should have a chained API IMO
-function stub(fn) {
-  const theStub = rawStub(fn);
-  theStub.passThrough();
-  return theStub;
-}
+import { fixture } from '../../vitest/lit-fixture.js';
 
 function sleep(delay) {
   return new Promise((resolve) => {
@@ -23,22 +16,24 @@ function $(root, selector) {
 // Those are not unit tests for the smart-manager.
 // They're more like e2e tests of how the smart-manager works with <cc-smart-container> in example situations.
 describe('smart components', () => {
-  const $main = document.querySelector('#main');
+  let $main;
   let history;
-  const onConnectStub = stub(() => history.push('onConnectStub'));
-  const onContextUpdateStub = stub(() => history.push('onContextUpdateStub'));
-  const onDisconnectStub = stub(() => history.push('onDisconnectStub'));
+  const onConnectStub = vi.fn(() => history.push('onConnectStub'));
+  const onContextUpdateStub = vi.fn(() => history.push('onContextUpdateStub'));
+  const onDisconnectStub = vi.fn(() => history.push('onDisconnectStub'));
   let defineComponentController;
   let defineComponentSignal;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    // The HTML entry point supplied this root before any components connected.
+    $main = await fixture('<div id="main"></div>');
     updateRootContext({});
     history = [];
     defineComponentController = new AbortController();
     defineComponentSignal = defineComponentController.signal;
-    onConnectStub.reset();
-    onContextUpdateStub.reset();
-    onDisconnectStub.reset();
+    onConnectStub.mockClear();
+    onContextUpdateStub.mockClear();
+    onDisconnectStub.mockClear();
   });
 
   afterEach(() => {
@@ -46,6 +41,7 @@ describe('smart components', () => {
     if (defineComponentController != null) {
       defineComponentController.abort();
     }
+    updateRootContext({});
   });
 
   describe('append element => onConnect then onContextUpdate', () => {
@@ -53,9 +49,9 @@ describe('smart components', () => {
       defineSmartComponentCore(
         {
           selector: 'my-component',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -67,8 +63,8 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.callCount).to.equal(0);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(0);
     });
 
     it('defineComponent, append container, append component ==> onConnect + onContextUpdate (1 level)', async () => {
@@ -78,9 +74,9 @@ describe('smart components', () => {
           params: {
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -93,8 +89,8 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
     });
 
     it('defineComponent, append container * 3 (ancestors), append component, update context * 3 ==> onConnect + multiple onContextUpdate (3 levels)', async () => {
@@ -106,9 +102,9 @@ describe('smart components', () => {
             two: { type: String },
             three: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -123,7 +119,7 @@ describe('smart components', () => {
       const [$component] = $($main, 'my-component');
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -136,7 +132,7 @@ describe('smart components', () => {
       $containerOne.context = { one: 'the-one-one' };
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -149,7 +145,7 @@ describe('smart components', () => {
       $containerTwo.context = { two: 'the-two-two' };
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(2).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[2]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -162,7 +158,7 @@ describe('smart components', () => {
       $containerThree.context = { three: 'the-three-three' };
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(3).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[3]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -175,7 +171,7 @@ describe('smart components', () => {
       $containerThree.context = { three: 'the-three-three', one: 'override' };
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(4).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[4]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -186,7 +182,7 @@ describe('smart components', () => {
       ]);
 
       // Make sure onConnect happened only once
-      expect(onConnectStub.callCount).to.equal(1);
+      expect(onConnectStub.mock.calls.length).to.equal(1);
     });
 
     it('defineComponent, append container, append component, update root context ==> onConnect + onContextUpdate (root context)', async () => {
@@ -198,9 +194,9 @@ describe('smart components', () => {
             tokenB: { type: String },
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -213,7 +209,7 @@ describe('smart components', () => {
       const [$component] = $($main, 'my-component');
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([
         $container,
         $component,
         {
@@ -224,7 +220,7 @@ describe('smart components', () => {
       updateRootContext({ tokenA: 'aaa' });
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([
         $container,
         $component,
         {
@@ -236,7 +232,7 @@ describe('smart components', () => {
       updateRootContext({ tokenB: 'bbb' });
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(2).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[2]).to.deep.equal([
         $container,
         $component,
         {
@@ -248,7 +244,7 @@ describe('smart components', () => {
       updateRootContext({ tokenA: 'aaa', tokenB: 'bbb' });
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(3).args).to.deep.equal([
+      expect(onContextUpdateStub.mock.calls[3]).to.deep.equal([
         $container,
         $component,
         {
@@ -259,7 +255,7 @@ describe('smart components', () => {
       ]);
 
       // Make sure onConnect happened only once
-      expect(onConnectStub.callCount).to.equal(1);
+      expect(onConnectStub.mock.calls.length).to.equal(1);
     });
 
     // SPECIAL CASES vv
@@ -278,16 +274,16 @@ describe('smart components', () => {
           params: {
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
     });
 
     it('defineComponent, append container, append component, remove component, append component ==> (onConnect + onContextUpdate) * 2', async () => {
@@ -297,9 +293,9 @@ describe('smart components', () => {
           params: {
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -312,16 +308,16 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
 
       $container.removeChild($component);
       await sleep(25);
       $container.appendChild($component);
 
       await sleep(25);
-      expect(onConnectStub.getCall(1).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[1]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([$container, $component, { one: 'the-one' }]);
     });
 
     it('append container, append component, defineComponent ==> onConnect + onContextUpdate * 3 (ignore duplicated contexts)', async () => {
@@ -337,9 +333,9 @@ describe('smart components', () => {
           params: {
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -352,7 +348,7 @@ describe('smart components', () => {
       $container.context = { one: 'the-one' };
 
       await sleep(25);
-      expect(onContextUpdateStub.callCount).to.equal(1);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(1);
     });
 
     it('append container, append component, defineComponent ==> onConnect + onContextUpdate * 3 (ignore unlisted params)', async () => {
@@ -369,9 +365,9 @@ describe('smart components', () => {
           params: {
             one: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -382,8 +378,8 @@ describe('smart components', () => {
       $container.context = { one: 'the-one', barfoo: 'barfoo' };
 
       await sleep(25);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
-      expect(onContextUpdateStub.callCount).to.equal(1);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(1);
     });
   });
 
@@ -392,9 +388,9 @@ describe('smart components', () => {
       defineSmartComponentCore(
         {
           selector: 'my-component',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -409,16 +405,16 @@ describe('smart components', () => {
       $container.removeChild($component);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
     });
 
     it('defineComponent, append container, append component, remove container ==> onDisconnect', async () => {
       defineSmartComponentCore(
         {
           selector: 'my-component',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -432,7 +428,7 @@ describe('smart components', () => {
       $main.removeChild($container);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
     });
   });
 
@@ -446,9 +442,9 @@ describe('smart components', () => {
             two: { type: String },
             three: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -467,8 +463,8 @@ describe('smart components', () => {
       $component.id = 'cmp';
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$containerThree, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$containerThree, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([
         $containerThree,
         $component,
         {
@@ -481,9 +477,9 @@ describe('smart components', () => {
       $containerTwo.appendChild($component);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
-      expect(onConnectStub.getCall(1).args).to.deep.equal([$containerTwo, $component]);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
+      expect(onConnectStub.mock.calls[1]).to.deep.equal([$containerTwo, $component]);
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([
         $containerTwo,
         $component,
         {
@@ -495,9 +491,9 @@ describe('smart components', () => {
       $containerOne.appendChild($component);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(2);
-      expect(onConnectStub.getCall(2).args).to.deep.equal([$containerOne, $component]);
-      expect(onContextUpdateStub.getCall(2).args).to.deep.equal([$containerOne, $component, { one: 'the-one' }]);
+      expect(onDisconnectStub.mock.calls.length).to.equal(2);
+      expect(onConnectStub.mock.calls[2]).to.deep.equal([$containerOne, $component]);
+      expect(onContextUpdateStub.mock.calls[2]).to.deep.equal([$containerOne, $component, { one: 'the-one' }]);
 
       expect(history).to.deep.equal([
         'onConnectStub',
@@ -520,9 +516,9 @@ describe('smart components', () => {
             two: { type: String },
             three: { type: String },
           },
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -537,22 +533,22 @@ describe('smart components', () => {
       const [$component] = $($containerThree, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$containerThree, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$containerThree, $component, { three: 'the-three' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$containerThree, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$containerThree, $component, { three: 'the-three' }]);
 
       $containerTwo.appendChild($component);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
-      expect(onConnectStub.getCall(1).args).to.deep.equal([$containerTwo, $component]);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([$containerTwo, $component, { two: 'the-two' }]);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
+      expect(onConnectStub.mock.calls[1]).to.deep.equal([$containerTwo, $component]);
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([$containerTwo, $component, { two: 'the-two' }]);
 
       $containerOne.appendChild($component);
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(2);
-      expect(onConnectStub.getCall(2).args).to.deep.equal([$containerOne, $component]);
-      expect(onContextUpdateStub.getCall(2).args).to.deep.equal([$containerOne, $component, { one: 'the-one' }]);
+      expect(onDisconnectStub.mock.calls.length).to.equal(2);
+      expect(onConnectStub.mock.calls[2]).to.deep.equal([$containerOne, $component]);
+      expect(onContextUpdateStub.mock.calls[2]).to.deep.equal([$containerOne, $component, { one: 'the-one' }]);
 
       expect(history).to.deep.equal([
         'onConnectStub',
@@ -572,9 +568,9 @@ describe('smart components', () => {
       defineSmartComponentCore(
         {
           selector: 'my-component.foo',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -587,23 +583,23 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.callCount).to.equal(0);
-      expect(onContextUpdateStub.callCount).to.equal(0);
+      expect(onConnectStub.mock.calls.length).to.equal(0);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(0);
 
       $component.classList.add('foo');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
     });
 
     it('defineComponent, append container, append component, unmatch selector ==> onDisconnect', async () => {
       defineSmartComponentCore(
         {
           selector: 'my-component.foo',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -616,26 +612,26 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
 
       $component.classList.remove('foo');
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
     });
 
     it('defineComponent * 2, append container, append component, change selector, remove component ==> (onConnect + onContextUpdate + disconnect) * 2', async () => {
-      const onConnectStubBar = stub(() => history.push('onConnectStubBar'));
-      const onContextUpdateStubBar = stub(() => history.push('onContextUpdateStubBar'));
-      const onDisconnectStubBar = stub(() => history.push('onDisconnectStubBar'));
+      const onConnectStubBar = vi.fn(() => history.push('onConnectStubBar'));
+      const onContextUpdateStubBar = vi.fn(() => history.push('onContextUpdateStubBar'));
+      const onDisconnectStubBar = vi.fn(() => history.push('onDisconnectStubBar'));
 
       defineSmartComponentCore(
         {
           selector: 'my-component.foo',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -643,9 +639,9 @@ describe('smart components', () => {
       defineSmartComponentCore(
         {
           selector: 'my-component.bar',
-          onConnect: onConnectStubBar.handler,
-          onContextUpdate: onContextUpdateStubBar.handler,
-          onDisconnect: onDisconnectStubBar.handler,
+          onConnect: onConnectStubBar,
+          onContextUpdate: onContextUpdateStubBar,
+          onDisconnect: onDisconnectStubBar,
         },
         defineComponentSignal,
       );
@@ -658,32 +654,32 @@ describe('smart components', () => {
       const [$component] = $($container, 'my-component');
 
       await sleep(25);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
-      expect(onDisconnectStub.callCount).to.equal(0);
-      expect(onConnectStubBar.callCount).to.equal(0);
-      expect(onContextUpdateStubBar.callCount).to.equal(0);
-      expect(onDisconnectStubBar.callCount).to.equal(0);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onDisconnectStub.mock.calls.length).to.equal(0);
+      expect(onConnectStubBar.mock.calls.length).to.equal(0);
+      expect(onContextUpdateStubBar.mock.calls.length).to.equal(0);
+      expect(onDisconnectStubBar.mock.calls.length).to.equal(0);
 
       $component.setAttribute('class', 'bar');
 
       await sleep(25);
-      expect(onConnectStub.callCount).to.equal(1);
-      expect(onContextUpdateStub.callCount).to.equal(1);
-      expect(onDisconnectStub.callCount).to.equal(1);
-      expect(onConnectStub.getCall(0).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStubBar.getCall(0).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
-      expect(onDisconnectStubBar.callCount).to.equal(0);
+      expect(onConnectStub.mock.calls.length).to.equal(1);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(1);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
+      expect(onConnectStub.mock.calls[0]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStubBar.mock.calls[0]).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onDisconnectStubBar.mock.calls.length).to.equal(0);
 
       $component.setAttribute('class', 'foo');
 
       await sleep(25);
-      expect(onConnectStub.getCall(1).args).to.deep.equal([$container, $component]);
-      expect(onContextUpdateStub.getCall(1).args).to.deep.equal([$container, $component, { one: 'the-one' }]);
-      expect(onDisconnectStub.callCount).to.equal(1);
-      expect(onConnectStubBar.callCount).to.equal(1);
-      expect(onContextUpdateStubBar.callCount).to.equal(1);
-      expect(onDisconnectStubBar.callCount).to.equal(1);
+      expect(onConnectStub.mock.calls[1]).to.deep.equal([$container, $component]);
+      expect(onContextUpdateStub.mock.calls[1]).to.deep.equal([$container, $component, { one: 'the-one' }]);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
+      expect(onConnectStubBar.mock.calls.length).to.equal(1);
+      expect(onContextUpdateStubBar.mock.calls.length).to.equal(1);
+      expect(onDisconnectStubBar.mock.calls.length).to.equal(1);
 
       // Make sure a component is disconnected before being connected again
       expect(history).to.deep.equal([
@@ -704,9 +700,9 @@ describe('smart components', () => {
       defineSmartComponentCore(
         {
           selector: 'my-component',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -720,16 +716,16 @@ describe('smart components', () => {
       defineComponentController.abort();
 
       await sleep(25);
-      expect(onDisconnectStub.callCount).to.equal(1);
+      expect(onDisconnectStub.mock.calls.length).to.equal(1);
     });
 
     it('defineComponent, append container, abort defineComponent, append component ==> nothing', async () => {
       defineSmartComponentCore(
         {
           selector: 'my-component',
-          onConnect: onConnectStub.handler,
-          onContextUpdate: onContextUpdateStub.handler,
-          onDisconnect: onDisconnectStub.handler,
+          onConnect: onConnectStub,
+          onContextUpdate: onContextUpdateStub,
+          onDisconnect: onDisconnectStub,
         },
         defineComponentSignal,
       );
@@ -743,9 +739,9 @@ describe('smart components', () => {
       $container.innerHTML = `<my-component></my-component>`;
 
       await sleep(25);
-      expect(onConnectStub.callCount).to.equal(0);
-      expect(onContextUpdateStub.callCount).to.equal(0);
-      expect(onDisconnectStub.callCount).to.equal(0);
+      expect(onConnectStub.mock.calls.length).to.equal(0);
+      expect(onContextUpdateStub.mock.calls.length).to.equal(0);
+      expect(onDisconnectStub.mock.calls.length).to.equal(0);
     });
   });
 });

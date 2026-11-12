@@ -1,7 +1,9 @@
-import { expect } from '@open-wc/testing';
-import { elementUpdated, fixture } from '@open-wc/testing-helpers';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+// eslint-disable-next-line import-x/extensions
+import { page, userEvent } from 'vitest/browser';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
+import { fixture } from '../../../vitest/lit-fixture.js';
 import { CcSelectEvent } from '../common.events.js';
 import './cc-picker.js';
 
@@ -21,9 +23,9 @@ function getSelectedTileIndexes(element) {
   return getTiles(element).flatMap((tile, index) => (tile.hasAttribute('selected') ? [index] : []));
 }
 
-async function clickTileAt(element, index) {
-  getLabels(element)[index].click();
-  await elementUpdated(element);
+async function clickTileAt(element, index, options) {
+  await userEvent.click(page.elementLocator(getLabels(element)[index]), options);
+  await element.updateComplete;
 }
 
 const OPTIONS = [
@@ -40,8 +42,8 @@ describe('cc-picker', () => {
       await clickTileAt(element, 1);
 
       expect(element.value).to.equal('TWO');
-      expect(spy.callCount).to.equal(1);
-      expect(spy.firstCall.args[0].detail).to.equal('TWO');
+      expect(spy.mock.calls.length).to.equal(1);
+      expect(spy.mock.calls[0][0].detail).to.equal('TWO');
       expect(getSelectedTileIndexes(element)).to.eql([1]);
     });
 
@@ -56,7 +58,7 @@ describe('cc-picker', () => {
       await clickTileAt(element, 1);
 
       expect(element.value).to.equal('TWO');
-      expect(spy.firstCall.args[0].detail).to.equal('TWO');
+      expect(spy.mock.calls[0][0].detail).to.equal('TWO');
     });
 
     it('moves the selection when another tile is clicked', async () => {
@@ -74,13 +76,14 @@ describe('cc-picker', () => {
       const element = await fixture(html`<cc-picker name="pick" .options=${OPTIONS} value="TWO" readonly></cc-picker>`);
       const spy = createEventSpy(element, CcSelectEvent.TYPE);
 
-      // the unselected radios are rendered disabled, so the click alone never reaches the handler
-      await clickTileAt(element, 0);
+      // Exercise a real pointer click despite the label's disabled control: skip
+      // Playwright's enabled check, not the browser's disabled-input behavior.
+      await clickTileAt(element, 0, { force: true });
       getRadios(element)[0].dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
-      await elementUpdated(element);
+      await element.updateComplete;
 
       expect(element.value).to.equal('TWO');
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('ignores input events coming from the slotted content', async () => {
@@ -92,10 +95,10 @@ describe('cc-picker', () => {
       const spy = createEventSpy(element, CcSelectEvent.TYPE);
 
       element.querySelector('#slotted').dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
-      await elementUpdated(element);
+      await element.updateComplete;
 
       expect(element.value).to.equal('TWO');
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('ignores input events coming from an option body', async () => {
@@ -110,10 +113,10 @@ describe('cc-picker', () => {
       const spy = createEventSpy(element, CcSelectEvent.TYPE);
 
       bodyInput.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
-      await elementUpdated(element);
+      await element.updateComplete;
 
       expect(element.value).to.equal('TWO');
-      expect(spy.callCount).to.equal(0);
+      expect(spy.mock.calls.length).to.equal(0);
     });
 
     it('lets the input event bubble out with the value already set', async () => {
@@ -123,9 +126,9 @@ describe('cc-picker', () => {
 
       await clickTileAt(element, 1);
 
-      expect(spy.callCount).to.equal(1);
-      expect(spy.firstCall.args[0].target).to.equal(element);
-      expect(spy.firstCall.args[0].target.value).to.equal('TWO');
+      expect(spy.mock.calls.length).to.equal(1);
+      expect(spy.mock.calls[0][0].target).to.equal(element);
+      expect(spy.mock.calls[0][0].target.value).to.equal('TWO');
     });
   });
 

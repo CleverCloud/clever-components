@@ -38,7 +38,12 @@ jobs:
       - name: '[Code Generation] Check global events map'
         run: pnpm run components:events-map-check
 
-      - name: '[Unit tests] Clever components'
+      - name: '[Prepare] Install Playwright Chromium'
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: '[Unit tests] Browser behavior (Chromium)'
+        run: pnpm run test:browser
+      - name: '[Accessibility tests] Stories and palette contrast (WTR)'
         run: pnpm run test
       - name: '[Unit tests] Node tests (CEM & ESLint custom rules)'
         run: pnpm run test:node

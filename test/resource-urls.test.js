@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { afterEach, describe, expect, it } from 'vitest';
 import { getAssetUrl, setAssetsBaseUrl } from '../src/lib/assets-url.js';
 import { getDevHubUrl, getDocUrl, setDevHubBaseUrl } from '../src/lib/dev-hub-url.js';
 

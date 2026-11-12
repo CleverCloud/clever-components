@@ -1,5 +1,6 @@
-import { expect, fixture } from '@open-wc/testing';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+import { fixture } from '../../../vitest/lit-fixture.js';
 import { VIRTUALIZER_PRIVATE_FIELDS } from './cc-logs.js';
 
 // cc-logs reaches into a few `@tanstack/virtual-core` internals (to detect user vs programmatic scrolls and to realign

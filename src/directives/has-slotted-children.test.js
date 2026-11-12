@@ -1,6 +1,6 @@
-import { defineCE, elementUpdated, expect } from '@open-wc/testing';
 import { LitElement, html } from 'lit';
-import { getElement } from '../../test/helpers/element-helper.js';
+import { describe, expect, it } from 'vitest';
+import { defineCE, fixture as getElement } from '../../vitest/lit-fixture.js';
 import { hasSlottedChildren } from './has-slotted-children.js';
 
 describe('hasSlottedChildrenDirective', () => {
@@ -103,7 +103,7 @@ describe('hasSlottedChildrenDirective', () => {
     expect(element.hasIsSlottedAttribute('slotName')).equal(true);
 
     element.innerHTML = 'toto';
-    await elementUpdated(element);
+    await element.updateComplete;
 
     expect(element.hasIsSlottedAttribute('slotName')).equal(false);
   });

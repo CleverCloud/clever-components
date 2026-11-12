@@ -1,4 +1,6 @@
 .idea
+.pi/
+.pnpm-store/
 *.s3cfg
 .env*
 .preview-index.html

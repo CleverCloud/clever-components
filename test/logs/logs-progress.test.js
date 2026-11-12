@@ -1,4 +1,4 @@
-import { expect } from '@open-wc/testing';
+import { describe, expect, it } from 'vitest';
 import { LogsProgress } from '../../src/lib/logs/logs-progress.js';
 
 describe('logs-progress', () => {

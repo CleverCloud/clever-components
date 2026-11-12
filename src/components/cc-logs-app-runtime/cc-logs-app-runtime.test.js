@@ -1,6 +1,6 @@
-import { expect } from '@open-wc/testing';
-import { fixture } from '@open-wc/testing-helpers';
 import { html } from 'lit';
+import { describe, expect, it } from 'vitest';
+import { fixture } from '../../../vitest/lit-fixture.js';
 import { createDeployment, createInstance } from '../../stories/fixtures/logs-instance.js';
 import './cc-logs-app-runtime.js';
 

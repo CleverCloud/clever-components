@@ -2,6 +2,7 @@ import json from '@rollup/plugin-json';
 import { rollupAdapter } from '@web/dev-server-rollup';
 import { chromeLauncher, defaultReporter, summaryReporter } from '@web/test-runner';
 import { globSync } from 'tinyglobby';
+import { browserTestExcludes, browserTestPatterns } from './vitest/browser-test-files.js';
 import { cemAnalyzerPlugin } from './web-test-runner/cem-analyzer-plugin.js';
 import { storyFileToA11yTestsFilePlugin } from './web-test-runner/story-file-to-a11y-tests-file-plugin.js';
 import { commonjsPluginWithConfig, esbuildBundlePluginWithConfig } from './web-test-runner/wds-common.js';
@@ -9,6 +10,8 @@ import { commonjsPluginWithConfig, esbuildBundlePluginWithConfig } from './web-t
 // sets the language used by the headless browser
 // normally we'd set it through the `chromeLauncher` options but it makes the debug mode crash
 process.env.LANGUAGE = 'en';
+
+const vitestTestFiles = globSync(browserTestPatterns, { ignore: browserTestExcludes });
 
 export default {
   filterBrowserLogs: ({ args }) => {
@@ -49,18 +52,21 @@ export default {
     config: {
       ui: 'bdd',
       timeout: '10000',
+      forbidOnly: process.env.CI === 'true',
     },
   },
   groups: [
     {
       name: 'unit',
-      files: ['test/**/*.test.*'],
+      files: ['test/**/*.test.*', ...vitestTestFiles.map((file) => `!${file}`)],
     },
     // Create a named group for every test file to enable running single tests. If a story file is `cc-example-component.stories.js`
     // then you can run `pnpm run test:group a11y:cc-example-component` to run only that component's a11y tests.
     // If a test file is `cc-example-component.test.js`, then you can run `pnpm run test:group test:cc-example-component to run only that component's unit tests.
     // adapted from https://github.com/shoelace-style/shoelace/blob/next/web-test-runner.config.js
-    ...globSync(['src/components/**/*.stories.js', 'src/components/**/*.test.js']).map((path) => {
+    ...globSync(['src/components/**/*.stories.js', 'src/components/**/*.test.js'], {
+      ignore: vitestTestFiles,
+    }).map((path) => {
       const { fileType, fileName } = path.match(/^.*\/(?<fileName>.*)\.(?<fileType>.*)\.js/).groups;
       return {
         name: `${fileType === 'test' ? fileType : 'a11y'}:${fileName}`,

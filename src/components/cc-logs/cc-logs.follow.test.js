@@ -1,5 +1,6 @@
-import { expect, fixture, nextFrame } from '@open-wc/testing';
 import { html } from 'lit';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { fixture, nextFrame } from '../../../vitest/lit-fixture.js';
 import './cc-logs.js';
 
 /** @param {number} length @param {number} offset */
@@ -55,8 +56,12 @@ function snap(el) {
 describe('cc-logs native follow', function () {
   // The "ResizeObserver loop completed with undelivered notifications" warning is benign and already filtered by the
   // project's web-test-runner config; swallow it here so it doesn't fail these strict, churn-heavy tests.
-  before(function () {
-    const original = window.onerror;
+  let original;
+  afterAll(() => {
+    window.onerror = original;
+  });
+  beforeAll(function () {
+    original = window.onerror;
     window.onerror = function (message, ...rest) {
       if (typeof message === 'string' && message.includes('ResizeObserver loop')) {
         return true;

@@ -1,11 +1,12 @@
-import { defineCE, elementUpdated, expect } from '@open-wc/testing';
-import * as hanbi from 'hanbi';
 import { html } from 'lit';
 import { createRef, ref } from 'lit/directives/ref.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CcFormControlElement } from '../../src/lib/form/cc-form-control-element.abstract.js';
 import { ValidValidator, Validation, createValidator } from '../../src/lib/form/validation.js';
 import { isStringEmpty } from '../../src/lib/utils.js';
-import { getElement } from '../helpers/element-helper.js';
+import { defineCE, fixture as getElement, nextFrame } from '../../vitest/lit-fixture.js';
+
+afterEach(() => vi.restoreAllMocks());
 
 function getCustomElement(inputSettings = {}) {
   const defaultSettings = {
@@ -112,7 +113,7 @@ async function getFormControlElement(inputSettings = {}) {
     element,
     async setValue(value) {
       element.value = value;
-      await elementUpdated(element);
+      await element.updateComplete;
     },
   };
 }
@@ -213,32 +214,32 @@ describe('InputElement', () => {
     });
 
     it('should call validator with value as first argument', async () => {
-      const spy = hanbi.spy();
+      const spy = vi.fn();
 
       const formControl = await getFormControlElement({
         validator: {
           validate: (value, formData) => {
-            spy.handler(value, formData);
+            spy(value, formData);
             return Validation.VALID;
           },
         },
       });
-      spy.reset();
+      spy.mockClear();
 
       await formControl.setValue('current value');
 
-      expect(spy.callCount).to.eql(1);
-      expect(spy.firstCall.args[0]).to.eql('current value');
-      expect(spy.firstCall.args[1]).to.eql({});
+      expect(spy.mock.calls.length).to.eql(1);
+      expect(spy.mock.calls[0][0]).to.eql('current value');
+      expect(spy.mock.calls[0][1]).to.eql({});
     });
 
     it('should call validator with form data as second argument', async () => {
-      const spy = hanbi.spy();
+      const spy = vi.fn();
 
       const customElement = getCustomElement({
         validator: {
           validate: (value, formData) => {
-            spy.handler(value, formData);
+            spy(value, formData);
             return Validation.VALID;
           },
         },
@@ -249,14 +250,15 @@ describe('InputElement', () => {
       const element = await getElement(
         `<form><${customElement} name="input"></${customElement}><input name="another-input" value="another input value"></form>`,
       );
-      spy.reset();
+      spy.mockClear();
 
-      element.querySelector(customElement).value = 'current value';
-      await elementUpdated(element);
+      const control = element.querySelector(customElement);
+      control.value = 'current value';
+      await control.updateComplete;
 
-      expect(spy.callCount).to.eql(1);
-      expect(spy.firstCall.args[0]).to.eql('current value');
-      expect(spy.firstCall.args[1]).to.eql({
+      expect(spy.mock.calls.length).to.eql(1);
+      expect(spy.mock.calls[0][0]).to.eql('current value');
+      expect(spy.mock.calls[0][1]).to.eql({
         input: 'current value',
         'another-input': 'another input value',
       });
@@ -323,7 +325,7 @@ describe('InputElement', () => {
       await formControl.setValue('invalid');
       formControl.element.validate();
       formControl.element.reportInlineValidity();
-      await elementUpdated(formControl.element);
+      await formControl.element.updateComplete;
 
       await formControl.setValue('valid');
       formControl.element.validate();
@@ -419,11 +421,11 @@ describe('InputElement', () => {
   });
 
   it('should call the _getFormControlData method to get form data', async () => {
-    const spy = hanbi.spy();
+    const spy = vi.fn();
 
     const customElement = getCustomElement({
       formControlData: () => {
-        spy.handler();
+        spy();
         return 'expected value';
       },
     });
@@ -431,7 +433,7 @@ describe('InputElement', () => {
     /** @type {HTMLFormElement} */
     await getElement(`<form><${customElement} name="input"></${customElement}></form>`);
 
-    expect(spy.callCount).to.eql(1);
+    expect(spy.mock.calls.length).to.eql(1);
   });
 
   it('should provide the form data that is returned by the _getFormControlData', async () => {
@@ -451,8 +453,9 @@ describe('InputElement', () => {
     /** @type {HTMLFormElement} */
     const element = await getElement(`<form><${customElement} name="input"></${customElement}></form>`);
 
-    element.querySelector(customElement).value = 'current value';
-    await elementUpdated(element);
+    const control = element.querySelector(customElement);
+    control.value = 'current value';
+    await control.updateComplete;
 
     expect(new FormData(element).get('input')).to.eql('current value');
   });
@@ -462,7 +465,7 @@ describe('InputElement', () => {
     await formControl.setValue('valid');
 
     formControl.element.errorMessage = 'another error message';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
     expect(formControl.element.validity.valid).to.eql(false);
   });
@@ -471,10 +474,10 @@ describe('InputElement', () => {
     const formControl = await getFormControlElement();
     await formControl.setValue('valid');
     formControl.element.errorMessage = 'another error message';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
     formControl.element.errorMessage = '';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
     expect(formControl.element.validity.valid).to.eql(true);
   });
@@ -484,7 +487,7 @@ describe('InputElement', () => {
     await formControl.setValue('valid');
 
     formControl.element.errorMessage = 'another error message';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
     expect(formControl.element.validationMessage).to.eql('another error message');
   });
@@ -494,7 +497,7 @@ describe('InputElement', () => {
     await formControl.setValue('valid');
 
     formControl.element.errorMessage = await getElement('<div>another<br><b>error</> <i>message</i>');
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
     expect(formControl.element.validationMessage).to.eql('another error message');
   });
@@ -502,96 +505,92 @@ describe('InputElement', () => {
   it('should call validate method when value changes', async () => {
     const formControl = await getFormControlElement();
 
-    const validateStub = hanbi.stubMethod(formControl.element, 'validate');
+    const validateStub = vi.spyOn(formControl.element, 'validate').mockImplementation(() => {});
     await formControl.setValue('valid');
 
-    expect(validateStub.callCount).to.eql(1);
+    expect(validateStub.mock.calls.length).to.eql(1);
   });
 
   it('should call validate method when customValidator changes', async () => {
     const formControl = await getFormControlElement();
 
-    const validateStub = hanbi.stubMethod(formControl.element, 'validate');
+    const validateStub = vi.spyOn(formControl.element, 'validate').mockImplementation(() => {});
     formControl.element.customValidator = {
       validate(_value, _formData) {
         return Validation.VALID;
       },
     };
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(validateStub.callCount).to.eql(1);
+    expect(validateStub.mock.calls.length).to.eql(1);
   });
 
   it('should call validate method when customErrorMessages changes', async () => {
     const formControl = await getFormControlElement();
 
-    const validateStub = hanbi.stubMethod(formControl.element, 'validate');
+    const validateStub = vi.spyOn(formControl.element, 'validate').mockImplementation(() => {});
     formControl.element.customErrorMessages = {};
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(validateStub.callCount).to.eql(1);
+    expect(validateStub.mock.calls.length).to.eql(1);
   });
 
   it('should call validate method when errorMessage property changes to something empty', async () => {
     const formControl = await getFormControlElement();
 
-    const validateStub = hanbi.stubMethod(formControl.element, 'validate');
+    const validateStub = vi.spyOn(formControl.element, 'validate').mockImplementation(() => {});
     formControl.element.errorMessage = '';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(validateStub.called).to.eql(true);
+    expect(validateStub).toHaveBeenCalled();
   });
 
   it('should not call validate method when errorMessage property changes to something not empty', async () => {
     const formControl = await getFormControlElement();
 
-    const validateStub = hanbi.stubMethod(formControl.element, 'validate');
+    const validateStub = vi.spyOn(formControl.element, 'validate').mockImplementation(() => {});
     formControl.element.errorMessage = 'an error message';
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(validateStub.called).to.eql(false);
+    expect(validateStub).not.toHaveBeenCalled();
   });
 
   it('should use customValidator and built-in validator', async () => {
     const customValidator = new ValidValidator();
-    const customValidatorSpy = hanbi.stubMethod(customValidator, 'validate');
-    customValidatorSpy.passThrough();
+    const customValidatorSpy = vi.spyOn(customValidator, 'validate');
 
     const builtInValidator = new ValidValidator();
-    const builtInValidatorSpy = hanbi.stubMethod(builtInValidator, 'validate');
-    builtInValidatorSpy.passThrough();
+    const builtInValidatorSpy = vi.spyOn(builtInValidator, 'validate');
 
     const formControl = await getFormControlElement({
       validator: builtInValidator,
     });
 
     formControl.element.customValidator = customValidator;
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(builtInValidatorSpy.called).to.eql(true);
-    expect(customValidatorSpy.called).to.eql(true);
+    expect(builtInValidatorSpy).toHaveBeenCalled();
+    expect(customValidatorSpy).toHaveBeenCalled();
   });
 
   it('should use built-in validator before customValidator', async () => {
     const customValidator = new ValidValidator();
-    const customValidatorSpy = hanbi.stubMethod(customValidator, 'validate');
-    customValidatorSpy.passThrough();
+    const customValidatorSpy = vi.spyOn(customValidator, 'validate');
 
     const builtInValidator = {
       validate: () => Validation.invalid('invalid'),
     };
-    const builtInValidatorSpy = hanbi.stubMethod(builtInValidator, 'validate');
-    builtInValidatorSpy.passThrough();
+    const builtInValidatorSpy = vi.spyOn(builtInValidator, 'validate');
 
     const formControl = await getFormControlElement({
       validator: builtInValidator,
     });
 
     formControl.element.customValidator = customValidator;
-    await elementUpdated(formControl.element);
+    await formControl.element.updateComplete;
 
-    expect(builtInValidatorSpy.called).to.eql(true);
-    expect(customValidatorSpy.called).to.eql(false);
+    expect(builtInValidatorSpy).toHaveBeenCalled();
+    expect(customValidatorSpy).not.toHaveBeenCalled();
   });
 
   it('should reset value using the resetValue property when resetting <form>', async () => {
@@ -606,7 +605,7 @@ describe('InputElement', () => {
     formControlElement.resetValue = 'reset value';
 
     formElement.reset();
-    await elementUpdated(formElement);
+    await nextFrame();
 
     expect(formControlElement.value).to.eql('reset value');
   });

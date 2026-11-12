@@ -1,7 +1,7 @@
-import * as hanbi from 'hanbi';
+import { vi } from 'vitest';
 
 /**
- * @import { Stub } from 'hanbi'
+ * @import { Mock } from 'vitest'
  */
 
 /**
@@ -9,10 +9,10 @@ import * as hanbi from 'hanbi';
  *
  * @param {EventTarget} element
  * @param {string} eventType
- * @return {Stub<(event: Event) => void>}
+ * @return {Mock<(event: Event) => void>}
  */
 export function createEventSpy(element, eventType) {
-  const spy = hanbi.spy();
-  element.addEventListener(eventType, spy.handler);
+  const spy = vi.fn();
+  element.addEventListener(eventType, spy);
   return spy;
 }

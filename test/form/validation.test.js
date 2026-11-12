@@ -1,5 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
-import * as hanbi from 'hanbi';
+import { describe, expect, it, vi } from 'vitest';
 import {
   combineValidators,
   createValidator,
@@ -181,7 +180,7 @@ describe('validation', () => {
       constructor(valid, code) {
         this._valid = valid;
         this._code = code;
-        this.spy = hanbi.spy();
+        this.spy = vi.fn();
       }
 
       /**
@@ -190,7 +189,7 @@ describe('validation', () => {
        * @return {Validity}
        */
       validate(value, _formData) {
-        this.spy.handler(value, _formData);
+        this.spy(value, _formData);
         return this._valid ? Validation.VALID : Validation.invalid(this._code);
       }
     }
@@ -204,9 +203,9 @@ describe('validation', () => {
 
         validator.validate('value', {});
 
-        expect(v1.spy.callCount).to.eql(1);
-        expect(v2.spy.callCount).to.eql(0);
-        expect(v3.spy.callCount).to.eql(0);
+        expect(v1.spy.mock.calls.length).to.eql(1);
+        expect(v2.spy.mock.calls.length).to.eql(0);
+        expect(v3.spy.mock.calls.length).to.eql(0);
       });
 
       it('should call all validators until valid (second)', () => {
@@ -217,9 +216,9 @@ describe('validation', () => {
 
         validator.validate('value', {});
 
-        expect(v1.spy.callCount).to.eql(1);
-        expect(v2.spy.callCount).to.eql(1);
-        expect(v3.spy.callCount).to.eql(0);
+        expect(v1.spy.mock.calls.length).to.eql(1);
+        expect(v2.spy.mock.calls.length).to.eql(1);
+        expect(v3.spy.mock.calls.length).to.eql(0);
       });
 
       it('should call all validators until valid (third)', () => {
@@ -230,9 +229,9 @@ describe('validation', () => {
 
         validator.validate('value', {});
 
-        expect(v1.spy.callCount).to.eql(1);
-        expect(v2.spy.callCount).to.eql(1);
-        expect(v3.spy.callCount).to.eql(1);
+        expect(v1.spy.mock.calls.length).to.eql(1);
+        expect(v2.spy.mock.calls.length).to.eql(1);
+        expect(v3.spy.mock.calls.length).to.eql(1);
       });
 
       it('should return first validator result', () => {
@@ -279,9 +278,13 @@ describe('validation', () => {
 
         validator.validate(value, formData);
 
-        expect(v1.spy.calledWith(value, formData)).to.eql(true);
-        expect(v2.spy.calledWith(value, formData)).to.eql(true);
-        expect(v3.spy.calledWith(value, formData)).to.eql(true);
+        expect(v1.spy).toHaveBeenCalledWith(value, formData);
+        expect(v2.spy).toHaveBeenCalledWith(value, formData);
+        expect(v3.spy).toHaveBeenCalledWith(value, formData);
+        // Hanbi's calledWith used reference equality, not deep equality.
+        expect(v1.spy.mock.calls[0][1]).toBe(formData);
+        expect(v2.spy.mock.calls[0][1]).toBe(formData);
+        expect(v3.spy.mock.calls[0][1]).toBe(formData);
       });
     });
 

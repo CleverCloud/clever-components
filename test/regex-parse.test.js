@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { parseRegex } from '../src/lib/regex-parse.js';
 
 describe('parseRegex function', () => {

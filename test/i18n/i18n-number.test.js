@@ -1,4 +1,4 @@
-import { expect } from '@bundled-es-modules/chai';
+import { describe, expect, it } from 'vitest';
 import { prepareNumberBytesFormatter, prepareNumberUnitFormatter } from '../../src/lib/i18n/i18n-number.js';
 
 describe('prepareNumberUnitFormatter', () => {

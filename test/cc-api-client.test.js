@@ -1,5 +1,5 @@
-import { expect } from '@bundled-es-modules/chai';
 import { GetProfileCommand } from '@clevercloud/client/cc-api-commands/profile/get-profile-command.js';
+import { describe, expect, it } from 'vitest';
 import { getCcApiClientWithOAuth, getCcApiClientWithToken } from '../src/lib/cc-api-client.js';
 
 /**

@@ -1,33 +1,32 @@
-import { expect } from '@bundled-es-modules/chai';
-import * as hanbi from 'hanbi';
+import { describe, expect, it, vi } from 'vitest';
 import { MemoryCache } from '../src/lib/memory-cache.js';
 
 describe('memory cache', function () {
   it('should call provided function when cache miss', function () {
-    const spy = hanbi.spy();
+    const spy = vi.fn();
 
-    new MemoryCache(spy.handler).get('miss');
-    expect(spy.called).to.equal(true);
-    expect(spy.calledWith('miss')).to.equal(true);
+    new MemoryCache(spy).get('miss');
+    expect(spy).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith('miss');
   });
 
   it('should not call provided function when cache hit', function () {
-    const spy = hanbi.spy();
+    const spy = vi.fn();
 
-    const memoryCache = new MemoryCache(spy.handler);
+    const memoryCache = new MemoryCache(spy);
     memoryCache.get('key');
-    spy.reset();
+    spy.mockClear();
 
     memoryCache.get('key');
-    expect(spy.called).to.equal(false);
+    expect(spy).not.toHaveBeenCalled();
   });
 
   it('should call key serializer function', function () {
-    const spy = hanbi.spy();
+    const spy = vi.fn();
 
-    new MemoryCache(() => null, null, spy.handler).get('key');
-    expect(spy.called).to.equal(true);
-    expect(spy.calledWith('key')).to.equal(true);
+    new MemoryCache(() => null, null, spy).get('key');
+    expect(spy).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith('key');
   });
 
   it('should return the value returned by the provided function', function () {
