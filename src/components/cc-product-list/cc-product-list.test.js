@@ -1,5 +1,6 @@
 import { expect } from '@open-wc/testing';
 import { elementUpdated, fixture } from '@open-wc/testing-helpers';
+import { resetMouse, sendMouse } from '@web/test-runner-commands';
 import { html } from 'lit';
 import { createEventSpy } from '../../../test/helpers/event-helper.js';
 import { CcInputEvent } from '../common.events.js';
@@ -47,6 +48,20 @@ async function clickCategory(element, value) {
 
 async function clickAllCategories(element) {
   element.shadowRoot.querySelector('input[type="radio"][data-all-categories]').click();
+  await elementUpdated(element);
+}
+
+/**
+ * Clicks with a real pointer, so that the browser also focuses the radio and scrolls it into view.
+ *
+ * @param {HTMLElement} element
+ * @param {number} index
+ */
+async function pointerClickCategoryAt(element, index) {
+  const label = element.shadowRoot.querySelectorAll('.category-filter label')[index];
+  const { left, top, width, height } = label.getBoundingClientRect();
+  await sendMouse({ type: 'click', position: [Math.round(left + width / 2), Math.round(top + height / 2)] });
+  await resetMouse();
   await elementUpdated(element);
 }
 
@@ -140,6 +155,32 @@ describe('cc-product-list', () => {
       await typeInSearch(element, 'postgre');
 
       expect(filterChangeSpy.lastCall.args[0].detail).to.deep.equal({ categoryFilter: null, textFilter: 'postgre' });
+    });
+  });
+
+  // a scroller that is not positioned, inside an ancestor that is: a radio placed outside of the component would escape
+  // the scroller, and focusing it would scroll the ancestor instead
+  // see https://github.com/CleverCloud/clever-components/issues/1858
+  describe('focus scroll', () => {
+    it('does not scroll a positioned ancestor of the scroller when a category is clicked', async () => {
+      const frame = await fixture(html`
+        <div style="position: relative; height: 300px; overflow: hidden">
+          <div class="scroller" style="height: 100%; overflow-y: auto">
+            <div style="height: 600px"></div>
+            <cc-product-list .productsByCategories=${PRODUCTS_BY_CATEGORIES}></cc-product-list>
+            <div style="height: 600px"></div>
+          </div>
+        </div>
+      `);
+      const scroller = frame.querySelector('.scroller');
+      const element = frame.querySelector('cc-product-list');
+      scroller.scrollTop = 600;
+
+      await pointerClickCategoryAt(element, 1);
+
+      expect(getCheckedCategories(element)).to.deep.equal(['databases']);
+      expect(frame.scrollTop).to.equal(0);
+      expect(scroller.scrollTop).to.equal(600);
     });
   });
 });
