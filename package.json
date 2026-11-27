@@ -183,7 +183,7 @@
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@clevercloud/client": "^12.6.8"
+    "@clevercloud/client": "^12.6.13"
   },
   "customElements": "dist/custom-elements.json"
 }
