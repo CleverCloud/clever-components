@@ -8,10 +8,11 @@ import { getDevHubUrl } from '../../lib/dev-hub-url.js';
  * @import { CheckKeycloakVersionCommandOutput } from '@clevercloud/client/cc-api-commands/keycloak/check-keycloak-version-command.types.js'
  * @import { CheckOtoroshiVersionCommandOutput } from '@clevercloud/client/cc-api-commands/otoroshi/check-otoroshi-version-command.types.js'
  * @import { CheckMetabaseVersionCommandOutput } from '@clevercloud/client/cc-api-commands/metabase/check-metabase-version-command.types.js'
+ * @import { CheckMatomoVersionCommandOutput } from '@clevercloud/client/cc-api-commands/matomo/check-matomo-version-command.types.js'
  */
 
 /**
- * @param {CheckKeycloakVersionCommandOutput | CheckOtoroshiVersionCommandOutput | CheckMetabaseVersionCommandOutput} operatorVersionInfo
+ * @param {CheckKeycloakVersionCommandOutput | CheckOtoroshiVersionCommandOutput | CheckMetabaseVersionCommandOutput | CheckMatomoVersionCommandOutput} operatorVersionInfo
  * @returns {AddonInfoStateLoaded['version']}
  **/
 export function formatVersionState(operatorVersionInfo) {
