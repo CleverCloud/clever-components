@@ -14,6 +14,7 @@ import {
   mysqlInfo,
   networkGroupInfo,
   otoroshiInfo,
+  otoroshiWithOptionalAddonsInfo,
   postgresqlInfo,
   pulsarInfo,
   redisInfo,
@@ -285,6 +286,26 @@ export const otoroshi = makeStory(conf, {
       state: {
         type: 'loading',
         ...otoroshiInfo,
+      },
+      docLink: {
+        text: i18n('cc-addon-info.doc-link.otoroshi'),
+        href: getDocUrl('/addons/otoroshi'),
+      },
+      innerHTML: `
+        <p slot="billing">Operator services and management fees are added to the price of these resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.</p>
+`,
+    },
+  ],
+});
+
+export const otoroshiWithOptionalAddons = makeStory(conf, {
+  /** @type {Partial<CcAddonInfo>[]} */
+  items: [
+    {
+      /** @type {AddonInfoStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...otoroshiWithOptionalAddonsInfo,
       },
       docLink: {
         text: i18n('cc-addon-info.doc-link.otoroshi'),
