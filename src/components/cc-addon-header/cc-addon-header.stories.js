@@ -248,8 +248,8 @@ export const deploymentStatusWithDeployingState = makeStory(conf, {
           },
         ],
         actions: {
-          restart: true,
-          rebuildAndRestart: true,
+          restart: false,
+          rebuildAndRestart: false,
         },
         productStatus: fakeString(10),
         deploymentStatus: 'deploying',
@@ -278,8 +278,8 @@ export const deploymentStatusWithActiveState = makeStory(conf, {
           },
         ],
         actions: {
-          restart: true,
-          rebuildAndRestart: true,
+          restart: false,
+          rebuildAndRestart: false,
         },
         productStatus: fakeString(10),
         deploymentStatus: 'active',
@@ -309,8 +309,8 @@ export const deploymentStatusWithFailedState = makeStory(conf, {
           },
         ],
         actions: {
-          restart: true,
-          rebuildAndRestart: true,
+          restart: false,
+          rebuildAndRestart: false,
         },
         productStatus: fakeString(10),
         deploymentStatus: 'failed',
