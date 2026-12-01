@@ -47,6 +47,8 @@ const SKELETON_ADDON_INFO = {
  * A component to display various info about an add-on (name, plan, version...).
  *
  * @cssdisplay block
+ *
+ * @slot actions - Additional actions displayed after the built-in ones. Use it for actions the component does not handle itself, such as a button opening a confirmation dialog. Slotted elements are not put in skeleton mode while loading: set `skeleton` on them yourself.
  */
 export class CcAddonHeader extends LitElement {
   static get properties() {
@@ -210,6 +212,7 @@ export class CcAddonHeader extends LitElement {
                   </cc-button>
                 `
               : ''}
+            <slot name="actions"></slot>
           </div>
         </div>
 
@@ -330,13 +333,15 @@ export class CcAddonHeader extends LitElement {
         }
 
         .actions cc-link,
-        .actions cc-button {
+        .actions cc-button,
+        .actions ::slotted(*) {
           flex: 1 1 auto;
         }
 
         @container (max-width: 59em) {
           .actions cc-link,
-          .actions cc-button {
+          .actions cc-button,
+          .actions ::slotted(*) {
             flex: 0 0 auto;
           }
         }
@@ -351,14 +356,16 @@ export class CcAddonHeader extends LitElement {
             width: 100%;
           }
 
-          .actions cc-button {
+          .actions cc-button,
+          .actions ::slotted(*) {
             flex: 1 0 min(100%, 12.5em);
           }
         }
 
         @container (max-width: 28em) {
           .actions cc-link,
-          .actions cc-button {
+          .actions cc-button,
+          .actions ::slotted(*) {
             flex: 1 0 min(100%, 12.5em);
           }
         }
