@@ -208,12 +208,18 @@ export class CcProductList extends LitElement {
           margin-block-end: var(--cc-spacing-3, 0.5em);
         }
 
+        /*
+         * Positioned so that the hidden radios stay next to the categories, whatever the host page around.
+         * Without it, they are placed against a positioned ancestor of the host page: they do not scroll with the categories,
+         * and focusing one scrolls that ancestor.
+         */
         .category-filter {
           border: none;
           display: flex;
           flex-wrap: wrap;
           gap: var(--cc-spacing-1, 0.25em);
           padding: 0;
+          position: relative;
         }
 
         label:hover {
