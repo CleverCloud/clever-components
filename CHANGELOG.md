@@ -5,6 +5,39 @@ title: 'Changelog'
 
 # Changelog
 
+## [27.0.0](https://github.com/CleverCloud/clever-components/compare/26.11.0...27.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **@clevercloud/client:** version `12.6.13` of `@clevercloud/client` contains changes essential for the `cc-addon-header` and `cc-addon-info` smart components of following products:
+    - Matomo (the client exposes new commands to allow updating the version),
+    - Keycloak (the client now exposes the `monthlyActiveUsers` field),
+    - Otoroshi (the client now exposes other linked services like Cellar)
+
+### 🚀 Features
+
+* **@clevercloud/client:** upgrade peer dep to `12.6.13` ([6fd1ca9](https://github.com/CleverCloud/clever-components/commit/6fd1ca917ccaffb188731aa6a16b9b2737cc2cf1))
+* **cc-addon-info.smart-keycloak:** show `monthlyActiveUsers` ([7102137](https://github.com/CleverCloud/clever-components/commit/710213796a7885160a3cc0b808fa9229b9149aea)), closes [#1902](https://github.com/CleverCloud/clever-components/issues/1902)
+* **cc-addon-info.smart-matomo:** support updating version ([6d01df6](https://github.com/CleverCloud/clever-components/commit/6d01df683dde69fe163ac5b5f5ac9ede7ad3f2f2)), closes [#1904](https://github.com/CleverCloud/clever-components/issues/1904)
+* **cc-addon-info.smart-otoroshi:** add other possible add-ons to the list of linked services ([ac1099a](https://github.com/CleverCloud/clever-components/commit/ac1099a8040c61b7d8fe182e38aa19323ac22741)), closes [#1903](https://github.com/CleverCloud/clever-components/issues/1903)
+* **cc-addon-info:** add `monthlyActiveUsers` field ([c517c6b](https://github.com/CleverCloud/clever-components/commit/c517c6b8ec8491c11fc0ad09c6929f1d3a9cb533)), closes [#1902](https://github.com/CleverCloud/clever-components/issues/1902)
+* **cc-product-card, cc-product-list:** add badges and an additional text ([3490bed](https://github.com/CleverCloud/clever-components/commit/3490bedc3101753b0b2abf01d1cfa469c7ce31a9))
+
+
+### 🐛 Bug Fixes
+
+* **cc-logs-addon-runtime:** sanitize the `dateRangeSelection` property ([1c9555a](https://github.com/CleverCloud/clever-components/commit/1c9555ac278463b2daa506ff983ce07247513738)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-addon-runtime:** sanitize the date range selection read from the context ([7b3dd78](https://github.com/CleverCloud/clever-components/commit/7b3dd78a3b96bea32ed173a1de84f4fa3b678f64)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-app-access:** sanitize the `dateRangeSelection` property ([4d0e8c5](https://github.com/CleverCloud/clever-components/commit/4d0e8c52af045aa76e4ef3b5106616bf6e55bd6c)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-app-access:** sanitize the date range selection read from the context ([85b1516](https://github.com/CleverCloud/clever-components/commit/85b151696b3ecabcc1c344ad12c78d239b0987a5)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-app-runtime:** sanitize the `dateRangeSelection` property ([0fe8656](https://github.com/CleverCloud/clever-components/commit/0fe86565b63238ad27422c1159b9893ba50a1214)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-app-runtime:** sanitize the date range selection read from the context ([c96c321](https://github.com/CleverCloud/clever-components/commit/c96c321216df7e5ef09a20ef37e2137c34f795d7)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-logs-date-range-selector:** never apply nor dispatch a malformed selection ([812c685](https://github.com/CleverCloud/clever-components/commit/812c685178d4df7a633c10275b81d68ac1ce87d9)), closes [#1911](https://github.com/CleverCloud/clever-components/issues/1911)
+* **cc-picker, cc-product-list, cc-range-selector, cc-zone-picker:** anchor hidden inputs ([6ec4631](https://github.com/CleverCloud/clever-components/commit/6ec46316081c32ffa35f44f83fa68ed2c0391f75)), closes [#1858](https://github.com/CleverCloud/clever-components/issues/1858)
+* **cc-picker, cc-range-selector:** drop the pointer cursor on the legend ([023feb6](https://github.com/CleverCloud/clever-components/commit/023feb65ad19d494327d4e9a24ac2c5929afed8d)), closes [#1901](https://github.com/CleverCloud/clever-components/issues/1901)
+* **cc-token-api-list:** add message for non GitHub accounts with no passwords ([e24eb5e](https://github.com/CleverCloud/clever-components/commit/e24eb5ea2ae0370c0b665f5b81ac3bd115319485)), closes [#1905](https://github.com/CleverCloud/clever-components/issues/1905)
+
 ## [26.11.0](https://github.com/CleverCloud/clever-components/compare/26.10.1...26.11.0) (2026-11-25)
 
 
