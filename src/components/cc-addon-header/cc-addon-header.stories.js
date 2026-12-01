@@ -167,6 +167,30 @@ export const withOpenLinkAndActions = makeStory(conf, {
   ],
 });
 
+export const withActionsSlot = makeStory(conf, {
+  items: [
+    {
+      /** @type {CcAddonHeaderStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...kubernetesData,
+      },
+      innerHTML: `<cc-button slot="actions" danger outlined>Custom action</cc-button>`,
+    },
+    {
+      /** @type {CcAddonHeaderStateLoading} */
+      state: {
+        type: 'loading',
+        configLink: {
+          href: fakeString(15),
+          fileName: fakeString(15),
+        },
+      },
+      innerHTML: `<cc-button slot="actions" skeleton>Custom action</cc-button>`,
+    },
+  ],
+});
+
 export const withProductStatus = makeStory(conf, {
   items: [
     {
