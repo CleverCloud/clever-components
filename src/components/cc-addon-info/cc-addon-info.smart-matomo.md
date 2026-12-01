@@ -44,11 +44,13 @@ interface GrafanaLink {
 
 ## 🌐 API endpoints
 
-| Method   | URL                                                 | Cache?  |
-|----------|-----------------------------------------------------|---------|
-| `GET`    | `/v2/organisations/${ownerId}/addons/${addonId}`    | Default |
-| `GET`    | `/v4/addon-providers/addon-matomo/addons/${realId}` | Default |
-| `GET`    | `/v2/organisations/${ownerId}/grafana`              | Default |
+| Method   | URL                                                                | Cache?  |
+|----------|--------------------------------------------------------------------|---------|
+| `GET`    | `/v2/organisations/${ownerId}/addons/${addonId}`                   | Default |
+| `GET`    | `/v4/addon-providers/addon-matomo/addons/${realId}`                | Default |
+| `GET`    | `/v4/addon-providers/addon-matomo/addons/${realId}/version/check`  | Default |
+| `GET`    | `/v2/organisations/${ownerId}/grafana`                             | Default |
+| `POST`   | `/v4/addon-providers/addon-matomo/addons/${realId}/version/update` | Default |
 
 
 ## ⬇️️ Examples
