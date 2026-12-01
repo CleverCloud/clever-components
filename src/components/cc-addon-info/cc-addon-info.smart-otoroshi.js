@@ -15,7 +15,8 @@ import './cc-addon-info.js';
 
 /**
  * @import { CcAddonInfo } from './cc-addon-info.js'
- * @import { AddonInfoStateLoaded, AddonInfoStateLoading, AddonVersionStateUpdateAvailable, AddonVersionStateRequestingUpdate } from './cc-addon-info.types.js'
+ * @import { AddonInfoStateLoaded, AddonInfoStateLoading, AddonVersionStateUpdateAvailable, AddonVersionStateRequestingUpdate, LinkedService } from './cc-addon-info.types.js'
+ * @import { OtoroshiInfo } from '@clevercloud/client/cc-api-commands/otoroshi/otoroshi.types.js'
  * @import { OnContextUpdateArgs } from '../../lib/smart/smart-component.types.js'
  */
 
@@ -117,6 +118,7 @@ defineSmartComponent({
               logoUrl: getAssetUrl('/logos/redis.svg'),
               link: addonDashboardUrlPattern.replace(':id', operator.resources.redisId),
             },
+            ...getOptionalLinkedServices(operator.resources, addonDashboardUrlPattern),
           ],
         });
       })
@@ -172,3 +174,32 @@ defineSmartComponent({
     });
   },
 });
+
+/**
+ * Optional add-ons an Otoroshi can be deployed with, in the order they are displayed.
+ * An Otoroshi has at most one active exporter (Pulsar, Elasticsearch or PostgreSQL).
+ *
+ * @type {Array<{ resourceKey: 'cellarId' | 'pulsarId' | 'elasticId' | 'postgresqlId', name: string, logoPath: string }>}
+ */
+const OPTIONAL_ADDONS = [
+  { resourceKey: 'cellarId', name: 'Cellar', logoPath: '/logos/cellar.svg' },
+  { resourceKey: 'pulsarId', name: 'Pulsar', logoPath: '/logos/pulsar.svg' },
+  { resourceKey: 'elasticId', name: 'Elasticsearch', logoPath: '/logos/elastic.svg' },
+  { resourceKey: 'postgresqlId', name: 'PostgreSQL', logoPath: '/logos/pgsql.svg' },
+];
+
+/**
+ * @param {OtoroshiInfo['resources']} resources
+ * @param {string} addonDashboardUrlPattern
+ * @return {Array<LinkedService>}
+ */
+function getOptionalLinkedServices(resources, addonDashboardUrlPattern) {
+  return OPTIONAL_ADDONS.filter(({ resourceKey }) => resources[resourceKey] != null).map(
+    ({ resourceKey, name, logoPath }) => ({
+      type: 'addon',
+      name,
+      logoUrl: getAssetUrl(logoPath),
+      link: addonDashboardUrlPattern.replace(':id', resources[resourceKey]),
+    }),
+  );
+}

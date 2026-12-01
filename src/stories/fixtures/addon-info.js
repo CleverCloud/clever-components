@@ -121,6 +121,26 @@ export const otoroshiInfo = {
 }
 
 /** @type {AddonInfoStateBaseProperties} */
+export const otoroshiWithOptionalAddonsInfo = {
+  ...otoroshiInfo,
+  linkedServices: [
+    ...otoroshiInfo.linkedServices,
+    {
+      type: 'addon',
+      name: 'Cellar',
+      logoUrl: getAssetUrl('/logos/cellar.svg'),
+      link: 'https://example.com/addon',
+    },
+    {
+      type: 'addon',
+      name: 'Pulsar',
+      logoUrl: getAssetUrl('/logos/pulsar.svg'),
+      link: 'https://example.com/addon',
+    },
+  ],
+};
+
+/** @type {AddonInfoStateBaseProperties} */
 export const materiaInfo = {
   creationDate: '2025-06-15T10:30:00Z',
 }
