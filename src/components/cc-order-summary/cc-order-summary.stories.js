@@ -6,8 +6,8 @@ import './cc-order-summary.js';
 
 export default {
   tags: ['autodocs'],
-  title: '🚧 Beta/🛠 Creation Tunnel/<cc-order-summary-beta>',
-  component: 'cc-order-summary-beta',
+  title: '🛠 Creation Tunnel/<cc-order-summary>',
+  component: 'cc-order-summary',
 };
 
 /**
@@ -16,22 +16,22 @@ export default {
  */
 
 const conf = {
-  component: 'cc-order-summary-beta',
+  component: 'cc-order-summary',
   // language=CSS
   css: `
-    cc-order-summary-beta {
+    cc-order-summary {
       margin-inline: auto;
       padding-block: 2em;
       width: 100%;
       max-width: 25em;
     }
-    cc-order-summary-beta:not(:last-of-type) {
+    cc-order-summary:not(:last-of-type) {
       border-bottom: 1px dotted #EAEAEA;
     }
-    cc-order-summary-beta code {
+    cc-order-summary code {
       font-size: 1.25em;
     }
-    cc-order-summary-beta ul {
+    cc-order-summary ul {
       margin-block: 0;
       padding-inline-start: 1.5em;
       list-style-type: circle;
@@ -133,7 +133,7 @@ export const wideCard = makeStory(conf, {
   css: [
     conf.css,
     `
-      cc-order-summary-beta {
+      cc-order-summary {
         max-width: 60em;
       }
     `,
@@ -214,7 +214,7 @@ export const withStyledTitle = makeStory(conf, {
   css: [
     conf.css,
     `
-      cc-order-summary-beta {
+      cc-order-summary {
         --cc-order-summary-title-color: var(--cc-color-text-primary-strongest);
         --cc-order-summary-title-font-size: 1.5em;
       }
