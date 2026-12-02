@@ -238,3 +238,69 @@ export const baseHeptapod = {
     },
   ],
 };
+
+/** @type {Omit<PricingProductConsumptionStateLoaded, 'type'>} */
+export const baseMateriaTs = {
+  name: 'Materia TS',
+  sections: [
+    {
+      type: 'materia-hot-storage',
+      service: 'materiats.storage.hot',
+      progressive: true,
+      intervals: [
+        {
+          minRange: 0,
+          maxRange: 1 * 1e9,
+          price: (0 * THIRTY_DAYS_IN_HOURS) / ONE_GIGABYTE,
+        },
+        {
+          minRange: 1 * 1e9,
+          maxRange: 250 * 1e9,
+          price: (0.00125 * THIRTY_DAYS_IN_HOURS) / ONE_GIGABYTE,
+        },
+        {
+          minRange: 250 * 1e9,
+          maxRange: 1024 * 1e9,
+          price: (0.0009722222222222222 * THIRTY_DAYS_IN_HOURS) / ONE_GIGABYTE,
+        },
+        {
+          minRange: 1024 * 1e9,
+          maxRange: null,
+          price: (0.0006944444444444445 * THIRTY_DAYS_IN_HOURS) / ONE_GIGABYTE,
+        },
+      ],
+    },
+    {
+      type: 'series',
+      service: 'materiats.series',
+      progressive: true,
+      intervals: [
+        {
+          minRange: 0,
+          maxRange: 100,
+          price: 0,
+        },
+        {
+          minRange: 100,
+          maxRange: 100_000,
+          price: 0.002,
+        },
+        {
+          minRange: 100_000,
+          maxRange: 1_000_000,
+          price: 0.001,
+        },
+        {
+          minRange: 1_000_000,
+          maxRange: 10_000_000,
+          price: 0.0005,
+        },
+        {
+          minRange: 10_000_000,
+          maxRange: null,
+          price: 0.00025,
+        },
+      ],
+    },
+  ],
+};

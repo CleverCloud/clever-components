@@ -1819,6 +1819,8 @@ export const translations = {
   'cc-pricing-product-consumption.hot-storage.title': `Hot storage (SSD):`,
   'cc-pricing-product-consumption.inbound-traffic.label': `traffic in`,
   'cc-pricing-product-consumption.inbound-traffic.title': `Inbound traffic:`,
+  'cc-pricing-product-consumption.materia-hot-storage.label': `storage`,
+  'cc-pricing-product-consumption.materia-hot-storage.title': `Hot storage:`,
   'cc-pricing-product-consumption.number': /** @param {{number: number}} _ */ ({ number }) =>
     formatNumber(lang, number),
   'cc-pricing-product-consumption.outbound-traffic.label': `traffic out`,
@@ -1838,6 +1840,12 @@ export const translations = {
     return `${priceInterval} / ${priceOneGigabyte} (30 days)`;
   },
   'cc-pricing-product-consumption.price-interval.free': `FREE`,
+  'cc-pricing-product-consumption.price-interval.series':
+    /** @param {{seriesCount: number, price: number, currency: string}} _ */ ({ seriesCount, price, currency }) => {
+      const priceInterval = formatCurrency(lang, price * seriesCount, { currency });
+      const formattedSeriesCount = formatNumber(lang, seriesCount);
+      return `${priceInterval} / ${formattedSeriesCount} series (30 days)`;
+    },
   'cc-pricing-product-consumption.price-interval.users':
     /** @param {{userCount: number, price: number, currency: string}} _ */ ({ userCount, price, currency }) => {
       const users = plural(userCount, 'user');
@@ -1849,6 +1857,8 @@ export const translations = {
   'cc-pricing-product-consumption.public-users.label': `public users`,
   'cc-pricing-product-consumption.public-users.title': `Public users:`,
   'cc-pricing-product-consumption.quantity': `Quantity`,
+  'cc-pricing-product-consumption.series.label': `series`,
+  'cc-pricing-product-consumption.series.title': `Series:`,
   'cc-pricing-product-consumption.size': /** @param {{bytes: number}} _ */ ({ bytes }) => `Size (in ${getUnit(bytes)})`,
   'cc-pricing-product-consumption.storage.label': `storage`,
   'cc-pricing-product-consumption.storage.title': `Storage:`,
