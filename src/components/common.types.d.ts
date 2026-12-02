@@ -141,7 +141,9 @@ export interface PricingSection {
     | 'pulsar.throughput.out'
     | 'heptapod.storage'
     | 'heptapod.private_active_users'
-    | 'heptapod.public_active_users';
+    | 'heptapod.public_active_users'
+    | 'materiats.storage.hot'
+    | 'materiats.series';
   progressive?: boolean; // defaults to false
   secability?: number; // defaults to 1
   intervals: PricingInterval[];
@@ -161,7 +163,9 @@ type SectionType =
   | 'hot-storage'
   | 'cold-storage'
   | 'private-users'
-  | 'public-users';
+  | 'public-users'
+  | 'materia-hot-storage'
+  | 'series';
 
 type ActionType = 'add' | 'none';
 

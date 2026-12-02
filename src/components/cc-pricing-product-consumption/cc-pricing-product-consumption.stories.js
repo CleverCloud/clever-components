@@ -1,4 +1,10 @@
-import { baseCellar, baseFsBucket, baseHeptapod, basePulsar } from '../../stories/fixtures/consumption-plans.js';
+import {
+  baseCellar,
+  baseFsBucket,
+  baseHeptapod,
+  baseMateriaTs,
+  basePulsar,
+} from '../../stories/fixtures/consumption-plans.js';
 import { makeStory, storyWait } from '../../stories/lib/make-story.js';
 import './cc-pricing-product-consumption.js';
 
@@ -81,6 +87,18 @@ export const dataLoadedWithHeptapod = makeStory(conf, {
       state: {
         type: 'loaded',
         ...baseHeptapod,
+      },
+    },
+  ],
+});
+
+export const dataLoadedWithMateriaTs = makeStory(conf, {
+  /** @type {Array<Partial<CcPricingProductConsumption>>} */
+  items: [
+    {
+      state: {
+        type: 'loaded',
+        ...baseMateriaTs,
       },
     },
   ],

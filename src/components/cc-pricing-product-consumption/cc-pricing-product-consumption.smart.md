@@ -19,7 +19,7 @@ title: '💡 Smart'
 |-------------|-------------|----------|--------------------------------------------------------------------------------------------------|-------------------------------------------------|
 | `apiConfig` | `ApiConfig` | Yes      | Object with API configuration (target host)                                                      | `{ API_HOST: "https://api.clever-cloud.com" }`  |
 | `currency`  | `string`    | No       | Currency code matching the ISO 4217 format                                                       | `EUR`                                           |
-| `productId` | `string`    | Yes      | `cellar`, `fsbucket`, `heptapod`, or `pulsar`                                                    |                                                 |
+| `productId` | `string`    | Yes      | `cellar`, `fsbucket`, `heptapod`, `materia-ts`, or `pulsar`                                      |                                                 |
 | `zoneId`    | `string`    | No       | Name from [`/v4/products/zones`](https://api.clever-cloud.com/v4/products/zones)                 | `par`                                           |
 
 ## 🌐 API endpoints
@@ -85,6 +85,21 @@ Simple example for Heptapod based on default zone and default currency.
     API_HOST: ""
   },
   "productId": "heptapod",
+}'>
+  <cc-pricing-product-consumption></cc-pricing-product-consumption>
+</cc-smart-container>
+```
+
+### Simple Materia TS
+
+Simple example for Materia TS based on default zone and default currency.
+
+```html
+<cc-smart-container context='{
+  "apiConfig": {
+    API_HOST: ""
+  },
+  "productId": "materia-ts",
 }'>
   <cc-pricing-product-consumption></cc-pricing-product-consumption>
 </cc-smart-container>

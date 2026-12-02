@@ -1,6 +1,12 @@
 import { unlessAborted } from '../../lib/abortable.js';
 import { fetchPriceSystem } from '../../lib/api-helpers.js';
-import { formatAddonCellar, formatAddonFsbucket, formatAddonHeptapod, formatAddonPulsar } from '../../lib/product.js';
+import {
+  formatAddonCellar,
+  formatAddonFsbucket,
+  formatAddonHeptapod,
+  formatAddonMateriaTs,
+  formatAddonPulsar,
+} from '../../lib/product.js';
 import { defineSmartComponent } from '../../lib/smart/define-smart-component.js';
 import '../cc-smart-container/cc-smart-container.js';
 import './cc-pricing-product-consumption.js';
@@ -77,6 +83,12 @@ function fetchProduct({ apiConfig, productId, zoneId, currency, signal }) {
       return {
         name: 'Heptapod',
         ...formatAddonHeptapod(priceSystem),
+      };
+    }
+    if (productId === 'materia-ts') {
+      return {
+        name: 'Materia TS',
+        ...formatAddonMateriaTs(priceSystem),
       };
     }
     throw new Error(`Cannot find product "${productId}"`);

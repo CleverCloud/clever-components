@@ -152,6 +152,31 @@ export function formatAddonHeptapod(priceSystem) {
 }
 
 /**
+ * Formats the add-on data for Materia TS.
+ *
+ * @param {PriceSystem} priceSystem - The price system object containing pricing information.
+ * @returns {{ sections: Array<PricingSection> }} An object containing sections for hot storage and series.
+ */
+export function formatAddonMateriaTs(priceSystem) {
+  return {
+    sections: [
+      {
+        type: 'materia-hot-storage',
+        ...formatProductConsumptionIntervals(priceSystem, 'materiats.storage.hot'),
+        progressive: true,
+        service: 'materiats.storage.hot',
+      },
+      {
+        type: 'series',
+        ...formatProductConsumptionIntervals(priceSystem, 'materiats.series'),
+        progressive: true,
+        service: 'materiats.series',
+      },
+    ],
+  };
+}
+
+/**
  * Formats the consumption intervals for a product based on the price system and service name.
  *
  * @param {PriceSystem} priceSystem - The price system object containing pricing information.
@@ -469,6 +494,7 @@ export function formatEstimationPrices(priceSystem) {
     ...formatAddonFsbucket(priceSystem).sections,
     ...formatAddonPulsar(priceSystem).sections,
     ...formatAddonHeptapod(priceSystem).sections,
+    ...formatAddonMateriaTs(priceSystem).sections,
   ];
 
   return { runtimePrices, countablePrices };
