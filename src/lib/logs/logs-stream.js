@@ -365,9 +365,22 @@ export class LogsStream {
    * @param {any} rawLog log coming from the API (already converted by the stream command)
    * @param {number} generation the generation of the stream that received the log
    */
-  async #onStreamLogEvent(rawLog, generation) {
+  #onStreamLogEvent(rawLog, generation) {
     this.#waitingTimer.stop();
-    const convertedLog = await this._convertLog(rawLog);
+    const convertedLog = this._convertLog(rawLog);
+    // Most conversions are synchronous: no promise per log for them, only for those that wait for something.
+    if (convertedLog instanceof Promise) {
+      convertedLog.then((log) => this.#onLogConverted(log, generation));
+    } else {
+      this.#onLogConverted(convertedLog, generation);
+    }
+  }
+
+  /**
+   * @param {L|null} convertedLog
+   * @param {number} generation the generation of the stream that received the log
+   */
+  #onLogConverted(convertedLog, generation) {
     // `stop()` or `complete()` may have landed while the log was being converted
     if (convertedLog == null || generation !== this.#generation) {
       return;

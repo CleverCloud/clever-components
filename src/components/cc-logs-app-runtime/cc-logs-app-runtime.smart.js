@@ -165,12 +165,17 @@ class SmartController extends LogsStream {
 
   /**
    * @param {ApplicationRuntimeLog} rawLog Log coming from the API (already reshaped by the stream command)
-   * @returns {Promise<Log>}
+   * @returns {Log|Promise<Log>}
    */
-  async _convertLog(rawLog) {
-    const instance = await this._instancesManager.getOrFetchInstance(rawLog.instanceId);
-
-    return convertLog(rawLog, instance);
+  _convertLog(rawLog) {
+    // Synchronous once the instance is known, which is the case of almost every log: no promise per log.
+    const instance = this._instancesManager.getInstance(rawLog.instanceId);
+    if (instance != null) {
+      return convertLog(rawLog, instance);
+    }
+    return this._instancesManager
+      .getOrFetchInstance(rawLog.instanceId)
+      .then((fetchedInstance) => convertLog(rawLog, fetchedInstance));
   }
 
   stop() {
