@@ -168,7 +168,7 @@ describe('logs-progress', () => {
       const logs = generateLogs(2);
       logsProgress.progress(logs);
 
-      expect(logsProgress.getLastLogDate()).to.eq(logs[1].date);
+      expect(logsProgress.getLastLogDate()).to.deep.eq(logs[1].date);
     });
   });
 

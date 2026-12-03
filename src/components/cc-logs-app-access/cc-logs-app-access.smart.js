@@ -224,7 +224,8 @@ function convertLog(log) {
 
   return {
     id: id,
-    date: new Date(date),
+    // A timestamp: lighter than a `Date`.
+    date: Date.parse(date),
     message: detail.request.path,
     metadata: [
       getMetadata('ip', source.ip),

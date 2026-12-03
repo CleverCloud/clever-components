@@ -1006,7 +1006,8 @@ function getInstanceMetadata(instance) {
 function convertLog(rawLog, instance) {
   return {
     id: rawLog.id,
-    date: new Date(rawLog.date),
+    // A timestamp: lighter than a `Date`.
+    date: Date.parse(rawLog.date),
     message: rawLog.message,
     metadata: getInstanceMetadata(instance),
   };

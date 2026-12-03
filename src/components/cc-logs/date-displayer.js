@@ -37,11 +37,11 @@ export class DateDisplayer {
     const dateFormat = isIso ? 'datetime-iso' : 'datetime-short';
     this._dateFormatter = new DateFormatter(dateFormat, this.timezone);
 
-    /** @type {MemoryCache<Date, DateFormattedParts>} */
+    /** @type {MemoryCache<Date|number, DateFormattedParts>} */
     this._cache = new MemoryCache(
       (date) => this._getFormatToParts(date),
       1000,
-      (date) => date.getTime(),
+      (date) => Number(date),
     );
   }
 
@@ -60,7 +60,7 @@ export class DateDisplayer {
   }
 
   /**
-   * @param {Date} date - The date to format
+   * @param {Date|number} date - The date to format, or its timestamp in milliseconds
    * @return {string} - The date formatted according to the format specified in constructor.
    */
   format(date) {
@@ -76,7 +76,7 @@ export class DateDisplayer {
   }
 
   /**
-   * @param {Date} date - The date to format
+   * @param {Date|number} date - The date to format, or its timestamp in milliseconds
    * @param {(part: DateFormattedPart, partValue: string) => R} mapper - The function to apply to each part
    * @return {Array<R>} - The array resulting of the transformation of the given `mapper` on each part
    * @template R
@@ -94,7 +94,7 @@ export class DateDisplayer {
   }
 
   /**
-   * @param {Date} date - The date to format
+   * @param {Date|number} date - The date to format, or its timestamp in milliseconds
    * @return {Partial<DateFormattedParts>}
    */
   formatToParts(date) {
@@ -106,7 +106,7 @@ export class DateDisplayer {
   }
 
   /**
-   * @param {Date} date - The date to format
+   * @param {Date|number} date - The date to format, or its timestamp in milliseconds
    * @return {DateFormattedParts}
    */
   _getFormatToParts(date) {

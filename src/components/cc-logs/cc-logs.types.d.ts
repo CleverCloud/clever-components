@@ -1,6 +1,7 @@
 export interface Log {
   id: string;
-  date: Date;
+  /** A timestamp in milliseconds weighs less than a `Date`: about 100 bytes less per log. */
+  date: Date | number;
   message: string;
   metadata: Array<Metadata>;
 }
