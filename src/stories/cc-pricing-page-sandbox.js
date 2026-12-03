@@ -10,6 +10,7 @@ import {
   formatAddonCellar,
   formatAddonFsbucket,
   formatAddonHeptapod,
+  formatAddonMateriaTs,
   formatAddonPulsar,
   formatEstimationPrices,
 } from '../lib/product.js';
@@ -43,7 +44,7 @@ const FEATURES_TO_DISPLAY = [
  * @import { TemplateResult, PropertyValues } from 'lit'
  * @typedef {Parameters<typeof getFullProductRuntime>[0]} RuntimeProductId
  * @typedef {Parameters<typeof getFullProductAddon>[0]} AddonProductId
- * @typedef {'cellar' | 'fsbucket' | 'pulsar' | 'heptapod'} ConsumptionProductId
+ * @typedef {'cellar' | 'fsbucket' | 'pulsar' | 'heptapod' | 'materia-ts'} ConsumptionProductId
  */
 
 export class CcPricingPageSandbox extends LitElement {
@@ -152,6 +153,12 @@ export class CcPricingPageSandbox extends LitElement {
           name: 'Heptapod',
           ...formatAddonHeptapod(this._priceSystem),
         };
+      case 'materia-ts':
+        return {
+          type: 'loaded',
+          name: 'Materia TS',
+          ...formatAddonMateriaTs(this._priceSystem),
+        };
     }
   }
 
@@ -204,6 +211,10 @@ export class CcPricingPageSandbox extends LitElement {
             <div class="product">
               <h3>Heptapod</h3>
               ${this._renderConsumptionPricingProduct(this.stateType, 'heptapod')}
+            </div>
+            <div class="product">
+              <h3>Materia TS</h3>
+              ${this._renderConsumptionPricingProduct(this.stateType, 'materia-ts')}
             </div>
             <div class="product">
               <h3>Fake product</h3>
