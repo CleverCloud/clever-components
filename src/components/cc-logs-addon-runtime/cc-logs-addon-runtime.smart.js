@@ -194,10 +194,9 @@ const NO_METADATA = /** @type {Array<never>} */ (Object.freeze([]));
  * @return {Log}
  */
 function convertLog(log) {
-  const { id, date } = log;
+  const { date } = log;
 
   return {
-    id: id,
     // A timestamp: lighter than a `Date`.
     date: Date.parse(date),
     message: log.message,

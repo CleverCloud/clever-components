@@ -1,5 +1,6 @@
 export interface Log {
-  id: string;
+  /** Not used by `cc-logs`, which tells the logs apart by identity: leave it out to save memory. */
+  id?: string;
   /** A timestamp in milliseconds weighs less than a `Date`: about 100 bytes less per log. */
   date: Date | number;
   message: string;

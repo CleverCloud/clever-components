@@ -215,7 +215,7 @@ function getMetadata(name, value) {
  * @return {Log|null} `null` for the protocols not handled yet
  */
 function convertLog(log) {
-  const { id, date, source, type, detail } = log;
+  const { date, source, type, detail } = log;
 
   if (type !== 'http') {
     // todo: handle TCP and SSH access logs.
@@ -223,7 +223,6 @@ function convertLog(log) {
   }
 
   return {
-    id: id,
     // A timestamp: lighter than a `Date`.
     date: Date.parse(date),
     message: detail.request.path,
