@@ -181,9 +181,11 @@ class SmartController extends LogsStream {
 }
 
 /**
+ * Converts a log of the stream command into a log for `cc-logs`.
+ *
  * @param {ApplicationAccessLog} log Log coming from the stream command. Its payload sits in `detail`,
  *   discriminated by `type`.
- * @return {Log}
+ * @return {Log|null} `null` for the protocols not handled yet
  */
 function convertLog(log) {
   const { id, date, source, type, detail } = log;
