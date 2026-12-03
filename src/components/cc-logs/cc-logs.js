@@ -258,7 +258,6 @@ export class CcLogs extends LitElement {
     /** @type {boolean} Whether `_syncItems()` is giving the list its items. */
     this._syncingItems = false;
 
-    this._keyOf = (/** @type {Log} */ log) => log.id;
     // workaround for https://github.com/lit/lit/issues/3619
     this._renderRow = this._renderRow.bind(this);
     this._onMouseDownGutter = this._onMouseDownGutter.bind(this);
@@ -826,7 +825,6 @@ export class CcLogs extends LitElement {
           .pinThreshold=${FOLLOW_SCROLL_THRESHOLD}
           .overscan=${OVERSCAN_PX}
           .recycle=${'position'}
-          .key=${this._keyOf}
           .renderItem=${this._renderRow}
           @cc-virtualizer-pin-change=${this._onPinChange}
           @cc-virtualizer-range-change=${this._onRangeChange}
