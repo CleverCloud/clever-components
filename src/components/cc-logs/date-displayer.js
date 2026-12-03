@@ -37,12 +37,16 @@ export class DateDisplayer {
     const dateFormat = isIso ? 'datetime-iso' : 'datetime-short';
     this._dateFormatter = new DateFormatter(dateFormat, this.timezone);
 
-    /** @type {MemoryCache<Date|number, DateFormattedParts>} */
-    this._cache = new MemoryCache(
-      (date) => this._getFormatToParts(date),
-      1000,
-      (date) => Number(date),
-    );
+    /** @type {boolean} */
+    this._isMillisIncluded = isIso;
+
+    /**
+     * The formatted parts of each second: logs come many per second, and the milliseconds are the only part that
+     * changes within a second. `Intl.DateTimeFormat.formatToParts()` then runs once per second, not once per log.
+     *
+     * @type {MemoryCache<number, DateFormattedParts>}
+     */
+    this._cache = new MemoryCache((second) => this._getFormatToParts(second * 1000), 1000);
   }
 
   /**
@@ -102,7 +106,13 @@ export class DateDisplayer {
       return {};
     }
 
-    return this._cache.get(date);
+    const time = Number(date);
+    const second = Math.floor(time / 1000);
+    const parts = this._cache.get(second);
+    if (!this._isMillisIncluded) {
+      return parts;
+    }
+    return { ...parts, millisecond: `.${String(time - second * 1000).padStart(3, '0')}` };
   }
 
   /**
