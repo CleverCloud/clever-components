@@ -21,8 +21,8 @@ export class LogsController {
     this._host = host;
     /** @type {Array<Log>} The full logs list. This is where the limit is applied. */
     this._logs = [];
-    /** @type {Array<Log>} The list of logs after limiting and filtering. */
-    this._logsFiltered = [];
+    /** @type {Array<Log>} The list of logs after limiting and filtering: `_logs` itself while no filter applies. */
+    this._logsFiltered = this._logs;
     /** @type {number} The maximum number of logs that will be handled in memory. When limit is reached, the FIFO pattern will be used. */
     this._limit = Infinity;
     /** @type {(log: Log) => boolean} The filter function. */
@@ -67,7 +67,14 @@ export class LogsController {
     } else {
       const matchesMessage = this._getMessageFilterCallback(filter.message);
       const matchesMetadata = this._getMetadataFilterCallback(filter.metadata);
-      this._filterCallback = (log) => matchesMessage(log) && matchesMetadata(log);
+      // An empty filter keeps every log: `truePredicate`, so that the filtered list can be the full list itself.
+      if (matchesMessage === truePredicate) {
+        this._filterCallback = matchesMetadata;
+      } else if (matchesMetadata === truePredicate) {
+        this._filterCallback = matchesMessage;
+      } else {
+        this._filterCallback = (log) => matchesMessage(log) && matchesMetadata(log);
+      }
     }
 
     this._updateList({ forceFilter: true });
@@ -103,7 +110,7 @@ export class LogsController {
 
   clear() {
     this._logs = [];
-    this._logsFiltered = [];
+    this._logsFiltered = this._filterCallback === truePredicate ? this._logs : [];
     this._selection.clear();
     this._pendingRebuild = true;
     this._updateList();
@@ -343,31 +350,39 @@ export class LogsController {
       // The filtered list is rebuilt from scratch: indices no longer map to the same logs, so the size cache must be
       // dropped entirely rather than shifted.
       this._pendingRebuild = true;
-      this._logsFiltered = [];
-
-      this._logs.forEach((log) => {
-        if (this._filterCallback(log)) {
-          this._logsFiltered.push(log);
-        } else {
-          removeFromSelection(log);
-        }
-      });
+      if (this._filterCallback === truePredicate) {
+        // Every log passes: the filtered list is the full list itself, one array less to keep.
+        this._logsFiltered = this._logs;
+      } else {
+        this._logsFiltered = [];
+        this._logs.forEach((log) => {
+          if (this._filterCallback(log)) {
+            this._logsFiltered.push(log);
+          } else {
+            removeFromSelection(log);
+          }
+        });
+      }
 
       // Applying a new filter requires a user interaction and will (almost always) imply a focus change
       // That's why we don't want to try an "expensive" indexOf call in this critical function
       this.clearFocus();
     } else {
+      // The filtered list may be the full list itself, already trimmed and appended to.
+      const isShared = this._logsFiltered === this._logs;
       // We filter the logs to remove, so we can know how many to remove from the filtered list
-      const logsToRemoveFiltered = logsToRemove.filter(this._filterCallback);
+      const logsToRemoveFiltered = isShared ? logsToRemove : logsToRemove.filter(this._filterCallback);
       // No need to filter the logs we want to keep
-      this._logsFiltered.splice(0, logsToRemoveFiltered.length);
+      if (!isShared) {
+        this._logsFiltered.splice(0, logsToRemoveFiltered.length);
+      }
       // Front-trimming shifts every surviving log's index down: record it so the host can realign the virtualizer's
       // index-keyed size cache (see `consumeIndexSpaceChange()`).
       this._pendingFrontTrim += logsToRemoveFiltered.length;
       // Only need to filter the new logs
-      const logsToAddFiltered = logsToAdd.filter(this._filterCallback);
-
-      this._logsFiltered.push(...logsToAddFiltered);
+      if (!isShared) {
+        this._logsFiltered.push(...logsToAdd.filter(this._filterCallback));
+      }
 
       // Handle focused log: only its index moves, the host is not notified. The focused row keeps showing its log,
       // while the other rows still show their old index until the next render: focusing the row at the new index now
