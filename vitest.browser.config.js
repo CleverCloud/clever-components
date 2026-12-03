@@ -1,5 +1,6 @@
 import { playwright } from '@vitest/browser-playwright';
 // eslint-disable-next-line import-x/extensions
+import { getConnectOptions } from '@clevercloud/playwright-docker';
 import { defineConfig } from 'vitest/config';
 import { browserTestExcludes, browserTestPatterns } from './vitest/browser-test-files.js';
 
@@ -21,6 +22,7 @@ export default defineConfig({
           timezoneId: 'Europe/Paris',
           permissions: ['clipboard-read', 'clipboard-write'],
         },
+        connectOptions: getConnectOptions(),
       }),
       instances: [{ browser: 'chromium' }],
     },
