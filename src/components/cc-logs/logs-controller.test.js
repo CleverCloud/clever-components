@@ -112,8 +112,9 @@ describe('', () => {
 
       logsCtrl.append(generateLogs(5, 10));
 
-      expect(spies.focusedLogChange.callCount).to.equal(1);
-      expect(spies.focusedLogChange.lastCall.args).to.deep.equal([3]);
+      // The focused row already shows that log: the host must not move the focus.
+      expect(spies.focusedLogChange.callCount).to.equal(0);
+      expect(logsCtrl.isFocusedIndexInRange({ first: 3, last: 3 })).to.equal(true);
     });
 
     it('should drop focused log if it was removed because of a new filter', () => {
