@@ -7,7 +7,10 @@ const COMPLETE_STREAM_CLOSE_REASON = 'cc-logs-stream-closed-by-completed';
 const DISCARD_OVERFLOW_CLOSE_REASON = 'cc-logs-stream-closed-after-discard-overflow';
 const BUFFER_TIMEOUT = 500;
 const LOGS_THROTTLE_ELEMENTS = 1000;
-const THROTTLE_PER_IN_MILLISECONDS = 10;
+// At most 20,000 logs per second. History loads as fast as the API allows: at 100,000 logs per second (10 ms), the page
+// renders at 18 to 50 frames per second while 100,000 logs load, Firefox the worst. At 20,000 per second it stays fluid
+// in Chromium, Firefox and WebKit, for a load of about 5 s instead of 2 s.
+const THROTTLE_PER_IN_MILLISECONDS = 50;
 const MAX_RETRY_COUNT = 10;
 const WAITING_TIMEOUT_LIVE = 2000;
 const WAITING_TIMEOUT_COLD = 16000;
