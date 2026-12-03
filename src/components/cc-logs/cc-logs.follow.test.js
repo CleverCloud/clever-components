@@ -41,14 +41,25 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/**
+ * @param {import('./cc-logs.js').CcLogs} el
+ * @return {{ id: string, offset: number }} The log at the top of the viewport and its offset from the viewport top.
+ */
+function topRow(el) {
+  const c = el.shadowRoot.querySelector('.logs_container');
+  const top = c.getBoundingClientRect().top;
+  const row = [...el.shadowRoot.querySelectorAll('.log')].find((r) => r.getBoundingClientRect().bottom > top + 1);
+  const log = el._logsCtrl.getList()[Number(/** @type {HTMLElement} */ (row).dataset.index)];
+  return { id: log.id, offset: Math.round(row.getBoundingClientRect().top - top) };
+}
+
 /** @param {import('./cc-logs.js').CcLogs} el */
 function snap(el) {
   const c = el.shadowRoot.querySelector('.logs_container');
-  const v = el._getVirtualizer();
   return {
     follow: el.follow,
     scrollTop: Math.round(c.scrollTop),
-    distToBottom: Math.round(v.getTotalSize() - c.clientHeight - c.scrollTop),
+    distToBottom: Math.round(c.scrollHeight - c.clientHeight - c.scrollTop),
   };
 }
 
@@ -124,6 +135,57 @@ describe('cc-logs native follow', function () {
     expect(el.follow, 're-followed at bottom').to.equal(true);
   });
 
+  it('does not follow again when a filter keeps no log, then keeps logs again', async function () {
+    const el = await fixture(html`<cc-logs-beta follow style="display:block; height:300px;"></cc-logs-beta>`);
+    await el.updateComplete;
+    el.appendLogs(generateLogs(2000));
+    for (let i = 0; i < 8; i++) {
+      await nextFrame();
+    }
+    const c = el.shadowRoot.querySelector('.logs_container');
+    c.scrollTop = 100;
+    c.dispatchEvent(new Event('scroll'));
+    await nextFrame();
+    expect(el.follow, 'unfollowed after scroll-up').to.equal(false);
+    const transitions = [];
+    el.addEventListener('cc-logs-follow-change', (e) => transitions.push(e.detail));
+
+    el.messageFilter = 'matches no log';
+    await el.updateComplete;
+    for (let i = 0; i < 4; i++) {
+      await nextFrame();
+    }
+    expect(el._logsCtrl.listLength, 'the filter keeps no log').to.equal(0);
+    expect(el.follow, 'still unfollowed while the filter keeps no log').to.equal(false);
+
+    el.messageFilter = '';
+    await el.updateComplete;
+    for (let i = 0; i < 4; i++) {
+      await nextFrame();
+    }
+    expect(el.follow, 'still unfollowed once the filter keeps logs again').to.equal(false);
+    expect(snap(el).distToBottom, 'the view did not jump to the bottom').to.be.greaterThan(8);
+    expect(transitions, 'no follow-change event').to.deep.equal([]);
+  });
+
+  it('follows again after a clear', async function () {
+    const el = await fixture(html`<cc-logs-beta follow style="display:block; height:300px;"></cc-logs-beta>`);
+    await el.updateComplete;
+    el.appendLogs(generateLogs(2000));
+    for (let i = 0; i < 8; i++) {
+      await nextFrame();
+    }
+    const c = el.shadowRoot.querySelector('.logs_container');
+    c.scrollTop = 100;
+    c.dispatchEvent(new Event('scroll'));
+    await nextFrame();
+    expect(el.follow, 'unfollowed after scroll-up').to.equal(false);
+
+    el.clear();
+    await el.updateComplete;
+    expect(el.follow, 'follows the next logs').to.equal(true);
+  });
+
   it('lets the user break out of follow with a wheel-up during fast streaming', async function () {
     const el = await fixture(html`<cc-logs-beta follow style="display:block; height:300px;"></cc-logs-beta>`);
     await el.updateComplete;
@@ -165,11 +227,10 @@ describe('cc-logs native follow', function () {
   });
 
   // Regression test: while following, every append at the limit trims the front of the list, so a different log moves
-  // under each index. The virtualizer's size cache is keyed by index, so the cache must follow that shift. It used to
-  // be skipped while following, on the grounds that the rendered bottom window is re-measured on every append anyway.
-  // But the entries that window leaves behind are not dropped: they stay under indices that now hold other logs. With
-  // `wrap-lines` those heights all differ, so the rows the user scrolls up into are laid out at another log's height.
-  it('keeps every cached height attached to its own log while following at the limit', async function () {
+  // under each index. The heights the component measured must follow their logs: with `wrap-lines` those heights all
+  // differ, so a height left under the wrong log lays the rows the user scrolls up into at another log's height, and
+  // the view slides as they are measured again.
+  it('keeps the view still when scrolling up into the logs that went past while following at the limit', async function () {
     const el = await fixture(
       html`<cc-logs-beta
         follow
@@ -190,30 +251,23 @@ describe('cc-logs native follow', function () {
     expect(el._logsCtrl.listLength, 'capped at limit').to.equal(500);
     expect(el.follow, 'still following').to.equal(true);
 
-    // A log's height only depends on how many times its message repeats, so the rendered rows give us the real height
-    // of every kind of log.
-    /** @type {Map<number, number>} */
-    const heightPerRepeat = new Map();
-    const logs = el._logsCtrl.getList();
-    for (const row of el.shadowRoot.querySelectorAll('.log')) {
-      const log = logs[Number(row.dataset.index)];
-      heightPerRepeat.set(repeatOf(log), Math.round(row.getBoundingClientRect().height));
+    // Scroll up step by step, as a user would, through the logs that went past while following.
+    const c = el.shadowRoot.querySelector('.logs_container');
+    for (let step = 0; step < 10; step++) {
+      c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300 }));
+      c.scrollTop -= 300;
+      await nextFrame();
     }
-    expect(heightPerRepeat.size, 'every kind of log is rendered').to.equal(REPEAT_COUNT);
-
-    const cache = el._getVirtualizer().itemSizeCache;
-    expect(cache.size, 'the cache holds the logs that scrolled past').to.be.greaterThan(0);
-    /** @type {Array<string>} */
-    const stale = [];
-    for (const [index, size] of cache) {
-      const expectedSize = heightPerRepeat.get(repeatOf(logs[Number(index)]));
-      if (size !== expectedSize) {
-        stale.push(`index ${index}: cached ${size}, log is ${expectedSize} tall`);
-      }
+    for (let i = 0; i < 4; i++) {
+      await nextFrame();
     }
-    expect(
-      stale.length,
-      `no cached height belongs to a log that has moved on (${stale.length} do, e.g. ${stale.slice(0, 3).join(' ; ')})`,
-    ).to.equal(0);
+    expect(el.follow, 'no longer following').to.equal(false);
+    const before = topRow(el);
+    for (let i = 0; i < 20; i++) {
+      await nextFrame();
+    }
+    const after = topRow(el);
+    expect(after.id, 'the same log is still at the top of the viewport').to.equal(before.id);
+    expect(after.offset, 'the view did not move').to.equal(before.offset);
   });
 });

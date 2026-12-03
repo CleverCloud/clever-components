@@ -88,6 +88,13 @@ export class LogsController {
   }
 
   /**
+   * @return {number} The length of the limited array of logs, before filtering.
+   */
+  get logsLength() {
+    return this._logs.length;
+  }
+
+  /**
    * @param {Array<Log>} newLogs The array of logs to append.
    */
   append(newLogs) {
@@ -362,10 +369,12 @@ export class LogsController {
 
       this._logsFiltered.push(...logsToAddFiltered);
 
-      // Handle focused log
+      // Handle focused log: only its index moves, the host is not notified. The focused row keeps showing its log,
+      // while the other rows still show their old index until the next render: focusing the row at the new index now
+      // would focus another log.
       if (this._focusedIndex != null && logsToRemoveFiltered.length > 0) {
         if (this._focusedIndex >= logsToRemoveFiltered.length) {
-          this.focus(this._focusedIndex - logsToRemoveFiltered.length);
+          this._focusedIndex -= logsToRemoveFiltered.length;
         } else {
           this.clearFocus();
         }
