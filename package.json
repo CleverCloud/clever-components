@@ -53,6 +53,7 @@
     "stylelint": "stylelint src/components/*/*.js",
     "stylelint:fix": "stylelint src/components/*/*.js --fix",
     "test": "wtr",
+    "test:cross-browser": "wtr --config web-test-runner.cross-browser.config.js",
     "test:group": "wtr --group",
     "test:node": "vitest run",
     "test:node:watch": "vitest watch",
