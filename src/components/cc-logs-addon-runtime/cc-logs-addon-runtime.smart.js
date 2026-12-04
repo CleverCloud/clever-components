@@ -183,16 +183,23 @@ class SmartController extends LogsStream {
 }
 
 /**
- * @param {AddonRuntimeLog} log
+ * The metadata of every log: add-on logs have none. One array for all, since `cc-logs` only reads it.
+ */
+const NO_METADATA = /** @type {Array<never>} */ (Object.freeze([]));
+
+/**
+ * Converts a log of the stream command into a log for `cc-logs`.
+ *
+ * @param {AddonRuntimeLog} log Log coming from the API (already reshaped by the stream command)
  * @return {Log}
  */
 function convertLog(log) {
-  const { id, date } = log;
+  const { date } = log;
 
   return {
-    id: id,
-    date: new Date(date),
+    // A timestamp: lighter than a `Date`.
+    date: Date.parse(date),
     message: log.message,
-    metadata: [],
+    metadata: NO_METADATA,
   };
 }

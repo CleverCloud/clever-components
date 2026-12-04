@@ -1,5 +1,4 @@
-import { VirtualizerController } from '@tanstack/lit-virtual';
-import { css, html, LitElement, unsafeCSS } from 'lit';
+import { css, html, LitElement, render, unsafeCSS } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { join } from 'lit/directives/join.js';
 import { createRef, ref } from 'lit/directives/ref.js';
@@ -8,13 +7,11 @@ import {
   iconRemixFocus_2Line as iconInspect,
   iconRemixCheckboxBlankCircleFill as iconSelected,
 } from '../../assets/cc-remix.icons.js';
-import { ResizeController } from '../../controllers/resize-controller.js';
 import { ansiPaletteStyle } from '../../lib/ansi/ansi-palette-style.js';
 import { ansiStyles, ansiToLit, stripAnsi } from '../../lib/ansi/ansi.js';
 import defaultPalette from '../../lib/ansi/palettes/default.js';
 import { copyToClipboard, prepareLinesOfCodeForClipboard } from '../../lib/clipboard.js';
 import { hasClass } from '../../lib/dom.js';
-import { focusBySelector } from '../../lib/focus-helper.js';
 import { notifySuccess } from '../../lib/notifications.js';
 import { isStringEmpty } from '../../lib/utils.js';
 import { i18n } from '../../translations/translation.js';
@@ -23,41 +20,19 @@ import '../cc-button/cc-button.js';
 import '../cc-icon/cc-icon.js';
 import '../cc-loader/cc-loader.js';
 import '../cc-notice/cc-notice.js';
+import '../cc-virtualizer/cc-virtualizer.js';
 import { CcLogInspectEvent, CcLogsFollowChangeEvent } from './cc-logs.events.js';
 import { DateDisplayer } from './date-displayer.js';
 import { LogsController } from './logs-controller.js';
 import { LogsInputController } from './logs-input-controller.js';
 import { getMetadataRendering, getMetadataText, getRenderedMetadata } from './logs-layout.js';
-import { LogsSizeEstimator } from './logs-size-estimator.js';
 
-// How many extra logs the virtualizer renders above and below the viewport to smooth out scrolling.
-const VIRTUALIZER_OVERSCAN = 10;
+// Pixels rendered by the virtualizer above and below the viewport, about 10 lines of log on each side.
+const OVERSCAN_PX = 250;
 
-// The maximum distance (in pixels) from the bottom of the scroll container under which we consider the user is at the
-// bottom of the logs and the follow should be (re)activated. It absorbs sub-pixel rounding from dynamic measurement.
+// The maximum distance (in pixels) from the bottom of the logs under which a user scroll towards the bottom follows the
+// logs again.
 const FOLLOW_SCROLL_THRESHOLD = 8;
-
-// How long (in milliseconds) auto-follow stays suppressed after a user interaction that must not be interrupted by a
-// fresh append re-pinning the view (selecting or dragging logs).
-const FOLLOW_SUPPRESS_MS = 150;
-
-// The `@tanstack/virtual-core` internals cc-logs reaches into that are NOT part of the public API: they are declared
-// `private` in the library's types, which is why they are accessed by string key. This list is the single audit point
-// for a library upgrade, and `cc-logs.virtualizer-contract.test.js` asserts every entry still exists so an
-// incompatible upgrade fails in CI instead of silently breaking follow detection, overlap realignment or scroll
-// anchoring. Verified against @tanstack/virtual-core 3.x.
-export const VIRTUALIZER_PRIVATE_FIELDS = [
-  // Non-null while the virtualizer drives a programmatic scroll (`_isVirtualizerScrolling()`).
-  'scrollState',
-  // Lowest index whose measurements must be recomputed (`_forceVirtualizerRemeasure()`).
-  'pendingMin',
-  // Bumped to invalidate the memoized measurements (`_forceVirtualizerRemeasure()`).
-  'itemSizeCacheVersion',
-  // Returns the per-index start/size measurements (`_realignVirtualizer()`).
-  'getMeasurements',
-  // Corrects the scroll offset to absorb a content-size change (`_realignVirtualizer()`).
-  'applyScrollAdjustment',
-];
 
 // This style is the default ansi palette plus the ability to be overridden with the css theme.
 const DEFAULT_PALETTE_STYLE = ansiPaletteStyle(
@@ -75,7 +50,8 @@ const DEFAULT_PALETTE_STYLE = ansiPaletteStyle(
  * @import { DateDisplay } from './date-display.types.js'
  * @import { AnsiPalette } from '../../lib/ansi/ansi.types.js'
  * @import { Timezone } from '../../lib/date/date.types.js'
- * @import { Virtualizer } from '@tanstack/virtual-core'
+ * @import { CcVirtualizer } from '../cc-virtualizer/cc-virtualizer.js'
+ * @import { CcVirtualizerPinChangeEvent, CcVirtualizerRangeChangeEvent } from '../cc-virtualizer/cc-virtualizer.events.js'
  * @import { PropertyValues } from 'lit'
  * @import { EventWithTarget, GenericEventWithTarget } from '../../lib/events.types.js'
  * @import { Ref } from 'lit/directives/ref.js'
@@ -95,7 +71,7 @@ const DEFAULT_PALETTE_STYLE = ansiPaletteStyle(
  *
  * The component gives the ability to:
  *
- * * Display a huge amount of logs by using a <a href="https://tanstack.com/virtual">scroll virtualizer</a>.
+ * * Display a huge amount of logs by using a scroll virtualizer (`cc-virtualizer`).
  * * Limit the amount of logs to be displayed.
  * * Filter the logs by metadata.
  * * Wrap the long lines.
@@ -233,7 +209,6 @@ export class CcLogs extends LitElement {
       stripAnsi: { type: Boolean, attribute: 'strip-ansi' },
       timezone: { type: String },
       wrapLines: { type: Boolean, attribute: 'wrap-lines' },
-      _horizontalScrollbarHeight: { type: Number, state: true },
     };
   }
 
@@ -242,106 +217,48 @@ export class CcLogs extends LitElement {
 
     /** @type {boolean} Whereas the component should scroll to the bottom everytime a new log line is added. */
     this.follow = false;
-
     /** @type {number|null} The maximum number of logs the component can handle in memory. `null` for no limit. */
     this.limit = null;
-
     /** @type {Array<Log>} The initial logs. */
     this.logs = [];
-
     /** @type {string|null} The filter to apply onto the logs' message. */
     this.messageFilter = null;
-
     /** @type {LogMessageFilterMode} The mode used to filter by message. */
     this.messageFilterMode = 'loose';
-
     /** @type {Array<MetadataFilter>} The filter to apply onto the logs' metadata. */
     this.metadataFilter = [];
-
     /** @type {{[key: string]: MetadataRenderer}|null} The custom renderers to use for displaying metadata. */
     this.metadataRenderers = null;
-
     /** @type {boolean} Whereas to strip ANSI from log messages. */
     this.stripAnsi = false;
-
     /** @type {DateDisplay} The date display. */
     this.dateDisplay = 'datetime-iso';
-
     /** @type {Timezone} The timezone to use when displaying date. */
     this.timezone = 'UTC';
-
     /** @type {boolean} Whereas to wrap long lines. */
     this.wrapLines = false;
 
     /** @type {number|null} The currently dragged log index. */
     this._draggedLogIndex = null;
-
     /** @type {boolean} Whereas the focused index is in the DOM. */
     this._focusedIndexIsInDom = false;
-
-    /**
-     * @type {number} Timestamp (ms) until which auto-follow derivation is suppressed. Set while the user is selecting
-     * or dragging so a fresh append cannot silently re-pin the view to the bottom under them.
-     */
-    this._followSuppressedAt = 0;
-
     /** @type {LogsInputController} */
     this._inputCtrl = new LogsInputController(this);
-
     /** @type {LogsController} */
     this._logsCtrl = new LogsController(this);
-
-    /** @type {LogsSizeEstimator} Estimates the height of the logs the virtualizer has not rendered yet. */
-    this._sizeEstimator = new LogsSizeEstimator();
-
-    /** @type {number|null} The width of the component when the rendered logs were last measured. */
-    this._measuredWidth = null;
-
-    new ResizeController(this, { callback: (width) => this._onResize(width) });
-
-    /** @type {Ref<HTMLDivElement>} A reference to the scrollable logs' container. */
+    /** @type {Ref<CcVirtualizer<Log>>} The list, which is also the scroll container. */
     this._logsRef = createRef();
-
-    // workaround for https://github.com/lit/lit/issues/3619
-    this._measureElement = this._measureElement.bind(this);
-
-    /** @type {number} The height in pixel of the horizontal scroll bar. */
-    this._horizontalScrollbarHeight = 0;
-
-    /**
-     * @type {VirtualizerController<HTMLDivElement, HTMLElement>} The virtualizer rendering only the visible logs.
-     * Its `count` and `paddingEnd` options are kept in sync within `willUpdate()`.
-     */
-    this._virtualizerController = new VirtualizerController(this, this._buildVirtualizerOptions());
-
-    // A trailing controller that keeps the view pinned to the bottom while following. It is registered AFTER the
-    // virtualizer controller on purpose: the virtualizer restores/anchors the scroll position in its own `hostUpdated`,
-    // so we must re-pin to the end after that, otherwise our scroll would be undone. `anchorTo: 'end'` then holds the
-    // pin through the asynchronous re-measurement of the freshly appended logs.
-    this.addController({ hostUpdated: () => this._pinToBottomIfFollowing() });
-
     /** @type {DateDisplayer} */
-    this._dateDisplayer = this._resolveDateDisplayer();
-
-    /** @type {{last: number, first: number}} The range of visible logs in the virtualizer. */
-    this._visibleRange = { first: -1, last: -1 };
-
+    this._dateDisplayer = new DateDisplayer(this.dateDisplay, this.timezone);
     /** @type {Log|null} A log we must scroll into view (and center) on the next update, set by the inspect action. */
     this._logToScrollIntoView = null;
-
-    /**
-     * @type {string|null} Signature (rendered log ids + wrap mode) of the rows measured during the last `updated()`.
-     * Used to skip the re-measure loop when the rendered content did not change.
-     */
-    this._lastMeasureSignature = null;
-
-    /**
-     * @type {{ index: number, offset: number }|null} The log under the top of the viewport, taken in `willUpdate()`
-     * before anything resizes, and put back in `updated()`.
-     */
-    this._scrollAnchor = null;
+    /** @type {boolean} The rendered rows show a state that changed (selection, indexes): render them again. */
+    this._rowsStale = false;
+    /** @type {boolean} Whether `_syncItems()` is giving the list its items. */
+    this._syncingItems = false;
 
     // workaround for https://github.com/lit/lit/issues/3619
+    this._renderRow = this._renderRow.bind(this);
     this._onMouseDownGutter = this._onMouseDownGutter.bind(this);
     this._onFocusLog = this._onFocusLog.bind(this);
   }
@@ -368,191 +285,36 @@ export class CcLogs extends LitElement {
    * Forces scroll to the bottom
    */
   scrollToBottom() {
-    // Explicit user/host intent: clear any follow suppression and re-pin to the end. `followOnAppend` then keeps the
-    // view glued to the bottom for the subsequent appends (kept in sync with `follow` in `willUpdate()`).
-    this._followSuppressedAt = 0;
     this._setFollow(true);
-    this._getVirtualizer().scrollToEnd({ behavior: 'auto' });
+    this._logsRef.value?.pinTo('end');
   }
 
   // endregion
 
-  _resolveDateDisplayer() {
-    return new DateDisplayer(this.dateDisplay, this.timezone);
-  }
-
-  // region Virtualizer
-
   /**
-   * Builds the options for the TanStack virtualizer.
-   *
-   * This is only used to create the virtualizer. The dynamic options (`count` and `paddingEnd`) are then kept in sync
-   * through `setOptions()` on each update (see `willUpdate()`).
-   *
-   * @return {import('@tanstack/virtual-core').PartialKeys<import('@tanstack/virtual-core').VirtualizerOptions<HTMLDivElement, HTMLElement>, 'observeElementRect' | 'observeElementOffset' | 'scrollToFn'>}
+   * @param {boolean} follow
    */
-  _buildVirtualizerOptions() {
-    return {
-      getScrollElement: () => this._logsRef.value,
-      count: this._logsCtrl.listLength,
-      estimateSize: (index) => this._sizeEstimator.estimateHeight(this._logsCtrl.getList()[index]),
-      // We deliberately key the virtualizer's caches by index (the default) and NOT by log id.
-      // Keying by id makes the `itemSizeCache` and `elementsCache` grow by one entry for every log that ever scrolls
-      // into view (they are only pruned for disconnected elements, but our line elements are reused and stay
-      // connected). With an endless stream of logs this is an unbounded memory leak that eventually crashes the tab.
-      // Keying by index bounds both caches to the number of logs (the `limit`). The visible lines are kept measured
-      // correctly by the re-measure loop in `updated()`.
-      overscan: VIRTUALIZER_OVERSCAN,
-      // `anchorTo: 'end'` makes the virtualizer keep the view pinned to the bottom while logs are (re)measured: when a
-      // line settles to a height different from the estimate, it adjusts the scroll offset to absorb the change instead
-      // of letting the bottom drift. This is what makes following stable through the measurement churn of a big append —
-      // we only have to scroll to the end once (see `_pinToBottomIfFollowing()`) and the virtualizer holds it there.
-      anchorTo: 'end',
-      // Tolerance for considering the view "at the end" (must match the follow detection threshold).
-      scrollEndThreshold: FOLLOW_SCROLL_THRESHOLD,
-      // Adds some space at the bottom so the last log is not hidden behind the horizontal scrollbar.
-      paddingEnd: this._horizontalScrollbarHeight,
-      measureElement: (element, _entry, instance) => {
-        // Measure the real rendered height of a log line.
-        // We guard against a 0 height: a `ResizeObserver` notification can report a 0 height transiently when an
-        // element is being detached or reused (which happens a lot when logs are appended by buckets). Caching a 0
-        // would make several lines share the same vertical offset and overlap. We keep the row's last measured
-        // height when we have one (so an already-measured row does not shrink to the estimate for a frame), and
-        // fall back to the estimate only for a row that has never been measured.
-        const height = Math.round(element.getBoundingClientRect().height);
-        if (height > 0) {
-          return height;
-        }
-        const index = Number(element.dataset.index);
-        return instance.itemSizeCache.get(index) ?? this._sizeEstimator.rowHeight;
-      },
-      onChange: (virtualizer) => this._onVirtualizerChange(virtualizer),
-    };
-  }
-
-  /**
-   * @return {Virtualizer<HTMLDivElement, HTMLElement>}
-   */
-  _getVirtualizer() {
-    return this._virtualizerController.getVirtualizer();
-  }
-
-  /**
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   * @return {boolean} Whether the virtualizer is currently driving (or reconciling) a programmatic scroll. Reads the
-   * private `scrollState` internal — see `VIRTUALIZER_PRIVATE_FIELDS`.
-   */
-  _isVirtualizerScrolling(virtualizer) {
-    return virtualizer['scrollState'] != null;
-  }
-
-  /**
-   * Forces the virtualizer to recompute its memoized measurements from index 0, after we mutated its `itemSizeCache`
-   * directly (clear or shift). Without this it would keep its stale, now-misaligned measurements.
-   *
-   * Reaches into the private `pendingMin` and `itemSizeCacheVersion` internals (and resets the public
-   * `measurementsCache`) — see `VIRTUALIZER_PRIVATE_FIELDS`.
-   *
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   */
-  _forceVirtualizerRemeasure(virtualizer) {
-    virtualizer.measurementsCache = [];
-    virtualizer['pendingMin'] = 0;
-    virtualizer['itemSizeCacheVersion']++;
-  }
-
-  /**
-   * Remembers which log the user has under the top of their viewport, and where exactly.
-   *
-   * Measuring a row or changing the size estimate moves every log below it, including the one the user is reading. The
-   * virtualizer corrects the scroll offset itself for a row that grows above the viewport, but not while the user is
-   * scrolling backward (it refuses to fight the scroll they are driving). We would rather hold the view still, so we
-   * take the anchor before touching any size and put it back afterwards (see `_restoreScrollAnchor()`).
-   *
-   * There is nothing to hold while following: the view belongs to the bottom of the list, and
-   * `_pinToBottomIfFollowing()` keeps it there.
-   *
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   * @return {{ index: number, offset: number }|null} The anchored log and its offset from the top of the viewport
-   * (negative: the log starts above the viewport), or `null` when there is nothing to hold.
-   */
-  _captureScrollAnchor(virtualizer) {
-    const container = this._logsRef.value;
-    if (container == null || this.follow) {
-      return null;
-    }
-
-    const scrollTop = container.scrollTop;
-    const anchoredItem = virtualizer.getVirtualItemForOffset(scrollTop);
-    return anchoredItem == null ? null : { index: anchoredItem.index, offset: anchoredItem.start - scrollTop };
-  }
-
-  /**
-   * Puts the anchored log back where the user had it, after the sizes around it changed.
-   *
-   * We move the scroll offset on the container itself rather than through the virtualizer's `applyScrollAdjustment()`:
-   * that one scrolls back to the offset the virtualizer has recorded, which lags the real one while a wheel scroll is
-   * in flight, so it would undo part of the user's own scroll.
-   *
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   * @param {{ index: number, offset: number }|null} anchor
-   */
-  _restoreScrollAnchor(virtualizer, anchor) {
-    const container = this._logsRef.value;
-    if (anchor == null || container == null) {
-      return;
-    }
-
-    // Reads the anchored log's new offset. `getMeasurements()` covers the whole list, unlike `getVirtualItems()`: the
-    // rendered window may have moved while we were measuring.
-    const anchoredStart = virtualizer['getMeasurements']()[anchor.index]?.start;
-    if (anchoredStart == null) {
-      return;
-    }
-
-    const scrollTop = anchoredStart - anchor.offset;
-    if (Math.abs(scrollTop - container.scrollTop) >= 1) {
-      container.scrollTop = scrollTop;
+  _setFollow(follow) {
+    const oldFollow = this.follow;
+    this.follow = follow;
+    if (oldFollow !== this.follow) {
+      this.dispatchEvent(new CcLogsFollowChangeEvent(this.follow));
     }
   }
 
   /**
-   * Wired as the `ref` callback of every rendered log line.
+   * Scrolls the least to show a log: not at all when it is already in view.
    *
-   * On mount it registers the element with the virtualizer (element cache and `ResizeObserver`). The `updated()` loop
-   * does the same, but only when the rendered logs change. On unmount Lit calls it with `undefined`: the virtualizer
-   * then unobserves and forgets its disconnected elements, which nothing else does.
-   *
-   * @param {Element} [element]
+   * @param {number} logIndex
    */
-  _measureElement(element) {
-    this._getVirtualizer().measureElement(element == null ? null : /** @type {HTMLElement} */ (element));
-  }
-
-  /**
-   * Measures a rendered log line and stores its height in the virtualizer, whatever the user is doing.
-   *
-   * `measureElement()` registers the element (element cache and `ResizeObserver`) but skips the measurement itself
-   * while the user is scrolling: the library avoids the layout cost mid-scroll and waits for the scroll to end. That
-   * trade-off does not work for us, because we render the rows in normal flow inside a window translated to the first
-   * rendered row's offset (see `_renderLog()`). A row the virtualizer has not measured is laid out at its real height
-   * anyway, so every row below it in the window sits lower than the virtualizer thinks, and the log the user is
-   * reading slides away — by a whole wrapped line or more with `wrap-lines`, then snaps back when the scroll ends and
-   * the real heights are finally read.
-   *
-   * We therefore hand the height to `resizeItem()` ourselves. It is the same call `measureElement()` makes, through
-   * the same `measureElement` option (which holds the 0-height guard, see `_buildVirtualizerOptions()`), and it does
-   * nothing when the height already matches what is cached.
-   *
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   * @param {HTMLElement} element
-   * @return {number} The height it measured.
-   */
-  _measureRenderedLog(virtualizer, element) {
-    virtualizer.measureElement(element);
-    const height = virtualizer.options.measureElement(element, undefined, virtualizer);
-    virtualizer.resizeItem(Number(element.dataset.index), height);
-    return height;
+  _scrollIndexIntoView(logIndex) {
+    // The list's own range: it follows the logs removed from the front at once, its events only on the next render.
+    const { first, last } = this._logsRef.value.visibleRange;
+    if (logIndex <= first) {
+      this._logsRef.value.scrollToIndex(logIndex, { block: 'start' });
+    } else if (logIndex >= last) {
+      this._logsRef.value.scrollToIndex(logIndex, { block: 'end' });
+    }
   }
 
   /**
@@ -565,14 +327,17 @@ export class CcLogs extends LitElement {
    * @param {number} [remainingAttempts]
    */
   _focusLogButton(logIndex, remainingAttempts = 10) {
-    focusBySelector(this._logsRef.value, `.log[data-index="${logIndex}"] .select_button`, () => {
-      if (remainingAttempts > 0) {
-        requestAnimationFrame(() => this._focusLogButton(logIndex, remainingAttempts - 1));
-      }
-    });
+    /** @type {HTMLButtonElement|null} */
+    const button = this._logsRef.value.querySelector(`.log[data-index="${logIndex}"] .select_button`);
+    if (button != null) {
+      // The list scrolls the log into view itself (see `_scrollIndexIntoView()`). Out of view, a row rendered in the
+      // overscan would also be scrolled by the browser, to the center of the view: the log would jump there, then to
+      // the edge where the list puts it.
+      button.focus({ preventScroll: true });
+    } else if (remainingAttempts > 0) {
+      requestAnimationFrame(() => this._focusLogButton(logIndex, remainingAttempts - 1));
+    }
   }
-
-  // endregion
 
   /**
    * Calculates the new drag index according to the given direction and given offset.
@@ -591,226 +356,101 @@ export class CcLogs extends LitElement {
     throw new Error(`Illegal argument. direction ${direction} is not valid`);
   }
 
-  /** Suppresses auto-follow derivation for a short window (see `FOLLOW_SUPPRESS_MS`). */
-  _suppressFollow() {
-    this._followSuppressedAt = Date.now();
-  }
-
-  /** @return {boolean} Whether auto-follow derivation is currently suppressed. */
-  _isFollowSuppressed() {
-    return Date.now() - this._followSuppressedAt < FOLLOW_SUPPRESS_MS;
-  }
-
   /**
-   * @param {HTMLDivElement} container The scrollable logs container.
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
-   * @return {boolean} Whether the view is scrolled to the bottom, within `FOLLOW_SCROLL_THRESHOLD`.
+   * Gives the list what changed in the logs controller's filtered array since the last update, and keeps `follow` in
+   * step with the list's pin.
    *
-   * We measure against the virtualizer's `getTotalSize()` rather than the DOM `container.scrollHeight` because the DOM
-   * height (`.logs_inner`) is only refreshed on the next lit render, so it can lag behind a programmatic scroll and
-   * report a stale, larger value. `getTotalSize()` stays consistent with `scrollTop`.
+   * An emptied list pins itself to its end. Its pin-change must not turn `follow` on when a filter hides every log: the
+   * user did not ask to follow, and would lose their reading position once the filter keeps logs again.
+   *
+   * @param {CcVirtualizer<Log>} list
    */
-  _isAtBottom(container, virtualizer) {
-    const distanceToBottom = virtualizer.getTotalSize() - container.clientHeight - container.scrollTop;
-    return distanceToBottom <= FOLLOW_SCROLL_THRESHOLD;
-  }
-
-  /**
-   * Derives the `follow` property from the actual scroll position: the component follows when the view is at the bottom.
-   *
-   * With `anchorTo: 'end'`, the virtualizer keeps the view glued to the bottom across measurement churn and its own
-   * programmatic scrolls, so the only thing that moves the view away from the end is a genuine user scroll-up. That
-   * makes "at the end" a reliable proxy for "following": we no longer need to guess whether a scroll was the user's.
-   */
-  _syncFollow() {
-    const container = this._logsRef.value;
-    if (container == null || this._isFollowSuppressed() || this._logsCtrl.listLength === 0) {
-      return;
-    }
-    const virtualizer = this._getVirtualizer();
-    // Ignore scrolls that the virtualizer itself is driving: it is non-null while a programmatic scroll or its reconcile
-    // loop is in flight (e.g. `_pinToBottomIfFollowing()` pinning to a growing bottom). During that window the scroll
-    // event can fire with a `scrollTop` that momentarily lags the just-grown `getTotalSize()`, which would read as "not
-    // at the bottom" and wrongly unfollow. Only a user scroll happens with no programmatic scroll pending.
-    if (this._isVirtualizerScrolling(virtualizer)) {
-      return;
-    }
-    this._setFollow(this._isAtBottom(container, virtualizer));
-  }
-
-  /**
-   * @param {boolean} follow
-   */
-  _setFollow(follow) {
-    const oldFollow = this.follow;
-    this.follow = follow;
-    if (oldFollow !== this.follow) {
-      this.dispatchEvent(new CcLogsFollowChangeEvent(this.follow));
-    }
-  }
-
-  /**
-   * Keeps the virtualizer aligned with the logs list when the list's index space changes.
-   *
-   * The virtualizer keys its size cache and scroll anchor by index (see `_buildVirtualizerOptions()`), and a FIFO
-   * front-trim shifts every log's index down. The virtualizer does not notice: trim+append keeps `count` and the edge
-   * keys unchanged.
-   *
-   * **The size cache.** Left alone, cached heights apply to the wrong logs and rows overlap. We drop the cache on a
-   * rebuild (filter change, clear) and shift it down by the trim count otherwise. The shift also runs while following:
-   * the next trims move other logs under the indices the bottom window leaves behind, so skipping it makes the view
-   * jump as soon as the user scrolls up.
-   *
-   * **The scroll offset.** The list slides up by the trimmed height, and `anchorTo: 'end'` cannot follow it because
-   * it pins an index, not a log. We subtract the trimmed height from the scroll offset ourselves.
-   */
-  _realignVirtualizer() {
-    const { rebuilt, frontTrim } = this._logsCtrl.consumeIndexSpaceChange();
-
-    const virtualizer = this._getVirtualizer();
-
-    // The anchor was taken in the pre-trim index space: move it with its log.
-    if (this._scrollAnchor != null) {
-      const index = rebuilt ? -1 : this._scrollAnchor.index - frontTrim;
-      this._scrollAnchor = index < 0 ? null : { ...this._scrollAnchor, index };
-    }
-
-    // The total height of the logs that just left the front of the list. It must be read here, before the size cache
-    // is touched, while the measurements still describe the pre-trim index space: the start offset of index
-    // `frontTrim` is exactly the summed height of the `frontTrim` logs that were trimmed.
-    const trimmedHeight =
-      !rebuilt && frontTrim > 0 && !this.follow ? (virtualizer['getMeasurements']()[frontTrim]?.start ?? 0) : 0;
-
-    if (rebuilt) {
-      // Full rebuild (filter change / clear): indices map to entirely different logs, drop the whole cache.
-      virtualizer.itemSizeCache.clear();
-    } else if (frontTrim > 0) {
-      // FIFO front-trim shifted every surviving log's index down by `frontTrim`. Shift each measured height down by the
-      // same amount so it stays attached to the same log; cached indices that fall below 0 belonged to trimmed logs and
-      // are dropped.
-      /** @type {Map<number, number>} */
-      const shiftedCache = new Map();
-      for (const [index, size] of virtualizer.itemSizeCache) {
-        const shiftedIndex = Number(index) - frontTrim;
-        if (shiftedIndex >= 0) {
-          shiftedCache.set(shiftedIndex, size);
+  _syncItems(list) {
+    this._syncingItems = true;
+    try {
+      this._applyItemsChange(list);
+      if (list.pinned && !this.follow) {
+        if (this._logsCtrl.logsLength > 0) {
+          // A filter that keeps no log.
+          list.releasePin();
+        } else {
+          // A real clear: there is nothing left to scroll, the next logs are followed.
+          this._setFollow(true);
         }
       }
-      virtualizer.itemSizeCache = shiftedCache;
-    } else {
-      // The index space did not change: nothing to realign.
-      return;
-    }
-
-    // Force the virtualizer to recompute its positions from the realigned cache.
-    this._forceVirtualizerRemeasure(virtualizer);
-
-    // Move the scroll offset up with the content so the log the user is reading stays under their eyes.
-    // `applyScrollAdjustment()` is the virtualizer's own way to absorb a content-size change: it corrects the scroll
-    // offset without the correction being mistaken for a user scroll (which would toggle `follow`).
-    if (trimmedHeight > 0) {
-      virtualizer['applyScrollAdjustment'](-trimmedHeight);
+    } finally {
+      this._syncingItems = false;
     }
   }
 
   /**
-   * Keeps the view pinned to the bottom while `follow` is on.
+   * Gives the list what changed in the logs controller's filtered array since the last update.
    *
-   * Runs in a trailing `ReactiveController.hostUpdated()` (registered after the virtualizer controller) so the scroll
-   * to the end is applied after the virtualizer's own post-update scroll anchoring, not before it (which would undo it).
-   * A single scroll to the end per update is enough: `anchorTo: 'end'` then keeps the view glued to the bottom while the
-   * freshly appended logs are measured. We skip it when already at the bottom to avoid redundant scrolls.
+   * @param {CcVirtualizer<Log>} list
    */
-  _pinToBottomIfFollowing() {
-    const container = this._logsRef.value;
-    if (!this.follow || container == null || this._logsCtrl.listLength === 0) {
+  _applyItemsChange(list) {
+    const logs = this._logsCtrl.getList();
+    const { rebuilt, frontTrim } = this._logsCtrl.consumeIndexSpaceChange();
+    if (rebuilt) {
+      // A copy: the controller keeps mutating its array, the list must not see it change under it.
+      // Rows kept across a rebuild keep their element but may show another index: render them again. A list that
+      // was empty has no such row.
+      this._rowsStale = this._rowsStale || list.length > 0;
+      list.items = logs.slice();
       return;
     }
-    const virtualizer = this._getVirtualizer();
-    if (!this._isAtBottom(container, virtualizer)) {
-      virtualizer.scrollToEnd({ behavior: 'auto' });
+    if (frontTrim > 0) {
+      list.removeFirst(frontTrim);
+      // The rows left show their index (`data-index`, the select button label): render them again. The list does it
+      // in the next frame, but the mouse and focus handlers read `data-index` before that, so it moves now.
+      for (const row of /** @type {HTMLCollectionOf<HTMLElement>} */ (list.children)) {
+        row.dataset.index = String(Number(row.dataset.index) - frontTrim);
+      }
+      if (this._draggedLogIndex != null) {
+        this._draggedLogIndex = Math.max(this._draggedLogIndex - frontTrim, 0);
+      }
+      this._inputCtrl.shiftDragIndex(frontTrim);
+      this._rowsStale = true;
+    }
+    const added = logs.length - list.length;
+    if (added > 0) {
+      list.pushAll(logs.slice(logs.length - added));
     }
   }
 
   /**
-   * This is called by the virtualizer whenever its state changes (scroll, resize, measurement).
+   * The virtualizer pinned the view to the end of the logs, or released it (user scroll up, selection).
    *
-   * It replaces the `visibilityChanged` and `rangeChanged` events of the previous virtualizer:
-   *
-   * * It keeps track of the first and last visible logs (used for keyboard navigation).
-   * * It detects when the focused log leaves the DOM (when user scrolls far from it) so we don't lose the focus.
-   *
-   * @param {Virtualizer<HTMLDivElement, HTMLElement>} virtualizer
+   * @param {CcVirtualizerPinChangeEvent} e
    */
-  _onVirtualizerChange(virtualizer) {
-    // We deliberately do NOT re-derive `follow` here. `onChange` fires mid-append — after the total size has grown but
-    // before `followOnAppend` has pinned to the new bottom (that happens in the virtualizer's post-update step) — so the
-    // view is transiently "not at the bottom" and we would wrongly unfollow. `follow` is derived from real scroll events
-    // only (see `_onScroll`); `anchorTo: 'end'` guarantees every programmatic scroll settles at the bottom, so those
-    // scroll events only ever confirm following.
+  _onPinChange(e) {
+    // An internal event: it must not leak out of the component.
+    e.stopPropagation();
+    // `_syncItems()` decides itself what an item change means for `follow`.
+    if (this._syncingItems) {
+      return;
+    }
+    this._setFollow(e.detail);
+  }
 
-    // `range` is the visible range (without overscan): this is the equivalent of the old `visibilityChanged` event.
-    const range = virtualizer.range;
-    this._visibleRange = range == null ? { first: -1, last: -1 } : { first: range.startIndex, last: range.endIndex };
-
-    // The virtual items are the rendered ones (visible range + overscan): this is the equivalent of the old
-    // `rangeChanged` event. We use it to detect when the focused log is removed from the DOM.
-    const renderedItems = virtualizer.getVirtualItems();
+  /**
+   * Keeps track of whether the focused log is still in the DOM.
+   *
+   * @param {CcVirtualizerRangeChangeEvent} e
+   */
+  _onRangeChange(e) {
+    // An internal event: it must not leak out of the component.
+    e.stopPropagation();
+    const list = this._logsRef.value;
+    const firstRow = /** @type {HTMLElement|null} */ (list.firstElementChild);
+    const lastRow = /** @type {HTMLElement|null} */ (list.lastElementChild);
     const renderedRange =
-      renderedItems.length > 0
-        ? { first: renderedItems[0].index, last: renderedItems[renderedItems.length - 1].index }
-        : { first: -1, last: -1 };
+      firstRow == null || lastRow == null
+        ? { first: -1, last: -1 }
+        : { first: Number(firstRow.dataset.index), last: Number(lastRow.dataset.index) };
     this._focusedIndexIsInDom = this._logsCtrl.isFocusedIndexInRange(renderedRange);
     if (!this._focusedIndexIsInDom && this.shadowRoot?.activeElement != null) {
-      this._logsRef.value?.focus();
-    }
-  }
-
-  /**
-   * A width change changes how many characters a wrapped line holds, so every log we have not rendered changes height.
-   * The rows we render are re-measured by the virtualizer's own `ResizeObserver`, but nothing re-reads the layout for
-   * the others: we drop the measure signature so that the next `updated()` does it.
-   *
-   * @param {number} width
-   */
-  _onResize(width) {
-    if (width === this._measuredWidth) {
-      return;
-    }
-    this._measuredWidth = width;
-    if (this.wrapLines) {
-      this._lastMeasureSignature = null;
-    }
-  }
-
-  /**
-   * This event handler is called whenever the logs' container is scrolled (by the user or programmatically).
-   *
-   * It re-derives the `follow` property from the new scroll position. Because `anchorTo: 'end'` keeps the view pinned
-   * to the bottom for every programmatic scroll, a scroll that ends away from the bottom is necessarily the user's, so
-   * we can safely read the position synchronously here (no debounce, no scroll-direction guessing).
-   */
-  _onScroll() {
-    this._syncFollow();
-  }
-
-  /**
-   * This event handler is called whenever the user scrolls the logs' container with the wheel.
-   *
-   * It forces unfollowing on a scroll-up. We cannot rely on `_onScroll`/`_syncFollow` alone for this: during fast
-   * streaming `_pinToBottomIfFollowing()` re-pins to the bottom on almost every append, so the virtualizer's
-   * `scrollState` is almost always non-null and `_syncFollow()` bails out (to avoid unfollowing on the virtualizer's
-   * own programmatic scrolls). That would make it impossible to scroll away from the bottom while logs pour in. The
-   * `wheel` event is an unambiguous signal of user intent that does not go through the virtualizer, so we use it to
-   * break out of follow regardless of any programmatic scroll in flight. We also suppress auto-follow derivation for a
-   * short window so the next append cannot immediately re-pin the view under the user.
-   *
-   * @param {WheelEvent} e
-   */
-  _onWheel(e) {
-    if (e.deltaY < 0 && this.follow) {
-      this._suppressFollow();
-      this._setFollow(false);
+      list.focus();
     }
   }
 
@@ -840,6 +480,14 @@ export class CcLogs extends LitElement {
     const button = e.target;
     const logIndex = Number(/** @type {HTMLElement} */ (button.closest(`.log`)).dataset.index);
     this._logsCtrl.focus(logIndex, false);
+    // Following would scroll the focused log out of the rendered rows, and the list would reuse its row for another
+    // log. A click focuses the button on mouse down: the logs appended before the click (and the selection it makes,
+    // which stops following too) must not take it away. Only a lasting pin: a log focused with the keyboard is being
+    // scrolled into view by a temporary one (see `_scrollIndexIntoView()`).
+    const list = this._logsRef.value;
+    if (list.pinned) {
+      list.releasePin();
+    }
   }
 
   /**
@@ -853,11 +501,7 @@ export class CcLogs extends LitElement {
     if (logIndex == null) {
       this._logsRef.value.focus();
     } else {
-      // Scroll to the element to focus.
-      this._getVirtualizer().scrollToIndex(logIndex, { align: 'auto' });
-
-      // The element we want to focus may not be in the DOM yet.
-      // We may need to wait for the virtualizer to redo its layout before being able to focus the element.
+      this._scrollIndexIntoView(logIndex);
       this._focusLogButton(logIndex);
     }
   }
@@ -871,7 +515,7 @@ export class CcLogs extends LitElement {
    * @param {'up'|'down'} direction
    */
   _onArrow(direction) {
-    this._logsCtrl.moveFocus(direction, this._visibleRange);
+    this._logsCtrl.moveFocus(direction, this._logsRef.value.visibleRange);
   }
 
   /**
@@ -954,23 +598,18 @@ export class CcLogs extends LitElement {
     if (isFirstDrag) {
       document.getSelection().empty();
     }
-
     const newIndex = logIndex != null ? logIndex : this._getNewDraggedLogIndex(direction, offset ?? 1);
-
     if (newIndex === this._draggedLogIndex) {
       return;
     }
-
     if (isFirstDrag) {
       this._logsCtrl.select(newIndex);
     } else {
       this._logsCtrl.extendSelection(newIndex, 'replace');
     }
-
     if (direction === 'up' || direction === 'down') {
-      this._getVirtualizer().scrollToIndex(newIndex, { align: 'auto' });
+      this._logsRef.value.scrollToIndex(newIndex, { block: direction === 'up' ? 'start' : 'end' });
     }
-
     this._draggedLogIndex = newIndex;
   }
 
@@ -1040,10 +679,11 @@ export class CcLogs extends LitElement {
   /**
    * This function is called by `this._logsCtrl` whenever the selection changes.
    *
-   * It forces follow to stop.
+   * It forces follow to stop, and renders the visible logs again to show their new selection state.
    */
   _onSelectionChanged() {
-    this._suppressFollow();
+    this._rowsStale = true;
+    this._logsRef.value?.releasePin();
     this._setFollow(false);
   }
 
@@ -1053,7 +693,7 @@ export class CcLogs extends LitElement {
 
   // endregion
 
-  // region Copy logic
+  // region Copy and inspect
 
   /**
    * This event handler captures the Ctrl+C native shortcut for copy to clipboard.
@@ -1101,10 +741,6 @@ export class CcLogs extends LitElement {
     });
   }
 
-  // endregion
-
-  // region Inspect logic
-
   _onInspectLogButtonClick() {
     if (this._logsCtrl.isSelectionEmpty()) {
       return;
@@ -1122,26 +758,18 @@ export class CcLogs extends LitElement {
 
   // endregion
 
-  /**
-   * @param {PropertyValues<CcLogs>} changedProperties
-   */
+  /** @param {PropertyValues<CcLogs>} changedProperties */
   willUpdate(changedProperties) {
     if (changedProperties.has('dateDisplay') || changedProperties.has('timezone')) {
-      this._dateDisplayer = this._resolveDateDisplayer();
+      this._dateDisplayer = new DateDisplayer(this.dateDisplay, this.timezone);
     }
-
     if (changedProperties.has('logs')) {
       this.clear();
       this.appendLogs(this.logs);
     }
-
     if (changedProperties.has('limit')) {
       this._logsCtrl.limit = this.limit;
     }
-
-    this._sizeEstimator.wrapLines = this.wrapLines;
-    this._sizeEstimator.metadataRenderers = this.metadataRenderers;
-
     if (
       changedProperties.has('messageFilter') ||
       changedProperties.has('messageFilterMode') ||
@@ -1152,131 +780,68 @@ export class CcLogs extends LitElement {
         metadata: this.metadataFilter,
       };
     }
-
-    const virtualizer = this._getVirtualizer();
-
-    // Hold on to the log the user is reading before anything moves it: the trim below, the options update, and the
-    // rows the `ref` callback measures while the render commits.
-    this._scrollAnchor = this._captureScrollAnchor(virtualizer);
-
-    // Realign the index-keyed size cache and the scroll offset with the (possibly trimmed) list.
-    // This must come before `setOptions()`: when the count changes, the virtualizer rebuilds its positions in there and
-    // re-anchors the scroll offset on the index it had under the viewport. The size estimates already follow the
-    // trimmed list, so a size cache that does not yet makes that rebuild disagree with the previous one, and the
-    // virtualizer then writes its own offset over our front-trim correction.
-    this._realignVirtualizer();
-
-    // Keep the dynamic virtualizer options in sync with the current state.
-    // We spread the existing options to preserve the ones set by the controller (observers, scroll function, the
-    // `onChange` wrapper that triggers re-renders…).
-    virtualizer.setOptions({
-      ...virtualizer.options,
-      count: this._logsCtrl.listLength,
-      paddingEnd: this._horizontalScrollbarHeight,
-    });
+    // The first update renders every row anyway.
+    if (
+      this.hasUpdated &&
+      (changedProperties.has('wrapLines') ||
+        changedProperties.has('stripAnsi') ||
+        changedProperties.has('dateDisplay') ||
+        changedProperties.has('timezone') ||
+        changedProperties.has('metadataRenderers'))
+    ) {
+      this._rowsStale = true;
+    }
   }
 
-  /**
-   * @param {PropertyValues<CcLogs>} changedProperties
-   */
+  /** @param {PropertyValues<CcLogs>} changedProperties */
   updated(changedProperties) {
-    const virtualizer = this._getVirtualizer();
+    const list = this._logsRef.value;
 
-    // Deferred scroll requested by the inspect action: now that the message filter has been cleared (by the host) and
-    // the displayed list rebuilt, scroll the inspected log into the center. We read its index from the list that is
-    // actually displayed now, so it is correct whether or not a filter was active when inspect was clicked.
+    // Before the items: the list renders its first items right away, at the start or pinned to the end.
+    if (changedProperties.has('follow') && this.follow !== list.pinned) {
+      if (this.follow) {
+        list.pinTo('end');
+      } else {
+        list.releasePin();
+      }
+    }
+
+    this._syncItems(list);
+
+    if (this._rowsStale) {
+      this._rowsStale = false;
+      list.refresh();
+    }
+
     if (this._logToScrollIntoView != null && changedProperties.has('messageFilter')) {
       const logIndex = this._logsCtrl.getList().indexOf(this._logToScrollIntoView);
       this._logToScrollIntoView = null;
       if (logIndex >= 0) {
-        virtualizer.scrollToIndex(logIndex, { align: 'center' });
+        list.scrollToIndex(logIndex, { block: 'center' });
       }
     }
-
-    if (this._logsRef.value != null) {
-      this._horizontalScrollbarHeight = this.wrapLines
-        ? 0
-        : this._logsRef.value.offsetHeight - this._logsRef.value.clientHeight;
-
-      // Re-measure the rendered log lines, but only when the rendered content changed since the last measure.
-      // We render the lines with a positional `map()` (and not a keyed `repeat()`, which is corrupted by the
-      // virtualizer's re-entrant updates while scrolling). With positional rendering, a line element is reused for a
-      // different log when the visible window moves, so the `ref` measuring callback is not called again, and we must
-      // (re)measure here. But `updated()` also fires for changes that leave the rendered rows untouched (follow toggles,
-      // selection, scrollbar-height state, measurement-settle re-renders); re-measuring every row then is pure wasted
-      // layout (a forced reflow per row). We therefore skip the loop unless the rendered logs or the wrap mode changed.
-      // Height changes we skip this way (e.g. a viewport resize) are still caught by the `ResizeObserver` the
-      // virtualizer keeps on each rendered element (registered by the `ref` measuring callback on mount).
-      const renderedLogs = this._logsCtrl.getList();
-      const measureSignature = `${this.wrapLines}|${virtualizer
-        .getVirtualItems()
-        .map((virtualItem) => renderedLogs[virtualItem.index]?.id)
-        .join(',')}`;
-      if (measureSignature !== this._lastMeasureSignature) {
-        this._lastMeasureSignature = measureSignature;
-        // Everything below changes the height of some logs, which moves every log under them. Hold on to the log the
-        // user is reading so we can put it back where they had it.
-        const layoutChanged = this._sizeEstimator.readLayout(this._logsRef.value.querySelector('.log .log--right'));
-        if (layoutChanged) {
-          this._forceVirtualizerRemeasure(virtualizer);
-        }
-        /** @type {Array<{ log: Log, height: number }>} */
-        const measuredLogs = [];
-        for (const logElement of this._logsRef.value.querySelectorAll('.log')) {
-          const log = renderedLogs[Number(/** @type {HTMLElement} */ (logElement).dataset.index)];
-          const height = this._measureRenderedLog(virtualizer, /** @type {HTMLElement} */ (logElement));
-          if (log != null) {
-            measuredLogs.push({ log, height });
-          }
-        }
-        // We only learn while following. Correcting the count moves every log we have not rendered, which moves the
-        // whole history under the viewport; the anchor absorbs it, but not when the correction is big enough to leave
-        // the anchored log out of reach of the scroll offset. While following there is no history to hold still, and
-        // every log passes through the viewport to be measured.
-        const calibrated = this.follow && this._sizeEstimator.calibrate(measuredLogs);
-        if (calibrated) {
-          this._forceVirtualizerRemeasure(virtualizer);
-        }
-        if (layoutChanged || calibrated) {
-          // Every unrendered log just changed height, so the rendered window sits at a different offset. Nothing else
-          // will notice: the re-measure above reports no change for rows already measured. Ask for the render ourselves.
-          this.requestUpdate();
-        }
-      }
-    }
-
-    this._restoreScrollAnchor(virtualizer, this._scrollAnchor);
-    this._scrollAnchor = null;
-
-    // The actual pin-to-bottom while following is done in `_pinToBottomIfFollowing()`, registered as a trailing
-    // controller so it runs after the virtualizer has restored/anchored its own scroll position.
   }
 
   render() {
-    const virtualizer = this._getVirtualizer();
-    const virtualItems = virtualizer.getVirtualItems();
-    const logs = this._logsCtrl.getList();
-
     return html`
       <div class="wrapper">
-        <div
+        <cc-virtualizer
           ${ref(this._logsRef)}
           class="logs_container"
           tabindex="0"
+          .pin=${'end'}
+          .pinThreshold=${FOLLOW_SCROLL_THRESHOLD}
+          .overscan=${OVERSCAN_PX}
+          .recycle=${'position'}
+          .renderItem=${this._renderRow}
+          @cc-virtualizer-pin-change=${this._onPinChange}
+          @cc-virtualizer-range-change=${this._onRangeChange}
           @click=${this._inputCtrl.onClick}
           @keydown=${this._inputCtrl.onKeyDown}
           @keyup=${this._inputCtrl.onKeyUp}
           @copy=${this._onCopy}
           @focus=${this._onFocusLogsContainer}
-          @scroll=${this._onScroll}
-          @wheel=${this._onWheel}
-        >
-          <div class="logs_inner" style="height: ${virtualizer.getTotalSize()}px;">
-            <div class="logs_window" style="transform: translateY(${virtualItems[0]?.start ?? 0}px);">
-              ${virtualItems.map((virtualItem) => this._renderLog(logs[virtualItem.index], virtualItem))}
-            </div>
-          </div>
-        </div>
+        ></cc-virtualizer>
         ${!this._logsCtrl.isSelectionEmpty()
           ? html` <div class="floating_buttons">
               <cc-button .icon=${iconCopy} @cc-click=${this._onCopySelectionToClipboard}>
@@ -1296,33 +861,31 @@ export class CcLogs extends LitElement {
   }
 
   /**
-   * Renders a single line of log.
+   * The `renderItem` of the list: the row of `cc-logs`, rendered into a recycled element.
    *
    * @param {Log} log
-   * @param {import('@tanstack/virtual-core').VirtualItem} virtualItem
+   * @param {number} index
+   * @param {HTMLElement} [recycled]
+   * @return {HTMLElement}
    */
-  _renderLog(log, virtualItem) {
-    if (log == null) {
-      return null;
-    }
-
-    const index = virtualItem.index;
+  _renderRow(log, index, recycled) {
+    const row = recycled ?? document.createElement('p');
     const wrap = this.wrapLines;
-    const dateDisplayer = this._dateDisplayer;
-
     const selected = this._logsCtrl.isSelected(index);
+    const className = `log${selected ? ' selected' : ''}${wrap ? ' wrap' : ''}`;
+    if (row.className !== className) {
+      row.className = className;
+    }
+    if (row.dataset.index !== String(index)) {
+      row.dataset.index = String(index);
+    }
     const selectButtonLabel = selected
       ? i18n('cc-logs.unselect-button.label', { index: index + 1 })
       : i18n('cc-logs.select-button.label', { index: index + 1 });
 
     /* eslint-disable lit-a11y/click-events-have-key-events */
-    // The row is rendered in normal flow inside `.logs_window` (which is translated to the first rendered row's
-    // offset). We deliberately do NOT position each row with its own `translateY`: stacking the rows in flow makes it
-    // impossible for two rows to overlap, even when a row's height has not been measured yet (it falls back to the
-    // estimate). The virtualizer still measures each row (via `data-index`) to keep the scroll size accurate.
-    return html`
-      <p class="log ${classMap({ selected, wrap })}" data-index="${index}" ${ref(this._measureElement)}>
-        <span class="gutter" @mousedown=${this._onMouseDownGutter} @click=${this._inputCtrl.onClickLog}>
+    render(
+      html`<span class="gutter" @mousedown=${this._onMouseDownGutter} @click=${this._inputCtrl.onClickLog}>
           <button
             class="select_button"
             title="${selectButtonLabel}"
@@ -1335,25 +898,23 @@ export class CcLogs extends LitElement {
             <cc-icon .icon=${iconSelected} size="xs"></cc-icon>
           </button>
         </span>
-        ${this._renderLogTimestamp(log, dateDisplayer)}
-        <span class="log--right ${classMap({ wrap })}"
+        ${this._renderLogTimestamp(log)}
+        <span class="log--right ${wrap ? 'wrap' : ''}"
           >${this._renderLogMetadata(log)}${this._renderLogMessage(log)}</span
-        >
-      </p>
-    `;
+        >`,
+      row,
+      { host: this },
+    );
+    return row;
   }
 
-  /**
-   * @param {Log} log
-   * @param {DateDisplayer} dateDisplayer
-   */
-  _renderLogTimestamp(log, dateDisplayer) {
-    if (dateDisplayer.display === 'none') {
+  /** @param {Log} log */
+  _renderLogTimestamp(log) {
+    if (this._dateDisplayer.display === 'none') {
       return null;
     }
-
     return html`<span class="date">
-      ${dateDisplayer.formatAndMapParts(log.date, (k, v) => html`<span class="${k}">${v}</span>`)}
+      ${this._dateDisplayer.formatAndMapParts(log.date, (k, v) => html`<span class="${k}">${v}</span>`)}
     </span>`;
   }
 
@@ -1434,21 +995,7 @@ export class CcLogs extends LitElement {
           flex: 1;
           font-family: var(--cc-ff-monospace, monospace);
           font-size: var(--font-size);
-          overflow: auto;
-        }
-
-        .logs_inner {
-          position: relative;
-          width: 100%;
-        }
-
-        /* The window holds the currently rendered rows. It is translated to the first rendered row's offset; the rows
-           themselves are laid out in normal flow inside it so they can never overlap (see _renderLog). */
-        .logs_window {
-          left: 0;
-          position: absolute;
-          top: 0;
-          width: 100%;
+          min-height: 0;
         }
 
         .log {

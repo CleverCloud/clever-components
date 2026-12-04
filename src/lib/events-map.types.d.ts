@@ -192,6 +192,10 @@ import {
   CcTokenWasUpdatedEvent,
 } from '../components/cc-token-api-update-form/cc-token-api-update-form.events.js';
 import {
+  CcVirtualizerPinChangeEvent,
+  CcVirtualizerRangeChangeEvent,
+} from '../components/cc-virtualizer/cc-virtualizer.events.js';
+import {
   CcClickEvent,
   CcCloseEvent,
   CcCloseRequestEvent,
@@ -379,5 +383,7 @@ declare global {
     'cc-token-revoke': CcTokenRevokeEvent;
     'cc-token-was-updated': CcTokenWasUpdatedEvent;
     'cc-tokens-revoke-all': CcTokensRevokeAllEvent;
+    'cc-virtualizer-pin-change': CcVirtualizerPinChangeEvent;
+    'cc-virtualizer-range-change': CcVirtualizerRangeChangeEvent;
   }
 }

@@ -112,8 +112,9 @@ describe('', () => {
 
       logsCtrl.append(generateLogs(5, 10));
 
-      expect(spies.focusedLogChange.callCount).to.equal(1);
-      expect(spies.focusedLogChange.lastCall.args).to.deep.equal([3]);
+      // The focused row already shows that log: the host must not move the focus.
+      expect(spies.focusedLogChange.callCount).to.equal(0);
+      expect(logsCtrl.isFocusedIndexInRange({ first: 3, last: 3 })).to.equal(true);
     });
 
     it('should drop focused log if it was removed because of a new filter', () => {
@@ -132,6 +133,25 @@ describe('', () => {
 
       expect(spies.focusedLogChange.callCount).to.equal(1);
       expect(spies.focusedLogChange.lastCall.args).to.deep.equal([null]);
+    });
+
+    it('should keep the focused log, and the list, when given an equal filter', () => {
+      logsCtrl.append(
+        generateLogs(10, 0, (i) => {
+          return [{ name: 'even', value: i % 2 === 0 ? 'yes' : 'no' }];
+        }),
+      );
+      logsCtrl.filter = { message: null, metadata: [{ metadata: 'even', value: 'yes' }] };
+      logsCtrl.consumeIndexSpaceChange();
+      logsCtrl.focus(2);
+      spies.focusedLogChange.reset();
+
+      // A new filter object, as a parent rendering again would pass.
+      logsCtrl.filter = { message: null, metadata: [{ metadata: 'even', value: 'yes' }] };
+
+      expect(spies.focusedLogChange.callCount).to.equal(0);
+      expect(logsCtrl.isFocusedIndexInRange({ first: 2, last: 2 })).to.equal(true);
+      expect(logsCtrl.consumeIndexSpaceChange().rebuilt).to.equal(false);
     });
   });
 

@@ -53,6 +53,7 @@
     "stylelint": "stylelint src/components/*/*.js",
     "stylelint:fix": "stylelint src/components/*/*.js --fix",
     "test": "wtr",
+    "test:cross-browser": "wtr --config web-test-runner.cross-browser.config.js",
     "test:group": "wtr --group",
     "test:node": "vitest run",
     "test:node:watch": "vitest watch",
@@ -67,8 +68,6 @@
     "@lit-labs/motion": "^1.0.7",
     "@lit-labs/virtualizer": "^2.0.14",
     "@shoelace-style/shoelace": "^2.18.0",
-    "@tanstack/lit-virtual": "^3.13.29",
-    "@tanstack/virtual-core": "^3.17.0",
     "ansi-regex": "^6.0.1",
     "chart.js": "^3.5.0",
     "chartjs-plugin-datalabels": "^2.0.0",
@@ -183,7 +182,7 @@
     "zod": "^4.4.3"
   },
   "peerDependencies": {
-    "@clevercloud/client": "^12.6.13"
+    "@clevercloud/client": "^12.6.14"
   },
   "customElements": "dist/custom-elements.json"
 }

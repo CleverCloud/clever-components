@@ -49,3 +49,42 @@ jobs:
         run: pnpm run components:docs
       - name: '[Build] CDN'
         run: VERSION=0.0.0 pnpm run cdn-release:build
+
+  # The components that depend on layout and scroll timings (`cc-virtualizer`, `cc-logs`) are also tested in Firefox and
+  # WebKit, in the Playwright image of the installed Playwright version (see `manage-visual-tests.yml`).
+  get-playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      playwright-version: ${{ steps.get-playwright-version.outputs.playwright-version }}
+    steps:
+      - name: '[Prepare] Checkout'
+        uses: actions/checkout@v5
+      - name: '[Prepare] Setup CI (mise + dependencies)'
+        uses: ./.github/actions/ci-setup
+      - name: '[Run] Get Playwright version'
+        id: get-playwright-version
+        run: |
+          PLAYWRIGHT_VERSION="$(pnpm why playwright --depth 0 --json | jq -r '.[0].version')"
+          if ! [[ "$PLAYWRIGHT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected Playwright version: '$PLAYWRIGHT_VERSION'"
+            exit 1
+          fi
+          echo "playwright-version=$PLAYWRIGHT_VERSION" >> "$GITHUB_OUTPUT"
+
+  test-cross-browser:
+    name: Unit tests (Firefox, WebKit)
+    needs: [get-playwright-version]
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.get-playwright-version.outputs.playwright-version }}-noble
+      options: --user 1001
+    steps:
+      - name: '[Prepare] Checkout'
+        uses: actions/checkout@v5
+      - name: '[Prepare] Setup CI (mise + dependencies)'
+        uses: ./.github/actions/ci-setup
+      # Chrome already runs these tests in the main unit tests job.
+      - name: '[Unit tests] cc-virtualizer and cc-logs in Firefox and WebKit'
+        run: pnpm run test:cross-browser
+        env:
+          BROWSERS: firefox,webkit

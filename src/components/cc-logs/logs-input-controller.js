@@ -4,11 +4,6 @@ import { elementsFromPoint } from '../../lib/shadow-dom-utils.js';
 import { clampNumber } from '../../lib/utils.js';
 import { AnimationRunner } from './animation-runner.js';
 
-// After first arrow up/down, how much time (in ms) do we wait before starting the animation?
-const ARROW_KEYS_ANIMATION_DELAY_MS = 100;
-// How much time (in ms) do we wait between each key animation tick?
-const ARROW_KEYS_ANIMATION_PERIOD_MS = 25;
-
 // Drag animation constants which is played when drag movement is above or below the logs container
 const DRAG_VERTICAL_DISTANCE_PX_MIN = 1;
 const DRAG_VERTICAL_DISTANCE_PX_MAX = 50;
@@ -46,7 +41,6 @@ export class LogsInputController {
     this._windowMouseMoveHandler = new EventHandler(window, 'mousemove', this._onDrag.bind(this));
     this._windowMouseUpHandler = new EventHandler(window, 'mouseup', this._onDragStop.bind(this));
 
-    this._arrowKeysAnimationRunner = new AnimationRunner();
     this._dragAnimationRunner = new AnimationRunner();
 
     this._keyModifiers = {
@@ -78,28 +72,9 @@ export class LogsInputController {
       // we don't want to use the native behavior: scroll up/down
       // Note that user will still have PageUp and PageDown keys to scroll up and down
       e.preventDefault();
-
-      const direction = e.key === 'ArrowDown' ? 'down' : 'up';
-
-      if (this._arrowKeysAnimationRunner.isStopped()) {
-        let hasAnimationStarted = false;
-
-        this._arrowKeysAnimationRunner.start((nowTimestamp, startTimestamp, lastTimestamp) => {
-          const isFirstFrame = nowTimestamp === startTimestamp;
-          hasAnimationStarted ||= nowTimestamp - startTimestamp > ARROW_KEYS_ANIMATION_DELAY_MS;
-
-          // Browsers will run `requestAnimationFrame()` as many times as they can per second (depending on the system and what it can handle).
-          // We want to run our `this._host._onArrow()` at a slower speed, that's why we use timestamps diffs.
-          const shouldTickAnimation = nowTimestamp - lastTimestamp > ARROW_KEYS_ANIMATION_PERIOD_MS;
-
-          if (isFirstFrame || (hasAnimationStarted && shouldTickAnimation)) {
-            this._host._onArrow(direction);
-            return true;
-          }
-
-          return false;
-        });
-      }
+      // One log per key press. Held down, the key repeats with the delay and the rate of the user's system settings:
+      // repeating sooner (as a key held down for a usual press) would move by two logs.
+      this._host._onArrow(e.key === 'ArrowDown' ? 'down' : 'up');
     } else if (e.key === 'c' && this._keyModifiers.ctrl) {
       this._host._onCopySelectionToClipboard();
     } else if (e.key === 'Enter' || e.key === ' ') {
@@ -126,8 +101,6 @@ export class LogsInputController {
       this._keyModifiers.ctrl = false;
     } else if (e.key === 'Shift') {
       this._keyModifiers.shift = false;
-    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      this._arrowKeysAnimationRunner.stop();
     }
   }
 
@@ -160,6 +133,18 @@ export class LogsInputController {
     this._windowMouseMoveHandler.connect();
     this._windowMouseUpHandler.connect();
     this._dragState = 'init';
+  }
+
+  /**
+   * Follows the logs removed from the front of the list (limit reached) during a drag: the log under the cursor
+   * keeps its place, but its index moves.
+   *
+   * @param {number} count The number of logs removed from the front.
+   */
+  shiftDragIndex(count) {
+    if (this._dragIndex != null) {
+      this._dragIndex -= count;
+    }
   }
 
   /**
