@@ -12,7 +12,6 @@ import { ansiStyles, ansiToLit, stripAnsi } from '../../lib/ansi/ansi.js';
 import defaultPalette from '../../lib/ansi/palettes/default.js';
 import { copyToClipboard, prepareLinesOfCodeForClipboard } from '../../lib/clipboard.js';
 import { hasClass } from '../../lib/dom.js';
-import { focusBySelector } from '../../lib/focus-helper.js';
 import { notifySuccess } from '../../lib/notifications.js';
 import { isStringEmpty } from '../../lib/utils.js';
 import { i18n } from '../../translations/translation.js';
@@ -328,11 +327,16 @@ export class CcLogs extends LitElement {
    * @param {number} [remainingAttempts]
    */
   _focusLogButton(logIndex, remainingAttempts = 10) {
-    focusBySelector(this._logsRef.value, `.log[data-index="${logIndex}"] .select_button`, () => {
-      if (remainingAttempts > 0) {
-        requestAnimationFrame(() => this._focusLogButton(logIndex, remainingAttempts - 1));
-      }
-    });
+    /** @type {HTMLButtonElement|null} */
+    const button = this._logsRef.value.querySelector(`.log[data-index="${logIndex}"] .select_button`);
+    if (button != null) {
+      // The list scrolls the log into view itself (see `_scrollIndexIntoView()`). Out of view, a row rendered in the
+      // overscan would also be scrolled by the browser, to the center of the view: the log would jump there, then to
+      // the edge where the list puts it.
+      button.focus({ preventScroll: true });
+    } else if (remainingAttempts > 0) {
+      requestAnimationFrame(() => this._focusLogButton(logIndex, remainingAttempts - 1));
+    }
   }
 
   /**
