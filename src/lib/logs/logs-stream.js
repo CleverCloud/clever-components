@@ -5,7 +5,11 @@ import { LogsProgress } from './logs-progress.js';
 const USER_STREAM_CLOSE_REASON = 'cc-logs-stream-closed-by-user';
 const COMPLETE_STREAM_CLOSE_REASON = 'cc-logs-stream-closed-by-completed';
 const DISCARD_OVERFLOW_CLOSE_REASON = 'cc-logs-stream-closed-after-discard-overflow';
-const BUFFER_TIMEOUT = 500;
+// The logs are handed to the view by batch, at most every 50 ms: each batch updates the state of the smart component,
+// which renders it again. Without a batch, a live stream of 10,000 logs/s renders the smart component 70 to 90 times per
+// second and the page stops responding in Chromium and WebKit. At 50 ms it renders about 16 times per second, at 60
+// frames per second in Chromium, Firefox and WebKit, the garbage collections close to those of 500 ms.
+const BUFFER_TIMEOUT = 50;
 const LOGS_THROTTLE_ELEMENTS = 1000;
 // At most 20,000 logs per second. History loads as fast as the API allows: at 100,000 logs per second (10 ms), the page
 // renders at 18 to 50 frames per second while 100,000 logs load, Firefox the worst. At 20,000 per second it stays fluid
