@@ -402,6 +402,10 @@ export class CcLogs extends LitElement {
       for (const row of /** @type {HTMLCollectionOf<HTMLElement>} */ (list.children)) {
         row.dataset.index = String(Number(row.dataset.index) - frontTrim);
       }
+      if (this._draggedLogIndex != null) {
+        this._draggedLogIndex = Math.max(this._draggedLogIndex - frontTrim, 0);
+      }
+      this._inputCtrl.shiftDragIndex(frontTrim);
       this._rowsStale = true;
     }
     const added = logs.length - list.length;

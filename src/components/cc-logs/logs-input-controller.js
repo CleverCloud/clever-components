@@ -163,6 +163,18 @@ export class LogsInputController {
   }
 
   /**
+   * Follows the logs removed from the front of the list (limit reached) during a drag: the log under the cursor
+   * keeps its place, but its index moves.
+   *
+   * @param {number} count The number of logs removed from the front.
+   */
+  shiftDragIndex(count) {
+    if (this._dragIndex != null) {
+      this._dragIndex -= count;
+    }
+  }
+
+  /**
    * Handles the drag movement.
    * @param {MouseEvent} e
    */
