@@ -25,6 +25,8 @@ export class LogsController {
     this._logsFiltered = this._logs;
     /** @type {number} The maximum number of logs that will be handled in memory. When limit is reached, the FIFO pattern will be used. */
     this._limit = Infinity;
+    /** @type {LogFilter|null} The filter applied. */
+    this._filter = null;
     /** @type {(log: Log) => boolean} The filter function. */
     this._filterCallback = truePredicate;
     /** @type {Set<Log>} The selected logs. */
@@ -62,6 +64,12 @@ export class LogsController {
    * @param {LogFilter} filter
    */
   set filter(filter) {
+    // A parent may pass a new but equal filter on each of its renders (an array built in its template): rebuilding the
+    // list then would clear the focus, and copy every log, on each of them.
+    if (isSameFilter(filter, this._filter)) {
+      return;
+    }
+    this._filter = filter;
     if (filter == null) {
       this._filterCallback = truePredicate;
     } else {
@@ -471,4 +479,28 @@ export class LogsController {
       return tokens.every((token) => message.includes(token));
     };
   }
+}
+
+/**
+ * @param {LogFilter|null} a
+ * @param {LogFilter|null} b
+ * @return {boolean} Whether both filters keep the same logs, written the same way.
+ */
+function isSameFilter(a, b) {
+  if (a == null || b == null) {
+    return (a ?? null) === (b ?? null);
+  }
+  const messageA = a.message;
+  const messageB = b.message;
+  const sameMessage =
+    messageA == null || messageB == null
+      ? (messageA ?? null) === (messageB ?? null)
+      : messageA.value === messageB.value && messageA.type === messageB.type;
+  const metadataA = a.metadata ?? [];
+  const metadataB = b.metadata ?? [];
+  return (
+    sameMessage &&
+    metadataA.length === metadataB.length &&
+    metadataA.every((m, i) => m.metadata === metadataB[i].metadata && m.value === metadataB[i].value)
+  );
 }
