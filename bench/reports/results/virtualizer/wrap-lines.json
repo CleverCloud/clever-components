@@ -1,0 +1,3503 @@
+[
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 33.5,
+      "windowErrors": 0,
+      "cpuMsPerS": 1220.6170984705784,
+      "memoryMB": 77.0859375,
+      "jsHeapMB": 15.590950965881348,
+      "domHeapMB": 0.9842758178710938,
+      "cdpNodes": 1247,
+      "layoutMs": 19.296,
+      "scriptMs": 19.961
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 137.29999999701977,
+      "windowErrors": 0,
+      "cpuMsPerS": 1713.2400403049141,
+      "memoryMB": 258.89453125,
+      "jsHeapMB": 39.52530384063721,
+      "domHeapMB": 1.0623779296875,
+      "cdpNodes": 1247,
+      "layoutMs": 18.996,
+      "scriptMs": 21.41
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.002400096003846,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 366,
+      "endGapPx": 0.375,
+      "followsEnd": 1,
+      "pushed": 50,
+      "pushUsPerItem": 17.999999523162842,
+      "windowErrors": 0,
+      "cpuMsPerS": 154.8496201136796,
+      "memoryMB": 49.3359375,
+      "jsHeapMB": 13.206809997558594,
+      "domHeapMB": 0.9595489501953125,
+      "cdpNodes": 1673,
+      "layoutMs": 81.706,
+      "scriptMs": 41.004
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00160539412425,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999955,
+      "longFrames": 0,
+      "domNodesMax": 430,
+      "endGapPx": 0.0625,
+      "followsEnd": 1,
+      "pushed": 499,
+      "pushUsPerItem": 14.228456931744883,
+      "windowErrors": 0,
+      "cpuMsPerS": 630.0268644525274,
+      "memoryMB": 92.45703125,
+      "jsHeapMB": 13.80642318725586,
+      "domHeapMB": 0.9503021240234375,
+      "cdpNodes": 1247,
+      "layoutMs": 562.126,
+      "scriptMs": 87.588
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00160539412426,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999955,
+      "longFrames": 0,
+      "domNodesMax": 414,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 4996,
+      "pushUsPerItem": 0.980784637843064,
+      "windowErrors": 0,
+      "cpuMsPerS": 1025.4731358794672,
+      "memoryMB": 169.26171875,
+      "jsHeapMB": 16.540891647338867,
+      "domHeapMB": 1.0842742919921875,
+      "cdpNodes": 1247,
+      "layoutMs": 601.898,
+      "scriptMs": 84.866
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 55.572334642102085,
+      "frameMax": 33.400000000000546,
+      "frameP50": 16.699999999999818,
+      "frameP95": 33.30000000000018,
+      "longFrames": 1,
+      "domNodesMax": 414,
+      "endGapPx": 0.5,
+      "followsEnd": 1,
+      "pushed": 49912,
+      "pushUsPerItem": 0.1963455672446763,
+      "windowErrors": 0,
+      "cpuMsPerS": 1185.7829078442878,
+      "memoryMB": 316.53125,
+      "jsHeapMB": 39.39108467102051,
+      "domHeapMB": 1.2466201782226562,
+      "cdpNodes": 1673,
+      "layoutMs": 589.1800000000001,
+      "scriptMs": 122.13499999999999
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.003333518528805,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 0,
+      "pushed": 324,
+      "windowErrors": 0,
+      "cpuMsPerS": 262.31501773291575,
+      "memoryMB": 54.8359375,
+      "jsHeapMB": 13.4478759765625,
+      "domHeapMB": 1.337066650390625,
+      "cdpNodes": 2099,
+      "layoutMs": 87.10600000000001,
+      "scriptMs": 43.177
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.00058252992747,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 0,
+      "pushed": 3093,
+      "windowErrors": 0,
+      "cpuMsPerS": 431.57182654356535,
+      "memoryMB": 84.70703125,
+      "jsHeapMB": 15.166601181030273,
+      "domHeapMB": 1.305328369140625,
+      "cdpNodes": 1957,
+      "layoutMs": 128.608,
+      "scriptMs": 52.026
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00322164948454,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "blankFrames": 1,
+      "anchorMovedFrames": 120,
+      "anchorShiftItems": 19,
+      "windowErrors": 4,
+      "cpuMsPerS": 553.1449839642604,
+      "memoryMB": 127.55859375,
+      "jsHeapMB": 15.911107063293457,
+      "domHeapMB": 1.2757720947265625,
+      "cdpNodes": 2170,
+      "layoutMs": 205.63199999999998,
+      "scriptMs": 34.869
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00563811364827,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 30,
+      "cpuMsPerS": 263.15545846046695,
+      "memoryMB": 46.60546875,
+      "jsHeapMB": 15.687080383300781,
+      "domHeapMB": 1.123260498046875,
+      "cdpNodes": 2028,
+      "layoutMs": 42.508,
+      "scriptMs": 29.154
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.005638113648274,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 6,
+      "cpuMsPerS": 744.999825783193,
+      "memoryMB": 111.0859375,
+      "jsHeapMB": 13.704427719116211,
+      "domHeapMB": 1.0982742309570312,
+      "cdpNodes": 1815,
+      "layoutMs": 533.1899999999999,
+      "scriptMs": 62.146
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 59.21364282330649,
+      "frameMax": 33.40000000000009,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999955,
+      "longFrames": 1,
+      "blankFrames": 0,
+      "domNodes": 478,
+      "windowErrors": 0,
+      "cpuMsPerS": 942.6075487819173,
+      "memoryMB": 248.3984375,
+      "jsHeapMB": 40.10816764831543,
+      "domHeapMB": 1.8000335693359375,
+      "cdpNodes": 2170,
+      "layoutMs": 326.3430000000001,
+      "scriptMs": 50.296
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 33.5,
+      "windowErrors": 0,
+      "cpuMsPerS": 1009.388630043886,
+      "memoryMB": 66.33203125,
+      "jsHeapMB": 14.812395095825195,
+      "domHeapMB": 0.6980133056640625,
+      "cdpNodes": 1677,
+      "layoutMs": 19.914,
+      "scriptMs": 45.281
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 37.900000005960464,
+      "windowErrors": 0,
+      "cpuMsPerS": 2270.7607035750693,
+      "memoryMB": 161.45703125,
+      "jsHeapMB": 33.554128646850586,
+      "domHeapMB": 0.6864395141601562,
+      "cdpNodes": 1677,
+      "layoutMs": 16.223000000000003,
+      "scriptMs": 32.202
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00360021601296,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 50,
+      "pushUsPerItem": 32.000000178813934,
+      "windowErrors": 0,
+      "cpuMsPerS": 127.79468741225547,
+      "memoryMB": 30.38671875,
+      "jsHeapMB": 12.785558700561523,
+      "domHeapMB": 0.7326431274414062,
+      "cdpNodes": 1149,
+      "layoutMs": 37.696999999999996,
+      "scriptMs": 74.23599999999999
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00160539412426,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000728,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 499,
+      "pushUsPerItem": 11.422845697355175,
+      "windowErrors": 0,
+      "cpuMsPerS": 330.9019006236519,
+      "memoryMB": 56.79296875,
+      "jsHeapMB": 13.337587356567383,
+      "domHeapMB": 0.4475860595703125,
+      "cdpNodes": 1545,
+      "layoutMs": 188.577,
+      "scriptMs": 192.70399999999998
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00240009600384,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 5015,
+      "pushUsPerItem": 1.316051834364118,
+      "windowErrors": 0,
+      "cpuMsPerS": 422.3997516677396,
+      "memoryMB": 94.18359375,
+      "jsHeapMB": 15.63685417175293,
+      "domHeapMB": 0.9311904907226562,
+      "cdpNodes": 1743,
+      "layoutMs": 358.49199999999996,
+      "scriptMs": 321.99499999999995
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00240009600384,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 320,
+      "endGapPx": 0.125,
+      "followsEnd": 1,
+      "pushed": 50155,
+      "pushUsPerItem": 0.23726447933918812,
+      "windowErrors": 0,
+      "cpuMsPerS": 468.12541860634286,
+      "memoryMB": 139.80078125,
+      "jsHeapMB": 35.88238716125488,
+      "domHeapMB": 0.9452896118164062,
+      "cdpNodes": 1677,
+      "layoutMs": 377.80400000000003,
+      "scriptMs": 407.30499999999995
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.00166671296426,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 326,
+      "windowErrors": 0,
+      "cpuMsPerS": 331.6805479497598,
+      "memoryMB": 35.41796875,
+      "jsHeapMB": 13.066742897033691,
+      "domHeapMB": 0.8534927368164062,
+      "cdpNodes": 1677,
+      "layoutMs": 76.678,
+      "scriptMs": 105.672
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.00173918084582,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3114,
+      "windowErrors": 0,
+      "cpuMsPerS": 350.37849783774857,
+      "memoryMB": 59.6953125,
+      "jsHeapMB": 14.681915283203125,
+      "domHeapMB": 0.95513916015625,
+      "cdpNodes": 1743,
+      "layoutMs": 105.06299999999999,
+      "scriptMs": 128.75300000000001
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00322164948454,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 284.5642606877087,
+      "memoryMB": 46.0625,
+      "jsHeapMB": 14.794663429260254,
+      "domHeapMB": 0.85870361328125,
+      "cdpNodes": 1413,
+      "layoutMs": 90.501,
+      "scriptMs": 67.327
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00322164948454,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 184.3036229741733,
+      "memoryMB": 32.46875,
+      "jsHeapMB": 14.781458854675293,
+      "domHeapMB": 0.77099609375,
+      "cdpNodes": 1677,
+      "layoutMs": 36.147999999999996,
+      "scriptMs": 45.068
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.000805379937994,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 347.52144124425917,
+      "memoryMB": 55.5,
+      "jsHeapMB": 13.154277801513672,
+      "domHeapMB": 0.9402542114257812,
+      "cdpNodes": 1413,
+      "layoutMs": 149.96599999999998,
+      "scriptMs": 130.343
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 60.002400096003846,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000728,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "domNodes": 240,
+      "windowErrors": 0,
+      "cpuMsPerS": 430.06932301281614,
+      "memoryMB": 123.48828125,
+      "jsHeapMB": 34.050636291503906,
+      "domHeapMB": 0.9815597534179688,
+      "cdpNodes": 1875,
+      "layoutMs": 261.98,
+      "scriptMs": 231.602
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 33.30000001192093,
+      "windowErrors": 0,
+      "cpuMsPerS": 1003.8795549551729,
+      "memoryMB": 65.01953125,
+      "jsHeapMB": 14.819547653198242,
+      "domHeapMB": 0.69696044921875,
+      "cdpNodes": 1677,
+      "layoutMs": 19.867,
+      "scriptMs": 36.066
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 37.29999999701977,
+      "windowErrors": 0,
+      "cpuMsPerS": 2221.6379983212305,
+      "memoryMB": 160.15234375,
+      "jsHeapMB": 33.5647029876709,
+      "domHeapMB": 0.6867446899414062,
+      "cdpNodes": 1677,
+      "layoutMs": 13.288000000000002,
+      "scriptMs": 38.309999999999995
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00360021601296,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 50,
+      "pushUsPerItem": 23.99999976158142,
+      "windowErrors": 0,
+      "cpuMsPerS": 128.0601535647029,
+      "memoryMB": 38.94140625,
+      "jsHeapMB": 12.857829093933105,
+      "domHeapMB": 0.7311935424804688,
+      "cdpNodes": 1149,
+      "layoutMs": 55.753,
+      "scriptMs": 77.151
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.003600216012956,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999272,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 501,
+      "pushUsPerItem": 12.17564901786888,
+      "windowErrors": 0,
+      "cpuMsPerS": 351.82251867545517,
+      "memoryMB": 77.234375,
+      "jsHeapMB": 13.350744247436523,
+      "domHeapMB": 0.7659988403320312,
+      "cdpNodes": 1413,
+      "layoutMs": 282.31800000000004,
+      "scriptMs": 196.50300000000001
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00160539412425,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 4999,
+      "pushUsPerItem": 1.0802160235351743,
+      "windowErrors": 0,
+      "cpuMsPerS": 422.26569543145683,
+      "memoryMB": 92.125,
+      "jsHeapMB": 15.586386680603027,
+      "domHeapMB": 0.8561172485351562,
+      "cdpNodes": 1413,
+      "layoutMs": 410.178,
+      "scriptMs": 301.39300000000003
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.002400096003846,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.800000000000068,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0.0625,
+      "followsEnd": 1,
+      "pushed": 50157,
+      "pushUsPerItem": 0.28111729099103244,
+      "windowErrors": 0,
+      "cpuMsPerS": 473.8191163507723,
+      "memoryMB": 146.28125,
+      "jsHeapMB": 35.874128341674805,
+      "domHeapMB": 1.0329666137695312,
+      "cdpNodes": 1677,
+      "layoutMs": 425.531,
+      "scriptMs": 376.567
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.00166671296424,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 326,
+      "windowErrors": 0,
+      "cpuMsPerS": 309.81106498166264,
+      "memoryMB": 53.92578125,
+      "jsHeapMB": 13.120283126831055,
+      "domHeapMB": 0.8564300537109375,
+      "cdpNodes": 1413,
+      "layoutMs": 91.26400000000001,
+      "scriptMs": 100.34400000000001
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60,
+      "frameMax": 16.80000000000001,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3114,
+      "windowErrors": 0,
+      "cpuMsPerS": 330.78665195620556,
+      "memoryMB": 58.09375,
+      "jsHeapMB": 14.634820938110352,
+      "domHeapMB": 0.9584579467773438,
+      "cdpNodes": 1347,
+      "layoutMs": 120.723,
+      "scriptMs": 122.866
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00080537993798,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 282.9389027998937,
+      "memoryMB": 59.23046875,
+      "jsHeapMB": 14.861736297607422,
+      "domHeapMB": 0.822174072265625,
+      "cdpNodes": 1413,
+      "layoutMs": 110.985,
+      "scriptMs": 79.966
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.00322164948454,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.700000000000273,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 213.7912096882969,
+      "memoryMB": 33.80078125,
+      "jsHeapMB": 14.791769981384277,
+      "domHeapMB": 0.7716751098632812,
+      "cdpNodes": 1677,
+      "layoutMs": 38.641,
+      "scriptMs": 53.021
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.000805379937994,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 391.4680439392947,
+      "memoryMB": 80.19140625,
+      "jsHeapMB": 13.156179428100586,
+      "domHeapMB": 0.8949813842773438,
+      "cdpNodes": 1347,
+      "layoutMs": 231.243,
+      "scriptMs": 153.367
+    }
+  },
+  {
+    "browser": "chromium",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer-position",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 60.00240009600384,
+      "frameMax": 16.800000000000182,
+      "frameP50": 16.699999999999818,
+      "frameP95": 16.799999999999727,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "domNodes": 240,
+      "windowErrors": 0,
+      "cpuMsPerS": 396.0760431455179,
+      "memoryMB": 158.81640625,
+      "jsHeapMB": 34.0412483215332,
+      "domHeapMB": 1.0034103393554688,
+      "cdpNodes": 1743,
+      "layoutMs": 295,
+      "scriptMs": 204.717
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 41,
+      "windowErrors": 0,
+      "cpuMsPerS": 1786.5710986088911,
+      "memoryMB": 125.16015625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 259,
+      "windowErrors": 0,
+      "cpuMsPerS": 1136.742079744292,
+      "memoryMB": 368.125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99630791951264,
+      "frameMax": 17.40000000000009,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000136,
+      "longFrames": 0,
+      "domNodesMax": 366,
+      "endGapPx": 0.4166717529296875,
+      "followsEnd": 1,
+      "pushed": 49,
+      "pushUsPerItem": 81.63265306122449,
+      "windowErrors": 0,
+      "cpuMsPerS": 223.98246941474235,
+      "memoryMB": 24.30078125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99847495515165,
+      "frameMax": 17.11999999999989,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.09999999999991,
+      "longFrames": 0,
+      "domNodesMax": 430,
+      "endGapPx": 5.5000152587890625,
+      "followsEnd": 0,
+      "pushed": 500,
+      "pushUsPerItem": 24,
+      "windowErrors": 0,
+      "cpuMsPerS": 856.6569444224515,
+      "memoryMB": 50.1953125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 58.59194721908974,
+      "frameMax": 34.16000000000008,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 2,
+      "domNodesMax": 414,
+      "endGapPx": 7.600006103515625,
+      "followsEnd": 0,
+      "pushed": 4997,
+      "pushUsPerItem": 3.802281368821293,
+      "windowErrors": 0,
+      "cpuMsPerS": 1255.1013075329897,
+      "memoryMB": 271.6015625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 40.98993667351812,
+      "frameMax": 99.4399999999996,
+      "frameP50": 17.079999999999927,
+      "frameP95": 83.38000000000011,
+      "longFrames": 26,
+      "domNodesMax": 414,
+      "endGapPx": 0.1666717529296875,
+      "followsEnd": 1,
+      "pushed": 50620,
+      "pushUsPerItem": 0.4148557882259976,
+      "windowErrors": 0,
+      "cpuMsPerS": 1237.2688108498114,
+      "memoryMB": 462.609375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 59.990847907854054,
+      "frameMax": 17.120000000000005,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 0,
+      "pushed": 324,
+      "windowErrors": 0,
+      "cpuMsPerS": 585.9665682728341,
+      "memoryMB": 40.89453125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 59.71014492753623,
+      "frameMax": 33.25999999999999,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000136,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 0,
+      "pushed": 3103,
+      "windowErrors": 0,
+      "cpuMsPerS": 1056.5520488547454,
+      "memoryMB": 69.31640625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 56.23235662636053,
+      "frameMax": 50.25999999999999,
+      "frameP50": 17.079999999999927,
+      "frameP95": 33.15999999999997,
+      "longFrames": 1,
+      "blankFrames": 0,
+      "anchorMovedFrames": 120,
+      "anchorShiftItems": 116,
+      "windowErrors": 7,
+      "cpuMsPerS": 806.3424235357725,
+      "memoryMB": 72.9375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.995973424602376,
+      "frameMax": 17.159999999999854,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000136,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 30,
+      "cpuMsPerS": 336.7757124908557,
+      "memoryMB": 84.46484375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.60906057720773,
+      "frameMax": 34.1400000000001,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.09999999999991,
+      "longFrames": 1,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 1,
+      "cpuMsPerS": 904.3924792889169,
+      "memoryMB": 185.0078125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 38.8724904568036,
+      "frameMax": 116.46000000000004,
+      "frameP50": 17.079999999999927,
+      "frameP95": 66.37999999999988,
+      "longFrames": 46,
+      "blankFrames": 0,
+      "domNodes": 446,
+      "windowErrors": 0,
+      "cpuMsPerS": 1116.6762499722,
+      "memoryMB": 127.09375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 34,
+      "windowErrors": 0,
+      "cpuMsPerS": 1136.7708487238979,
+      "memoryMB": 87.63671875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 65,
+      "windowErrors": 0,
+      "cpuMsPerS": 1352.3032286380326,
+      "memoryMB": 241.4609375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00425448225761,
+      "frameMax": 17.420000000000073,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0.0000152587890625,
+      "followsEnd": 1,
+      "pushed": 49,
+      "pushUsPerItem": 122.44897959183673,
+      "windowErrors": 0,
+      "cpuMsPerS": 229.8708614659686,
+      "memoryMB": -26.28515625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99197431781702,
+      "frameMax": 17.140000000000327,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000364,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0.0000152587890625,
+      "followsEnd": 1,
+      "pushed": 500,
+      "pushUsPerItem": 44,
+      "windowErrors": 0,
+      "cpuMsPerS": 585.163690163475,
+      "memoryMB": 29.9453125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99751180887482,
+      "frameMax": 17.420000000000073,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000364,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 4996,
+      "pushUsPerItem": 7.806244995996797,
+      "windowErrors": 0,
+      "cpuMsPerS": 866.363400182869,
+      "memoryMB": 109.34765625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99438179702235,
+      "frameMax": 17.139999999999873,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "domNodesMax": 320,
+      "endGapPx": 0.1666717529296875,
+      "followsEnd": 1,
+      "pushed": 49980,
+      "pushUsPerItem": 1.3205282112845138,
+      "windowErrors": 0,
+      "cpuMsPerS": 853.2508643340096,
+      "memoryMB": 106.234375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 59.99386109328348,
+      "frameMax": 17.119999999999948,
+      "frameP50": 17.0600000000004,
+      "frameP95": 17.099999999999966,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 324,
+      "windowErrors": 0,
+      "cpuMsPerS": 471.1178135648977,
+      "memoryMB": 85.203125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.00104349640864,
+      "frameMax": 17.1400000000001,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.099999999999966,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3111,
+      "windowErrors": 0,
+      "cpuMsPerS": 538.3278660347482,
+      "memoryMB": 87.44140625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.0109550199768,
+      "frameMax": 17.33999999999969,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.120000000000346,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 424.9081852290513,
+      "memoryMB": 14.24609375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.99838930498511,
+      "frameMax": 17.360000000000127,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000136,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 315.96625435433737,
+      "memoryMB": 14.0234375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.99210842063728,
+      "frameMax": 17.2800000000002,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.11999999999989,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 731.9378288353569,
+      "memoryMB": 41.6484375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 59.99424055290692,
+      "frameMax": 17.40000000000009,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000364,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "domNodes": 224,
+      "windowErrors": 0,
+      "cpuMsPerS": 664.442773899388,
+      "memoryMB": 93.64453125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 33,
+      "windowErrors": 0,
+      "cpuMsPerS": 1248.1420807987463,
+      "memoryMB": 86.171875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 64,
+      "windowErrors": 0,
+      "cpuMsPerS": 1724.6606619604604,
+      "memoryMB": 234.40234375
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.99616024574428,
+      "frameMax": 17.279999999999745,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.139999999999873,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0.0000152587890625,
+      "followsEnd": 1,
+      "pushed": 50,
+      "pushUsPerItem": 80,
+      "windowErrors": 0,
+      "cpuMsPerS": 261.7887741924698,
+      "memoryMB": -6.1640625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.002809496096816,
+      "frameMax": 17.139999999999873,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.11999999999989,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0.0000152587890625,
+      "followsEnd": 1,
+      "pushed": 500,
+      "pushUsPerItem": 58,
+      "windowErrors": 0,
+      "cpuMsPerS": 754.3323008679064,
+      "memoryMB": 77.0546875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 59.999438132351926,
+      "frameMax": 17.140000000000043,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.12000000000012,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0.01666259765625,
+      "followsEnd": 1,
+      "pushed": 4998,
+      "pushUsPerItem": 6.602641056422569,
+      "windowErrors": 0,
+      "cpuMsPerS": 855.9133204583803,
+      "memoryMB": 93.75
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 60.00160539412426,
+      "frameMax": 17.120000000000005,
+      "frameP50": 17.05999999999949,
+      "frameP95": 17.080000000000155,
+      "longFrames": 0,
+      "domNodesMax": 320,
+      "endGapPx": 0.0833282470703125,
+      "followsEnd": 1,
+      "pushed": 49970,
+      "pushUsPerItem": 0.9005403241945167,
+      "windowErrors": 0,
+      "cpuMsPerS": 839.2230873969593,
+      "memoryMB": 73.125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.004912030008036,
+      "frameMax": 17.199999999999818,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.080000000000155,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 324,
+      "windowErrors": 0,
+      "cpuMsPerS": 517.7358960221861,
+      "memoryMB": 38.296875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 60.003378831040976,
+      "frameMax": 17.139999999999873,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3096,
+      "windowErrors": 0,
+      "cpuMsPerS": 510.26890812530087,
+      "memoryMB": 46.30078125
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 60.002255118313165,
+      "frameMax": 17.139999999999873,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000136,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 389.6045728949817,
+      "memoryMB": 39.015625
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.98727786590227,
+      "frameMax": 17.299999999999955,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.139999999999873,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 316.2613546576578,
+      "memoryMB": 38.1796875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 59.993557738766306,
+      "frameMax": 17.11999999999989,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 715.5885687201218,
+      "memoryMB": 42.76171875
+    }
+  },
+  {
+    "browser": "firefox",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer-position",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 59.99784007775721,
+      "frameMax": 17.1400000000001,
+      "frameP50": 17.059999999999945,
+      "frameP95": 17.100000000000023,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "domNodes": 224,
+      "windowErrors": 0,
+      "cpuMsPerS": 740.1396017960204,
+      "memoryMB": 87.70703125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 48,
+      "windowErrors": 0,
+      "cpuMsPerS": 1683.3352678172466,
+      "memoryMB": 135.73828125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 270,
+      "mountMs": 161,
+      "windowErrors": 0,
+      "cpuMsPerS": 1585.0591440608814,
+      "memoryMB": 461.6171875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.19903691813804,
+      "frameMax": 19,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 366,
+      "endGapPx": 0.1875,
+      "followsEnd": 1,
+      "pushed": 49,
+      "pushUsPerItem": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 429.1808137084247,
+      "memoryMB": 69.08203125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.29903536977492,
+      "frameMax": 19,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 430,
+      "endGapPx": 0.0625,
+      "followsEnd": 1,
+      "pushed": 499,
+      "pushUsPerItem": 4.008016032064128,
+      "windowErrors": 0,
+      "cpuMsPerS": 2185.414013093268,
+      "memoryMB": 94.22265625
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 56.08040201005025,
+      "frameMax": 29,
+      "frameP50": 17,
+      "frameP95": 25,
+      "longFrames": 0,
+      "domNodesMax": 430,
+      "endGapPx": 0.375,
+      "followsEnd": 1,
+      "pushed": 4986,
+      "pushUsPerItem": 1.6044925792218212,
+      "windowErrors": 0,
+      "cpuMsPerS": 2686.984048935247,
+      "memoryMB": 147.56640625
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 54.315027157513576,
+      "frameMax": 30,
+      "frameP50": 18,
+      "frameP95": 25,
+      "longFrames": 0,
+      "domNodesMax": 414,
+      "endGapPx": 0.125,
+      "followsEnd": 1,
+      "pushed": 49780,
+      "pushUsPerItem": 0.22097227802330252,
+      "windowErrors": 0,
+      "cpuMsPerS": 2562.2013204568498,
+      "memoryMB": 457.546875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 62.357630979498865,
+      "frameMax": 19,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 0,
+      "pushed": 319,
+      "windowErrors": 0,
+      "cpuMsPerS": 2134.5342328677007,
+      "memoryMB": 82.20703125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 62.16696269982238,
+      "frameMax": 31,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 0,
+      "followsAgain": 0,
+      "pushed": 3069,
+      "windowErrors": 0,
+      "cpuMsPerS": 1968.9771636518121,
+      "memoryMB": 93.6171875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.13511259382819,
+      "frameMax": 29,
+      "frameP50": 16,
+      "frameP95": 20,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 4,
+      "cpuMsPerS": 1172.2518445339124,
+      "memoryMB": 88.6171875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.186978297161936,
+      "frameMax": 17,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 30,
+      "cpuMsPerS": 720.308711836411,
+      "memoryMB": 75.3359375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 61.14074681986048,
+      "frameMax": 39,
+      "frameP50": 16,
+      "frameP95": 26,
+      "longFrames": 3,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 4,
+      "cpuMsPerS": 2047.419029136526,
+      "memoryMB": 101.3984375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 54.62490895848507,
+      "frameMax": 47,
+      "frameP50": 17,
+      "frameP95": 33,
+      "longFrames": 12,
+      "blankFrames": 0,
+      "domNodes": 478,
+      "windowErrors": 0,
+      "cpuMsPerS": 2248.298566721058,
+      "memoryMB": 203.4375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 32,
+      "windowErrors": 0,
+      "cpuMsPerS": 1397.3686001660835,
+      "memoryMB": 121.30859375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 33,
+      "windowErrors": 0,
+      "cpuMsPerS": 1627.7294695386167,
+      "memoryMB": 254.83984375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.19903691813804,
+      "frameMax": 17,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 49,
+      "pushUsPerItem": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 402.28210849246847,
+      "memoryMB": 51.75
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.22488995598239,
+      "frameMax": 24,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 501,
+      "pushUsPerItem": 5.9880239520958085,
+      "windowErrors": 0,
+      "cpuMsPerS": 1963.6624770472342,
+      "memoryMB": 62.08984375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 61.824729891956785,
+      "frameMax": 36,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 1,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 5012,
+      "pushUsPerItem": 1.596169193934557,
+      "windowErrors": 0,
+      "cpuMsPerS": 2107.767064461143,
+      "memoryMB": 89.4296875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.049639711769416,
+      "frameMax": 38,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 1,
+      "domNodesMax": 336,
+      "endGapPx": 0.125,
+      "followsEnd": 1,
+      "pushed": 50100,
+      "pushUsPerItem": 0.13972055888223553,
+      "windowErrors": 0,
+      "cpuMsPerS": 2191.5308383360557,
+      "memoryMB": 124.68359375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 62.234794908062234,
+      "frameMax": 20,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 320,
+      "windowErrors": 0,
+      "cpuMsPerS": 1971.0363550156299,
+      "memoryMB": 61.7734375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 61.659848042080654,
+      "frameMax": 39,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 1,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3097,
+      "windowErrors": 0,
+      "cpuMsPerS": 1729.7667550069932,
+      "memoryMB": 73.30078125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.21294363256785,
+      "frameMax": 20,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 1090.590005234627,
+      "memoryMB": 63.80859375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.21294363256785,
+      "frameMax": 17,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 1077.279794931156,
+      "memoryMB": 58.59765625
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.23893065998329,
+      "frameMax": 26,
+      "frameP50": 16,
+      "frameP95": 18,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 1741.3760892607518,
+      "memoryMB": 64.25
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 62.24066390041494,
+      "frameMax": 26,
+      "frameP50": 16,
+      "frameP95": 18,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "domNodes": 240,
+      "windowErrors": 0,
+      "cpuMsPerS": 2179.3393053617783,
+      "memoryMB": 90.12890625
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items",
+      "run": {
+        "params": {
+          "count": 10000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 32,
+      "windowErrors": 0,
+      "cpuMsPerS": 1395.7000118550004,
+      "memoryMB": 130.078125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "domNodes": 144,
+      "mountMs": 48,
+      "windowErrors": 0,
+      "cpuMsPerS": 1344.5472999627186,
+      "memoryMB": 265.63671875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 1000000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000,000 items",
+      "run": {
+        "params": {
+          "count": 1000000,
+          "impl": "cc-logs-virtualizer-position"
+        },
+        "scenario": "mount"
+      }
+    },
+    "metrics": {
+      "failed": 1
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.19903691813804,
+      "frameMax": 21,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 256,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 49,
+      "pushUsPerItem": 20.408163265306122,
+      "windowErrors": 0,
+      "cpuMsPerS": 406.88297289183765,
+      "memoryMB": 54.74609375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.2497998398719,
+      "frameMax": 25,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 501,
+      "pushUsPerItem": 1.996007984031936,
+      "windowErrors": 0,
+      "cpuMsPerS": 1963.4336620489646,
+      "memoryMB": 76.55859375
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 62.03722233340004,
+      "frameMax": 32,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "domNodesMax": 336,
+      "endGapPx": 0,
+      "followsEnd": 1,
+      "pushed": 5013,
+      "pushUsPerItem": 0.5984440454817475,
+      "windowErrors": 0,
+      "cpuMsPerS": 2100.6434847791706,
+      "memoryMB": 89.69921875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "10,000 items/s",
+      "run": {
+        "params": {
+          "duration": 5000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 10000
+        },
+        "scenario": "stream"
+      }
+    },
+    "metrics": {
+      "fps": 61.83710226135681,
+      "frameMax": 49,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 1,
+      "domNodesMax": 336,
+      "endGapPx": 0.0625,
+      "followsEnd": 1,
+      "pushed": 50120,
+      "pushUsPerItem": 0.17956903431763768,
+      "windowErrors": 0,
+      "cpuMsPerS": 2190.6091740861016,
+      "memoryMB": 116.64453125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 62.16445323537722,
+      "frameMax": 19,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 321,
+      "windowErrors": 0,
+      "cpuMsPerS": 1999.8143283655663,
+      "memoryMB": 67.25
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "1,000 items/s",
+      "run": {
+        "params": {
+          "duration": 2000,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 1000
+        },
+        "scenario": "pin"
+      }
+    },
+    "metrics": {
+      "fps": 61.94950088079859,
+      "frameMax": 40,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 1,
+      "anchorDriftMax": 0,
+      "anchorLostFrames": 0,
+      "followedFirst": 1,
+      "followsAgain": 1,
+      "pushed": 3080,
+      "windowErrors": 0,
+      "cpuMsPerS": 1885.797277379141,
+      "memoryMB": 74.4453125
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.21294363256785,
+      "frameMax": 21,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 1171.0986371475954,
+      "memoryMB": 66.71875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 10000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "height",
+      "run": {
+        "params": {
+          "axis": "height",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 0
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.21294363256785,
+      "frameMax": 17,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "anchorMovedFrames": 0,
+      "anchorShiftItems": 0,
+      "windowErrors": 0,
+      "cpuMsPerS": 1037.236031393118,
+      "memoryMB": 65.23046875
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 0,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "width, streaming 100 items/s",
+      "run": {
+        "params": {
+          "axis": "width",
+          "count": 10000,
+          "frames": 120,
+          "impl": "cc-logs-virtualizer-position",
+          "rate": 100
+        },
+        "scenario": "resize"
+      }
+    },
+    "metrics": {
+      "fps": 62.23893065998329,
+      "frameMax": 21,
+      "frameP50": 16,
+      "frameP95": 17,
+      "longFrames": 0,
+      "blankFrames": 0,
+      "followsEnd": 1,
+      "windowErrors": 0,
+      "cpuMsPerS": 1806.4243733133653,
+      "memoryMB": 73.87890625
+    }
+  },
+  {
+    "browser": "webkit",
+    "case": {
+      "count": 100000,
+      "impl": "cc-logs-virtualizer-position",
+      "label": "100,000 items",
+      "run": {
+        "params": {
+          "count": 100000,
+          "frames": 300,
+          "impl": "cc-logs-virtualizer-position",
+          "step": 400
+        },
+        "scenario": "scroll"
+      }
+    },
+    "metrics": {
+      "fps": 62.00909466721786,
+      "frameMax": 34,
+      "frameP50": 16,
+      "frameP95": 18,
+      "longFrames": 1,
+      "blankFrames": 0,
+      "domNodes": 240,
+      "windowErrors": 0,
+      "cpuMsPerS": 2103.9209441916896,
+      "memoryMB": 95.66015625
+    }
+  }
+]
