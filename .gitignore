@@ -8,3 +8,6 @@ dist-cdn
 node_modules
 storybook-static
 visual-test-reports
+
+# Benchmark runs (`pnpm bench`)
+/bench/results/

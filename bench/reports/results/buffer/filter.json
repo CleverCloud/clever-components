@@ -1,0 +1,380 @@
+[
+  {
+    "browser": "chromium",
+    "label": "cc-logs, app-runtime, 10,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 19.400000005960464,
+      "looseMean": 17.044444448418087,
+      "looseClear": 19.299999997019768,
+      "strictMax": 18.799999997019768,
+      "strictMean": 17.36666666633553,
+      "strictClear": 16.5,
+      "regexMax": 19.200000002980232,
+      "regexMean": 17.533333333002197,
+      "regexClear": 16.299999997019768,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 10000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 19.400000005960464,
+        "looseMean": 17.044444448418087,
+        "looseClear": 19.299999997019768,
+        "strictMax": 18.799999997019768,
+        "strictMean": 17.466666668653488,
+        "strictClear": 16.600000008940697,
+        "regexMax": 19.299999997019768,
+        "regexMean": 17.533333333002197,
+        "regexClear": 16.299999997019768,
+        "errors": 0
+      },
+      {
+        "looseMax": 19.899999991059303,
+        "looseMean": 16.7888888898823,
+        "looseClear": 19,
+        "strictMax": 18.900000005960464,
+        "strictMean": 17.311111107468605,
+        "strictClear": 16.299999997019768,
+        "regexMax": 19,
+        "regexMean": 17.55555555721124,
+        "regexClear": 16.200000002980232,
+        "errors": 0
+      },
+      {
+        "looseMax": 19.299999997019768,
+        "looseMean": 17.22222222222222,
+        "looseClear": 19.399999991059303,
+        "strictMax": 18.799999997019768,
+        "strictMean": 17.36666666633553,
+        "strictClear": 16.5,
+        "regexMax": 19.200000002980232,
+        "regexMean": 17.488888892862533,
+        "regexClear": 16.5,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "browser": "chromium",
+    "label": "cc-logs, app-runtime, 100,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 18.899999991059303,
+      "looseMean": 17.555555555555557,
+      "looseClear": 20,
+      "strictMax": 19.100000008940697,
+      "strictMean": 17.200000001324547,
+      "strictClear": 16.599999994039536,
+      "regexMax": 18.69999998807907,
+      "regexMean": 17.522222220897675,
+      "regexClear": 16.5,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 100000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 18.400000005960464,
+        "looseMean": 17.47777778075801,
+        "looseClear": 20,
+        "strictMax": 19.100000008940697,
+        "strictMean": 17.311111110779976,
+        "strictClear": 16.5,
+        "regexMax": 18.69999998807907,
+        "regexMean": 17.522222220897675,
+        "regexClear": 16.700000002980232,
+        "errors": 0
+      },
+      {
+        "looseMax": 20,
+        "looseMean": 17.566666666004394,
+        "looseClear": 20.30000001192093,
+        "strictMax": 19.200000002980232,
+        "strictMean": 17.200000001324547,
+        "strictClear": 16.599999994039536,
+        "regexMax": 18.69999998807907,
+        "regexMean": 17.444444444444443,
+        "regexClear": 16.5,
+        "errors": 0
+      },
+      {
+        "looseMax": 18.899999991059303,
+        "looseMean": 17.555555555555557,
+        "looseClear": 19.200000002980232,
+        "strictMax": 18.5,
+        "strictMean": 17.200000001324547,
+        "strictClear": 16.599999994039536,
+        "regexMax": 19.200000002980232,
+        "regexMean": 17.688888892531395,
+        "regexClear": 16.399999991059303,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "label": "cc-logs, app-runtime, 10,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 24,
+      "looseMean": 18.555555555555557,
+      "looseClear": 23,
+      "strictMax": 22,
+      "strictMean": 17.666666666666668,
+      "strictClear": 20,
+      "regexMax": 24,
+      "regexMean": 19.666666666666668,
+      "regexClear": 17,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 10000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 30,
+        "looseMean": 19.666666666666668,
+        "looseClear": 27,
+        "strictMax": 22,
+        "strictMean": 17.77777777777778,
+        "strictClear": 20,
+        "regexMax": 25,
+        "regexMean": 19.77777777777778,
+        "regexClear": 21,
+        "errors": 0
+      },
+      {
+        "looseMax": 23,
+        "looseMean": 18.444444444444443,
+        "looseClear": 23,
+        "strictMax": 22,
+        "strictMean": 17.666666666666668,
+        "strictClear": 20,
+        "regexMax": 24,
+        "regexMean": 19.666666666666668,
+        "regexClear": 17,
+        "errors": 0
+      },
+      {
+        "looseMax": 24,
+        "looseMean": 18.555555555555557,
+        "looseClear": 23,
+        "strictMax": 22,
+        "strictMean": 17.666666666666668,
+        "strictClear": 16,
+        "regexMax": 24,
+        "regexMean": 18.444444444444443,
+        "regexClear": 17,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "label": "cc-logs, app-runtime, 100,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 39,
+      "looseMean": 29.22222222222222,
+      "looseClear": 26,
+      "strictMax": 23,
+      "strictMean": 19.11111111111111,
+      "strictClear": 19,
+      "regexMax": 38,
+      "regexMean": 23,
+      "regexClear": 18,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 100000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 39,
+        "looseMean": 24.333333333333332,
+        "looseClear": 26,
+        "strictMax": 28,
+        "strictMean": 19.88888888888889,
+        "strictClear": 27,
+        "regexMax": 38,
+        "regexMean": 23,
+        "regexClear": 19,
+        "errors": 0
+      },
+      {
+        "looseMax": 38,
+        "looseMean": 29.22222222222222,
+        "looseClear": 25,
+        "strictMax": 23,
+        "strictMean": 19.11111111111111,
+        "strictClear": 18,
+        "regexMax": 37,
+        "regexMean": 24.333333333333332,
+        "regexClear": 18,
+        "errors": 0
+      },
+      {
+        "looseMax": 45,
+        "looseMean": 29.666666666666668,
+        "looseClear": 27,
+        "strictMax": 23,
+        "strictMean": 18.77777777777778,
+        "strictClear": 19,
+        "regexMax": 43,
+        "regexMean": 22.88888888888889,
+        "regexClear": 17,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "label": "cc-logs, app-runtime, 10,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 26,
+      "looseMean": 19.0000000000001,
+      "looseClear": 25,
+      "strictMax": 23,
+      "strictMean": 17.666666666666668,
+      "strictClear": 26,
+      "regexMax": 26,
+      "regexMean": 19.444444444444443,
+      "regexClear": 25,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 10000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 27,
+        "looseMean": 18.666666666666668,
+        "looseClear": 26,
+        "strictMax": 23,
+        "strictMean": 17.666666666666668,
+        "strictClear": 26.00000000000091,
+        "regexMax": 26,
+        "regexMean": 19.666666666666767,
+        "regexClear": 25,
+        "errors": 0
+      },
+      {
+        "looseMax": 25,
+        "looseMean": 19.222222222222324,
+        "looseClear": 25,
+        "strictMax": 23,
+        "strictMean": 17.666666666666668,
+        "strictClear": 26,
+        "regexMax": 25.99999999999909,
+        "regexMean": 19.444444444444443,
+        "regexClear": 28,
+        "errors": 0
+      },
+      {
+        "looseMax": 26,
+        "looseMean": 19.0000000000001,
+        "looseClear": 25,
+        "strictMax": 26,
+        "strictMean": 18.555555555555557,
+        "strictClear": 25,
+        "regexMax": 27,
+        "regexMean": 18.88888888888899,
+        "regexClear": 24,
+        "errors": 0
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "label": "cc-logs, app-runtime, 100,000 logs, 1,000 logs/s",
+    "metrics": {
+      "looseMax": 37,
+      "looseMean": 27,
+      "looseClear": 24,
+      "strictMax": 31,
+      "strictMean": 18.88888888888889,
+      "strictClear": 29,
+      "regexMax": 39.99999999999909,
+      "regexMean": 21.88888888888899,
+      "regexClear": 27.99999999999909,
+      "errors": 0
+    },
+    "params": {
+      "filter": true,
+      "historyCount": 0,
+      "limit": 100000,
+      "rate": 1000,
+      "sink": "cc-logs",
+      "source": "app-runtime",
+      "warmup": 4000
+    },
+    "runs": [
+      {
+        "looseMax": 38,
+        "looseMean": 27.555555555555557,
+        "looseClear": 24,
+        "strictMax": 32,
+        "strictMean": 19.666666666666465,
+        "strictClear": 28.00000000000091,
+        "regexMax": 39.99999999999909,
+        "regexMean": 22.000000000000203,
+        "regexClear": 28,
+        "errors": 0
+      },
+      {
+        "looseMax": 34,
+        "looseMean": 26.11111111111111,
+        "looseClear": 24,
+        "strictMax": 31,
+        "strictMean": 18.88888888888889,
+        "strictClear": 29,
+        "regexMax": 37,
+        "regexMean": 21.77777777777778,
+        "regexClear": 25,
+        "errors": 0
+      },
+      {
+        "looseMax": 37,
+        "looseMean": 27,
+        "looseClear": 25,
+        "strictMax": 30,
+        "strictMean": 18.77777777777778,
+        "strictClear": 30,
+        "regexMax": 41,
+        "regexMean": 21.88888888888899,
+        "regexClear": 27.99999999999909,
+        "errors": 0
+      }
+    ]
+  }
+]

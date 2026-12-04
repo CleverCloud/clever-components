@@ -8,6 +8,7 @@ import {
 } from '../cc-logs-date-range-selector/date-range-selection.js';
 import '../cc-smart-container/cc-smart-container.js';
 import './cc-logs-addon-runtime.js';
+import { convertLog } from './convert-log.js';
 
 /**
  * @import { CcLogsAddonRuntime } from './cc-logs-addon-runtime.js'
@@ -180,26 +181,4 @@ class SmartController extends LogsStream {
   init() {
     this.openLogsStream(this._dateRange);
   }
-}
-
-/**
- * The metadata of every log: add-on logs have none. One array for all, since `cc-logs` only reads it.
- */
-const NO_METADATA = /** @type {Array<never>} */ (Object.freeze([]));
-
-/**
- * Converts a log of the stream command into a log for `cc-logs`.
- *
- * @param {AddonRuntimeLog} log Log coming from the API (already reshaped by the stream command)
- * @return {Log}
- */
-function convertLog(log) {
-  const { date } = log;
-
-  return {
-    // A timestamp: lighter than a `Date`.
-    date: Date.parse(date),
-    message: log.message,
-    metadata: NO_METADATA,
-  };
 }
