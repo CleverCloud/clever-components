@@ -8,6 +8,7 @@ import {
   iconRemixArrowDownSLine as iconArrowDown,
   iconRemixDatabase_2Fill as iconDisk,
   iconRemixAddLine as iconPlus,
+  iconRemixLineChartFill as iconSeries,
   iconRemixFunctions as iconSum,
   iconRemixUser_3Fill as iconUser,
 } from '../../assets/cc-remix.icons.js';
@@ -29,12 +30,16 @@ const CURRENCY_EUR = 'EUR';
 
 const INFINITY = '∞';
 const ONE_GIGABYTE = 1e9;
+// Series unit prices are too small to be displayed as is, so we display them for a batch of series
+const SERIES_DISPLAY_BATCH = 1000;
 const THIRTY_DAYS_IN_HOURS = 24 * 30;
 
 const ICONS = {
   storage: iconDisk,
   'cold-storage': iconDisk,
   'hot-storage': iconDisk,
+  'materia-hot-storage': iconDisk,
+  series: iconSeries,
   'inbound-traffic': iconArrowsRight,
   'outbound-traffic': iconArrowsLeft,
   'private-users': iconUser,
@@ -48,7 +53,7 @@ const ICONS = {
  */
 
 /**
- * A component to simulate pricing for products with consumption based pricing (Cellar, FS Buckets, Pulsar...).
+ * A component to simulate pricing for products with consumption based pricing (Cellar, FS Buckets, Pulsar, Materia TS...).
  *
  * ## Details
  *
@@ -106,6 +111,10 @@ export class CcPricingProductConsumption extends LitElement {
         return i18n('cc-pricing-product-consumption.cold-storage.title');
       case 'hot-storage':
         return i18n('cc-pricing-product-consumption.hot-storage.title');
+      case 'materia-hot-storage':
+        return i18n('cc-pricing-product-consumption.materia-hot-storage.title');
+      case 'series':
+        return i18n('cc-pricing-product-consumption.series.title');
       case 'inbound-traffic':
         return i18n('cc-pricing-product-consumption.inbound-traffic.title');
       case 'outbound-traffic':
@@ -133,6 +142,10 @@ export class CcPricingProductConsumption extends LitElement {
         return i18n('cc-pricing-product-consumption.cold-storage.label');
       case 'hot-storage':
         return i18n('cc-pricing-product-consumption.hot-storage.label');
+      case 'materia-hot-storage':
+        return i18n('cc-pricing-product-consumption.materia-hot-storage.label');
+      case 'series':
+        return i18n('cc-pricing-product-consumption.series.label');
       case 'inbound-traffic':
         return i18n('cc-pricing-product-consumption.inbound-traffic.label');
       case 'outbound-traffic':
@@ -158,35 +171,42 @@ export class CcPricingProductConsumption extends LitElement {
   }
 
   /**
-   * Returns the localized maximum range to display if the values from this section type are expressed in bytes
-   * or the raw maximum range if the values are expressed as raw numbers.
+   * Returns the localized quantity to display, formatted as bytes if the values from this section type are expressed in bytes
+   * or as a number otherwise.
+   *
+   * @param {SectionType} type - the type of the section related to the quantity to process
+   * @param {number} quantity - the quantity expressed as a raw number
+   *
+   * @return {string} the localized quantity
+   */
+  _formatQuantity(type, quantity) {
+    return this._isTypeBytes(type)
+      ? i18n('cc-pricing-product-consumption.bytes', { bytes: quantity })
+      : i18n('cc-pricing-product-consumption.number', { number: quantity });
+  }
+
+  /**
+   * Returns the localized maximum range to display.
    *
    * @param {SectionType} type - the type of the section related to the maximum range to process
    * @param {number} maxRange - the maximum range expressed as a raw number
    *
-   * @return {string|number} the localized maximum range (if maxRange is null, returns `INFINITY`) or the raw maximum range itself
+   * @return {string} the localized maximum range (if maxRange is null, returns `INFINITY`)
    */
   _getMaxRange(type, maxRange) {
-    if (maxRange == null) {
-      return INFINITY;
-    }
-    if (this._isTypeBytes(type)) {
-      return i18n('cc-pricing-product-consumption.bytes', { bytes: maxRange });
-    }
-    return maxRange;
+    return maxRange == null ? INFINITY : this._formatQuantity(type, maxRange);
   }
 
   /**
-   * Returns the localized minimum range to display if the values from this section type are expressed in bytes
-   * or the raw minimum range if the values are expressed as raw numbers.
+   * Returns the localized minimum range to display.
    *
    * @param {SectionType} type - the type of the section related to the minimum range to process
    * @param {number} minRange - the minimum range expressed as a raw number
    *
-   * @return {string|number} the localized minimum range or the raw minimum range itself
+   * @return {string} the localized minimum range
    */
   _getMinRange(type, minRange) {
-    return this._isTypeBytes(type) ? i18n('cc-pricing-product-consumption.bytes', { bytes: minRange }) : minRange;
+    return this._formatQuantity(type, minRange);
   }
 
   /**
@@ -206,15 +226,24 @@ export class CcPricingProductConsumption extends LitElement {
     }
 
     // type bytes interval prices are specified for 1 byte but we want to display a unit price for 1 gigabyte
-    return this._isTypeBytes(type)
-      ? i18n(
-          'cc-pricing-product-consumption.price-interval.bytes',
-          this._getCurrencyValue(intervalPrice * ONE_GIGABYTE),
-        )
-      : i18n('cc-pricing-product-consumption.price-interval.users', {
-          ...this._getCurrencyValue(intervalPrice),
-          userCount: this.state.sections.find((s) => s.type === type).secability ?? 1,
-        });
+    if (this._isTypeBytes(type)) {
+      return i18n(
+        'cc-pricing-product-consumption.price-interval.bytes',
+        this._getCurrencyValue(intervalPrice * ONE_GIGABYTE),
+      );
+    }
+
+    if (type === 'series') {
+      return i18n('cc-pricing-product-consumption.price-interval.series', {
+        ...this._getCurrencyValue(intervalPrice),
+        seriesCount: SERIES_DISPLAY_BATCH,
+      });
+    }
+
+    return i18n('cc-pricing-product-consumption.price-interval.users', {
+      ...this._getCurrencyValue(intervalPrice),
+      userCount: this.state.sections.find((s) => s.type === type).secability ?? 1,
+    });
   }
 
   /**
@@ -246,7 +275,14 @@ export class CcPricingProductConsumption extends LitElement {
    * @return {boolean} true if values from this section are expressed in bytes, false otherwise
    */
   _isTypeBytes(type) {
-    return ['storage', 'hot-storage', 'cold-storage', 'inbound-traffic', 'outbound-traffic'].includes(type);
+    return [
+      'storage',
+      'hot-storage',
+      'cold-storage',
+      'materia-hot-storage',
+      'inbound-traffic',
+      'outbound-traffic',
+    ].includes(type);
   }
 
   /**
@@ -272,9 +308,7 @@ export class CcPricingProductConsumption extends LitElement {
     const name = (this.state?.sections ?? [])
       .map(({ type }) => {
         const title = this._getTitle(type);
-        const quantity = this._isTypeBytes(type)
-          ? i18n('cc-pricing-product-consumption.bytes', { bytes: this._simulator.getQuantity(type) })
-          : i18n('cc-pricing-product-consumption.number', { number: this._simulator.getQuantity(type) });
+        const quantity = this._formatQuantity(type, this._simulator.getQuantity(type));
         return `${title} ${quantity}`;
       })
       .join(', ');

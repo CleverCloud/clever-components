@@ -2457,6 +2457,98 @@ export const priceSystemEuro = {
         },
       ],
     },
+    {
+      id: 'fc598775-9860-40e6-85fb-d4520efd5486',
+      service: 'materiats.series',
+      dataUnit: 'series',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1,
+      },
+      timeIntervalForPrice: {
+        secability: 'secable',
+        interval: 'PT1H',
+      },
+      pricePlans: [
+        {
+          planId: 'e4afafc8-5287-48a2-9ca2-1b93df4ff1e9',
+          maxQuantity: 100,
+          price: 0,
+        },
+        {
+          planId: '4ce86d00-1d6c-42fe-9384-5c7f700bf364',
+          maxQuantity: 100000,
+          price: 0.00000277777777777778,
+        },
+        {
+          planId: '96e5e706-8cbd-4dd5-862e-8afcfa41a7fb',
+          maxQuantity: 1000000,
+          price: 0.00000138888888888889,
+        },
+        {
+          planId: 'c5280137-6395-4d34-97f9-7bdc1e424674',
+          maxQuantity: 10000000,
+          price: 6.9444444444444e-7,
+        },
+        {
+          planId: '574f1bac-91f1-484c-b99b-93b1c0b29cfd',
+          maxQuantity: null,
+          price: 3.4722222222222e-7,
+        },
+      ],
+    },
+    {
+      id: '5a56987a-c4b8-4fad-9492-a4c798bc4dff',
+      service: 'materiats.storage.hot',
+      dataUnit: 'B',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1000000000,
+      },
+      timeIntervalForPrice: {
+        secability: 'secable',
+        interval: 'PT1H',
+      },
+      pricePlans: [
+        {
+          planId: 'f334e22b-eb50-4a51-a76c-94a6c63528ec',
+          maxQuantity: 1000000000,
+          price: 0,
+        },
+        {
+          planId: '872a5bf4-c516-4ec3-ba47-6fcc8f952e9a',
+          maxQuantity: 250000000000,
+          price: 0.00125,
+        },
+        {
+          planId: 'f7a96c93-5c4b-4123-9be7-e6d400f74199',
+          maxQuantity: 1024000000000,
+          price: 0.0009722222222222222,
+        },
+        {
+          planId: '25cf7ded-2c75-49b8-9929-14563a0b1c85',
+          maxQuantity: null,
+          price: 0.0006944444444444445,
+        },
+      ],
+    },
+    {
+      id: '17e984e4-aeeb-44ca-89f3-73a64695e5e9',
+      service: 'materiats.throughput.out',
+      dataUnit: 'B',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1000000000,
+      },
+      timeIntervalForPrice: null,
+      pricePlans: [
+        {
+          planId: '92a1443c-dfb9-4145-a5e8-4ad279bf2aba',
+          maxQuantity: null,
+          price: 0.01,
+        },
+      ],
+    },
   ],
 };
 
@@ -4502,6 +4594,98 @@ export const priceSystemDollars = {
           planId: '0b20edef-d26d-4cb7-ac3e-bf99f66b5fd0',
           maxQuantity: null,
           price: 0.0000416666666666667,
+        },
+      ],
+    },
+    {
+      id: '9d6da12b-3353-4e39-a2a1-0c3780e3efcc',
+      service: 'materiats.series',
+      dataUnit: 'series',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1,
+      },
+      timeIntervalForPrice: {
+        secability: 'secable',
+        interval: 'PT1H',
+      },
+      pricePlans: [
+        {
+          planId: 'd6e4cfab-0b03-4075-a6c9-e2e276af3ccb',
+          maxQuantity: 100,
+          price: 0,
+        },
+        {
+          planId: '6d630a12-7165-4b7e-9682-068d2089c854',
+          maxQuantity: 100000,
+          price: 0.00000319166666666667,
+        },
+        {
+          planId: 'b54b48eb-4d24-4f23-9945-a7118b00bda0',
+          maxQuantity: 1000000,
+          price: 0.00000159583333333333,
+        },
+        {
+          planId: 'cdc0ce92-53a0-44cd-ae45-8cbb4b4a5099',
+          maxQuantity: 10000000,
+          price: 7.9791666666667e-7,
+        },
+        {
+          planId: '6aaf0367-5b60-4467-8b51-f60fac9119fe',
+          maxQuantity: null,
+          price: 3.9895833333333e-7,
+        },
+      ],
+    },
+    {
+      id: '09627786-d805-42a3-af51-90d0bb3788cf',
+      service: 'materiats.storage.hot',
+      dataUnit: 'B',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1000000000,
+      },
+      timeIntervalForPrice: {
+        secability: 'secable',
+        interval: 'PT1H',
+      },
+      pricePlans: [
+        {
+          planId: 'e4d19d53-7c71-4f08-898f-23460b08f5f6',
+          maxQuantity: 1000000000,
+          price: 0,
+        },
+        {
+          planId: '78c93b94-cd8d-4e51-9ad8-1a0a803dd9ca',
+          maxQuantity: 250000000000,
+          price: 0.00143625,
+        },
+        {
+          planId: '1ae04797-c865-4133-9136-af8d357b8aea',
+          maxQuantity: 1024000000000,
+          price: 0.0011170833333333334,
+        },
+        {
+          planId: 'b7a3e423-5c5a-4a45-8632-8b41dd49ade6',
+          maxQuantity: null,
+          price: 0.0007979166666666667,
+        },
+      ],
+    },
+    {
+      id: '43b46c3b-f226-4be3-9d22-d38235b8d73b',
+      service: 'materiats.throughput.out',
+      dataUnit: 'B',
+      dataQuantityForPrice: {
+        secability: 'secable',
+        quantity: 1000000000,
+      },
+      timeIntervalForPrice: null,
+      pricePlans: [
+        {
+          planId: '06f57a68-9def-4953-be81-2f09b64e084f',
+          maxQuantity: null,
+          price: 0.01149,
         },
       ],
     },

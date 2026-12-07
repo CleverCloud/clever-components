@@ -1840,6 +1840,8 @@ export const translations = {
   'cc-pricing-product-consumption.hot-storage.title': `Stockage à chaud (SSD)\u00A0:`,
   'cc-pricing-product-consumption.inbound-traffic.label': `trafic entrant`,
   'cc-pricing-product-consumption.inbound-traffic.title': `Trafic entrant\u00A0:`,
+  'cc-pricing-product-consumption.materia-hot-storage.label': `stockage`,
+  'cc-pricing-product-consumption.materia-hot-storage.title': `Stockage à chaud\u00A0:`,
   'cc-pricing-product-consumption.number': /** @param {{number: number}} _ */ ({ number }) =>
     formatNumber(lang, number),
   'cc-pricing-product-consumption.outbound-traffic.label': `trafic sortant`,
@@ -1859,6 +1861,12 @@ export const translations = {
     return `${priceInterval} / ${priceOneGigabyte} (30 jours)`;
   },
   'cc-pricing-product-consumption.price-interval.free': `GRATUIT`,
+  'cc-pricing-product-consumption.price-interval.series':
+    /** @param {{seriesCount: number, price: number, currency: string}} _ */ ({ seriesCount, price, currency }) => {
+      const priceInterval = formatCurrency(lang, price * seriesCount, { currency });
+      const formattedSeriesCount = formatNumber(lang, seriesCount);
+      return `${priceInterval} / ${formattedSeriesCount} séries (30 jours)`;
+    },
   'cc-pricing-product-consumption.price-interval.users':
     /** @param {{userCount: number, price: number, currency: string}} _ */ ({ userCount, price, currency }) => {
       const users = plural(userCount, 'utilisateur');
@@ -1870,6 +1878,8 @@ export const translations = {
   'cc-pricing-product-consumption.public-users.label': `utilisateurs publics`,
   'cc-pricing-product-consumption.public-users.title': `Utilisateurs publics\u00A0:`,
   'cc-pricing-product-consumption.quantity': `Quantité`,
+  'cc-pricing-product-consumption.series.label': `séries`,
+  'cc-pricing-product-consumption.series.title': `Séries\u00A0:`,
   'cc-pricing-product-consumption.size': /** @param {{bytes: number}} _ */ ({ bytes }) =>
     `Taille (en ${getUnit(bytes)})`,
   'cc-pricing-product-consumption.storage.label': `stockage`,
