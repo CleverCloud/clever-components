@@ -146,15 +146,14 @@ export const redisData = {
 /** @type {Addon} */
 export const kubernetesData = {
   providerId: 'Kubernetes',
-  // FIXME: change the provider logo URL once Kubernetes has been uploaded to static assets
-  providerLogoUrl: 'https://img.icons8.com/?size=100&id=cvzmaEA4kC0o&format=png&color=000000',
+  providerLogoUrl: getAssetUrl('/logos/kubernetes.svg'),
   name: 'my-kubernetes',
   id: 'kubernetes_807d9f82-242b-4cd9-ac9f-96c73c1d074f',
   zone: ZONE,
   configLink: { href: 'https://example.com/kubeconfig.json', fileName: 'kubeconfig.yaml' },
   actions: {
-    restart: true,
-    rebuildAndRestart: true,
+    restart: false,
+    rebuildAndRestart: false,
   },
   productStatus: 'Alpha',
   deploymentStatus: 'active'
