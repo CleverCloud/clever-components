@@ -14,7 +14,7 @@ jobs:
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
-      github.event.repository.fork == false &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
       !startsWith(github.event.workflow_run.head_branch, 'release-please--')
     runs-on: ubuntu-latest
     steps:
@@ -65,7 +65,7 @@ jobs:
   delete:
     if: |
       github.event.action == 'closed' && 
-      github.event.repository.fork == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
       !startsWith(github.event.pull_request.head.ref, 'release-please--')
     name: 'Delete Preview'
     runs-on: ubuntu-latest
