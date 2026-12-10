@@ -108,7 +108,6 @@ export class CcProductCard extends LitElement {
         /* region wrapper */
 
         .wrapper {
-          align-items: center;
           background-color: var(--cc-color-bg-default, #fff);
           border: 2px solid var(--cc-color-border-neutral, #aaa);
           border-radius: var(--cc-border-radius-small, 0.25em);
@@ -167,6 +166,7 @@ export class CcProductCard extends LitElement {
         /* region grid-items */
 
         cc-img {
+          align-self: center;
           border-radius: var(--cc-border-radius-small, 0.25em);
           grid-area: icon;
           height: 2em;
@@ -175,6 +175,7 @@ export class CcProductCard extends LitElement {
 
         .title {
           align-items: center;
+          align-self: center;
           display: flex;
           flex-wrap: wrap;
           gap: var(--cc-spacing-1, 0.25em) var(--cc-spacing-3, 0.5em);
