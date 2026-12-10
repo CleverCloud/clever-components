@@ -38,6 +38,7 @@ const FEATURES_I18N = {
   'is-migratable': () => i18n('cc-addon-info.specification.is-migratable'),
   'max-db-size': () => i18n('cc-addon-info.specification.max-db-size'),
   memory: () => i18n('cc-addon-info.specification.memory'),
+  mounts: () => i18n('cc-addon-info.specification.mounts'),
   version: () => i18n('cc-addon-info.specification.version'),
   users: () => i18n('cc-addon-info.specification.users'),
   'data-exploration': () => i18n('cc-addon-info.specification.data-exploration'),
@@ -270,16 +271,6 @@ export class CcAddonInfo extends LitElement {
                 </div>
               `
             : ''}
-          ${this.state.role != null
-            ? html`
-                <div class="section">
-                  <strong class="heading">${i18n('cc-addon-info.role.heading')}</strong>
-                  <div class="value">
-                    <p class="${classMap({ skeleton })}">${this.state.role}</p>
-                  </div>
-                </div>
-              `
-            : ''}
           ${this.state.openGrafanaLink != null
             ? html`
                 <div class="section">
@@ -343,7 +334,9 @@ export class CcAddonInfo extends LitElement {
                         ${i18n('cc-addon-info.traffic.inbound')}
                       </dt>
                       <dd class="features__content__item__value data-decoration ${classMap({ skeleton })}">
-                        ${i18n('cc-addon-info.traffic.inbound.inbound-in-bytes', { bytes: this.state.traffic.inbound })}
+                        ${i18n('cc-addon-info.traffic.inbound.inbound-in-bytes', {
+                          bytes: this.state.traffic.inbound,
+                        })}
                       </dd>
                     </div>
                     <div class="features__content__item">
@@ -448,7 +441,9 @@ export class CcAddonInfo extends LitElement {
             ? html`
                 <div class="section">
                   <strong class="heading">${i18n('cc-addon-info.number-of-members.heading')}</strong>
-                  <div class="value"><span class="${classMap({ skeleton })}">${this.state.numberOfMembers}</span></div>
+                  <div class="value">
+                    <span class="${classMap({ skeleton })}">${this.state.numberOfMembers}</span>
+                  </div>
                 </div>
               `
             : ''}
@@ -457,6 +452,16 @@ export class CcAddonInfo extends LitElement {
                 <div class="section">
                   <strong class="heading">${i18n('cc-addon-info.number-of-peers.heading')}</strong>
                   <div class="value"><span class="${classMap({ skeleton })}">${this.state.numberOfPeers}</span></div>
+                </div>
+              `
+            : ''}
+          ${this.state.replicationRole != null
+            ? html`
+                <div class="section">
+                  <strong class="heading">${i18n('cc-addon-info.replication-role.heading')}</strong>
+                  <div class="value">
+                    <p class="${classMap({ skeleton })}">${this.state.replicationRole}</p>
+                  </div>
                 </div>
               `
             : ''}
