@@ -5,6 +5,49 @@ title: 'Changelog'
 
 # Changelog
 
+## [28.0.0](https://github.com/CleverCloud/clever-components/compare/27.0.0...28.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **@clevercloud/client:** version `12.6.14` of `@clevercloud/client` parses the logs streams with much less garbage: it reads each chunk of an event stream at once, and builds the debug data of a message only when debug is on. The logs smart components rely on it to stream and load many logs without freezing the page, in Firefox above all: at 5,000 logs/s, its minor garbage collections go from 94 to 11 ms per second.
+
+### 🚀 Features
+
+* **@clevercloud/client:** upgrade peer dep to `12.6.14` ([9be1a19](https://github.com/CleverCloud/clever-components/commit/9be1a192cc62285985f2a34118fbeb11f9d145a0))
+* **cc-addon-header:** add an `actions` slot ([a63503d](https://github.com/CleverCloud/clever-components/commit/a63503df3ff63053d4ee2a6e880b68c807f6bc12))
+* **cc-order-summary:** register the component as cc-order-summary ([e435fb6](https://github.com/CleverCloud/clever-components/commit/e435fb6cbdc8a0245cd084b6ab04e812589f725b)), closes [#899](https://github.com/CleverCloud/clever-components/issues/899) [#1919](https://github.com/CleverCloud/clever-components/issues/1919)
+* **cc-pricing-product-consumption, cc-pricing-estimation:** support Materia TS ([da44138](https://github.com/CleverCloud/clever-components/commit/da44138cb8487c7617ec8f34afb2a084e61e7b79))
+* **cc-virtualizer:** add a virtualized list component ([c46963f](https://github.com/CleverCloud/clever-components/commit/c46963f70bc2902a205446902042f280445cf155))
+
+
+### 🐛 Bug Fixes
+
+* **cc-logs:** keep the dragged log when the first logs are removed ([7aee772](https://github.com/CleverCloud/clever-components/commit/7aee772067db7f8072d090a4a8fc034e609f94ce))
+* **cc-logs:** keep the focus when given an equal filter ([cf56441](https://github.com/CleverCloud/clever-components/commit/cf564416567bbd409e7e7c57ab410bcf9c674f8a))
+* **cc-logs:** keep the focused log at the edge of the view with the arrow keys ([8f6a114](https://github.com/CleverCloud/clever-components/commit/8f6a114097455838cd86c48e35fac59ef389631d))
+* **cc-logs:** move by one log per arrow key press ([5d65b45](https://github.com/CleverCloud/clever-components/commit/5d65b455757f6c2c9e627c6d4b215869f688c732))
+* **cc-product-card:** align descriptions in a row of cards ([028c860](https://github.com/CleverCloud/clever-components/commit/028c860867e4613b227fe7b513defbb7899bf5fc)), closes [#1920](https://github.com/CleverCloud/clever-components/issues/1920)
+
+
+### 💪 Performance Improvements
+
+* **cc-logs-app-access:** share the metadata objects of the logs ([66c9673](https://github.com/CleverCloud/clever-components/commit/66c9673b0ce8eb88f2d4a32ba73e7f54c2dea162))
+* **cc-logs-app-runtime, cc-logs-addon-runtime, cc-logs-app-access:** cap history at 20k logs/s ([21a6f70](https://github.com/CleverCloud/clever-components/commit/21a6f702c0aa8ffb02d4cf31b5e6b85acc42c1a6))
+* **cc-logs-app-runtime, cc-logs-addon-runtime, cc-logs-app-access:** flush the logs every 50 ms ([2cc61dc](https://github.com/CleverCloud/clever-components/commit/2cc61dcd9f370ba50dfb2f9e50afa58da0f667c2))
+* **cc-logs-app-runtime, cc-logs-addon-runtime:** share the metadata array of the logs ([d882021](https://github.com/CleverCloud/clever-components/commit/d88202166f4f16f1104d8447d64185495b722974))
+* **cc-logs-app-runtime:** convert the logs without a promise per log ([51afb40](https://github.com/CleverCloud/clever-components/commit/51afb4092b96cafee56ed4d86786892cd70434ae))
+* **cc-logs:** accept a timestamp as the date of a log ([03d0735](https://github.com/CleverCloud/clever-components/commit/03d0735654988443cf01cfae320f38c86cd2406d))
+* **cc-logs:** format the date of the logs once per second ([e0aa153](https://github.com/CleverCloud/clever-components/commit/e0aa153148cb868c39b3a7afb47991c150cfbb8a))
+* **cc-logs:** keep a single array of logs while no filter applies ([9cf7192](https://github.com/CleverCloud/clever-components/commit/9cf7192ec7f72cf9ec7f52c6b6d1ef079ae9c7ed))
+* **cc-logs:** render the logs with cc-virtualizer ([b8c7fa7](https://github.com/CleverCloud/clever-components/commit/b8c7fa7de02190b04a29fd0fe79b1f4bbd9f2704))
+* **cc-logs:** tell the logs apart by identity, not by id ([a80e3cd](https://github.com/CleverCloud/clever-components/commit/a80e3cd019606008fa672ec9e2413cfc1b35caef))
+
+
+### ↩ Reverts
+
+* **bench:** drop the browser benchmarks of cc-virtualizer and cc-logs ([2164241](https://github.com/CleverCloud/clever-components/commit/21642413f9a4f72e103881c61fed37c4e34acaf3))
+
 ## [27.0.0](https://github.com/CleverCloud/clever-components/compare/26.11.0...27.0.0) (2026-12-01)
 
 
