@@ -70,7 +70,7 @@ export class DateFormatter {
   }
 
   /**
-   * @param {Date} date - The date to format
+   * @param {Date|number} date - The date to format, or its timestamp in milliseconds
    * @return {string} - The date formatted according to the format and timezone specified in constructor.
    */
   format(date) {
@@ -82,7 +82,7 @@ export class DateFormatter {
   }
 
   /**
-   * @param {Date} date
+   * @param {Date|number} date A date, or its timestamp in milliseconds
    * @return {DateFormattedParts}
    */
   formatToParts(date) {
@@ -108,7 +108,7 @@ export class DateFormatter {
 
   /**
    *
-   * @param {Date} date
+   * @param {Date|number} date A date, or its timestamp in milliseconds
    * @param {(part: {value: string, type: 'part'|'separator'}) => *} mapper
    * @return {Array<*>}
    */
@@ -145,7 +145,7 @@ export class DateFormatter {
   }
 
   /**
-   * @param {Date} date
+   * @param {Date|number} date A date, or its timestamp in milliseconds
    * @return {DateParts}
    */
   toParts(date) {

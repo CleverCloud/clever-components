@@ -56,7 +56,7 @@ export class LogsProgress {
 
     this._value = this._value + logs.length;
     this._visibleValue = this._visibleValue + logs.length;
-    this._lastLogDate = logs[logs.length - 1].date;
+    this._lastLogDate = new Date(logs[logs.length - 1].date);
 
     if (!this._isLive) {
       const timeProgress = this._lastLogDate.getTime() - this._dateRangeStart;

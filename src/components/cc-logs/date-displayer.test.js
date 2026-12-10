@@ -20,6 +20,12 @@ describe('date displayer', function () {
     it('should return short time when display is "time-short"', function () {
       expect(new DateDisplayer('time-short', 'UTC').format(date)).to.equal('14:27:33');
     });
+    it('should return the milliseconds of each date of the same second', function () {
+      const dateDisplayer = new DateDisplayer('datetime-iso', 'UTC');
+      expect(dateDisplayer.format(date)).to.equal('2023-03-23T14:27:33.888Z');
+      expect(dateDisplayer.format(1679581653005)).to.equal('2023-03-23T14:27:33.005Z');
+      expect(dateDisplayer.format(1679581653000)).to.equal('2023-03-23T14:27:33.000Z');
+    });
     it('should return the right time when timezone is "local"', function () {
       // note that this test passes because we emulate the Europe/Paris timezone when launching test in browser.
       expect(new DateDisplayer('datetime-iso', 'local').format(date)).to.equal('2023-03-23T15:27:33.888+01:00');

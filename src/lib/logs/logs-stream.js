@@ -5,9 +5,16 @@ import { LogsProgress } from './logs-progress.js';
 const USER_STREAM_CLOSE_REASON = 'cc-logs-stream-closed-by-user';
 const COMPLETE_STREAM_CLOSE_REASON = 'cc-logs-stream-closed-by-completed';
 const DISCARD_OVERFLOW_CLOSE_REASON = 'cc-logs-stream-closed-after-discard-overflow';
-const BUFFER_TIMEOUT = 500;
+// The logs are handed to the view by batch, at most every 50 ms: each batch updates the state of the smart component,
+// which renders it again. Without a batch, a live stream of 10,000 logs/s renders the smart component 70 to 90 times per
+// second and the page stops responding in Chromium and WebKit. At 50 ms it renders about 16 times per second, at 60
+// frames per second in Chromium, Firefox and WebKit, the garbage collections close to those of 500 ms.
+const BUFFER_TIMEOUT = 50;
 const LOGS_THROTTLE_ELEMENTS = 1000;
-const THROTTLE_PER_IN_MILLISECONDS = 10;
+// At most 20,000 logs per second. History loads as fast as the API allows: at 100,000 logs per second (10 ms), the page
+// renders at 18 to 50 frames per second while 100,000 logs load, Firefox the worst. At 20,000 per second it stays fluid
+// in Chromium, Firefox and WebKit, for a load of about 5 s instead of 2 s.
+const THROTTLE_PER_IN_MILLISECONDS = 50;
 const MAX_RETRY_COUNT = 10;
 const WAITING_TIMEOUT_LIVE = 2000;
 const WAITING_TIMEOUT_COLD = 16000;
@@ -365,9 +372,22 @@ export class LogsStream {
    * @param {any} rawLog log coming from the API (already converted by the stream command)
    * @param {number} generation the generation of the stream that received the log
    */
-  async #onStreamLogEvent(rawLog, generation) {
+  #onStreamLogEvent(rawLog, generation) {
     this.#waitingTimer.stop();
-    const convertedLog = await this._convertLog(rawLog);
+    const convertedLog = this._convertLog(rawLog);
+    // Most conversions are synchronous: no promise per log for them, only for those that wait for something.
+    if (convertedLog instanceof Promise) {
+      convertedLog.then((log) => this.#onLogConverted(log, generation));
+    } else {
+      this.#onLogConverted(convertedLog, generation);
+    }
+  }
+
+  /**
+   * @param {L|null} convertedLog
+   * @param {number} generation the generation of the stream that received the log
+   */
+  #onLogConverted(convertedLog, generation) {
     // `stop()` or `complete()` may have landed while the log was being converted
     if (convertedLog == null || generation !== this.#generation) {
       return;

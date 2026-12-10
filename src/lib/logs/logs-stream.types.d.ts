@@ -1,7 +1,8 @@
 import type { LogsStream } from '@clevercloud/client/cc-api-commands/log/abstract-logs-stream-command.js';
 
 export interface AbstractLog {
-  date: Date;
+  /** A `Date` or a timestamp in milliseconds. */
+  date: Date | number;
 }
 
 export type LogsSse<T> = LogsStream<T>;
