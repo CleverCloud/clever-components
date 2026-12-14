@@ -32,8 +32,43 @@ const DEFAULT_ZONE = {
 };
 
 /**
+ * The cluster statuses the header displays:
+ * the ones of the API client, plus the ones the API has and the client does not list yet.
+ * The deletion statuses are left out on purpose, a cluster being deleted is handled as an error.
+ *
+ * @typedef {Exclude<KubernetesClusterStatus, 'TO_DELETE' | 'DELETING' | 'DELETED'>
+ *   | 'TO_RECONCILE'
+ *   | 'RECONCILING'
+ *   | 'WAITING_ON_DEPENDENCY'} DisplayableClusterStatus
+ */
+
+/**
+ * How each cluster status of the API is displayed by the header.
+ *
+ * The `TO_*` statuses are queued operations and `WAITING_ON_DEPENDENCY` is a pause inside a deployment:
+ * they are displayed like the operation they belong to.
+ * The map is exhaustive: a status added to the API client fails the typecheck until it is mapped here.
+ *
+ * @type {Record<DisplayableClusterStatus, DeploymentStatus>}
+ */
+const DEPLOYMENT_STATUS_BY_CLUSTER_STATUS = {
+  TO_DEPLOY: 'deploying',
+  DEPLOYING: 'deploying',
+  WAITING_ON_DEPENDENCY: 'deploying',
+  TO_REDEPLOY: 'redeploying',
+  REDEPLOYING: 'redeploying',
+  TO_UPGRADE: 'updating',
+  UPDATING: 'updating',
+  TO_RECONCILE: 'reconciling',
+  RECONCILING: 'reconciling',
+  ACTIVE: 'active',
+  FAILED: 'failed',
+};
+
+/**
  * @import { CcAddonHeader } from './cc-addon-header.js'
  * @import { DeploymentStatus, CcAddonHeaderStateLoaded, CcAddonHeaderStateLoading } from './cc-addon-header.types.js'
+ * @import { KubernetesClusterStatus } from '@clevercloud/client/cc-api-commands/kubernetes/kubernetes.types.js'
  * @import { Zone } from '@clevercloud/client/cc-api-commands/zone/zone.types.js'
  * @import { OnContextUpdateArgs } from '../../lib/smart/smart-component.types.js'
  */
@@ -108,7 +143,7 @@ defineSmartComponent({
     ccApiClient
       .send(new GetKubernetesClusterCommand({ ownerId, clusterId: kubernetesId }), { signal })
       .then(async (kubeInfo) => {
-        if (kubeInfo.status === 'DELETED' || kubeInfo.status === 'DELETING') {
+        if (kubeInfo.status === 'DELETED' || kubeInfo.status === 'DELETING' || kubeInfo.status === 'TO_DELETE') {
           throw new Error('This cluster has been deleted');
         }
 
@@ -126,7 +161,7 @@ defineSmartComponent({
             fileName: 'kubeconfig.yaml',
           },
           productStatus,
-          deploymentStatus: /** @type {DeploymentStatus} */ (kubeInfo.status.toLowerCase()),
+          deploymentStatus: DEPLOYMENT_STATUS_BY_CLUSTER_STATUS[kubeInfo.status] ?? 'unknown',
         });
       })
       .catch((error) =>

@@ -282,6 +282,99 @@ export const deploymentStatusWithDeployingState = makeStory(conf, {
   ],
 });
 
+export const deploymentStatusWithRedeployingState = makeStory(conf, {
+  items: [
+    {
+      /** @type {CcAddonHeaderStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...kubernetesData,
+        deploymentStatus: 'redeploying',
+      },
+    },
+    {
+      /** @type {CcAddonHeaderStateLoading} */
+      state: {
+        type: 'loading',
+        openLinks: [
+          {
+            url: fakeString(15),
+            name: fakeString(5),
+          },
+        ],
+        actions: {
+          restart: false,
+          rebuildAndRestart: false,
+        },
+        productStatus: fakeString(10),
+        deploymentStatus: 'redeploying',
+      },
+    },
+  ],
+});
+
+export const deploymentStatusWithUpdatingState = makeStory(conf, {
+  items: [
+    {
+      /** @type {CcAddonHeaderStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...kubernetesData,
+        deploymentStatus: 'updating',
+      },
+    },
+    {
+      /** @type {CcAddonHeaderStateLoading} */
+      state: {
+        type: 'loading',
+        openLinks: [
+          {
+            url: fakeString(15),
+            name: fakeString(5),
+          },
+        ],
+        actions: {
+          restart: false,
+          rebuildAndRestart: false,
+        },
+        productStatus: fakeString(10),
+        deploymentStatus: 'updating',
+      },
+    },
+  ],
+});
+
+export const deploymentStatusWithReconcilingState = makeStory(conf, {
+  items: [
+    {
+      /** @type {CcAddonHeaderStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...kubernetesData,
+        deploymentStatus: 'reconciling',
+      },
+    },
+    {
+      /** @type {CcAddonHeaderStateLoading} */
+      state: {
+        type: 'loading',
+        openLinks: [
+          {
+            url: fakeString(15),
+            name: fakeString(5),
+          },
+        ],
+        actions: {
+          restart: false,
+          rebuildAndRestart: false,
+        },
+        productStatus: fakeString(10),
+        deploymentStatus: 'reconciling',
+      },
+    },
+  ],
+});
+
 export const deploymentStatusWithActiveState = makeStory(conf, {
   items: [
     {
@@ -338,6 +431,37 @@ export const deploymentStatusWithFailedState = makeStory(conf, {
         },
         productStatus: fakeString(10),
         deploymentStatus: 'failed',
+      },
+    },
+  ],
+});
+
+export const deploymentStatusWithUnknownState = makeStory(conf, {
+  items: [
+    {
+      /** @type {CcAddonHeaderStateLoaded} */
+      state: {
+        type: 'loaded',
+        ...kubernetesData,
+        deploymentStatus: 'unknown',
+      },
+    },
+    {
+      /** @type {CcAddonHeaderStateLoading} */
+      state: {
+        type: 'loading',
+        openLinks: [
+          {
+            url: fakeString(15),
+            name: fakeString(5),
+          },
+        ],
+        actions: {
+          restart: false,
+          rebuildAndRestart: false,
+        },
+        productStatus: fakeString(10),
+        deploymentStatus: 'unknown',
       },
     },
   ],

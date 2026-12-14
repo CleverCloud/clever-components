@@ -35,7 +35,15 @@ interface OpenLink {
   name: string;
 }
 
-export type DeploymentStatus = 'deploying' | 'active' | 'failed' | 'deleted';
+export type DeploymentStatus =
+  | 'deploying'
+  | 'redeploying'
+  | 'updating'
+  | 'reconciling'
+  | 'active'
+  | 'failed'
+  | 'deleted'
+  | 'unknown';
 
 export interface CcAddonHeaderStateLoading extends Partial<AddonHeaderBaseProperties>, OptionalProperties {
   type: 'loading';
