@@ -277,6 +277,9 @@ export const translations = {
   'cc-addon-header.state-msg.deployment-is-active': /** @param {{ providerId: string }} _ */ ({ providerId }) =>
     `${providerId} ${providerId === 'kubernetes' ? 'cluster' : 'instance'} is active`,
   'cc-addon-header.state-msg.deployment-is-deploying': `Deployment in progress`,
+  'cc-addon-header.state-msg.deployment-is-reconciling': `Reconfiguration in progress`,
+  'cc-addon-header.state-msg.deployment-is-redeploying': `Redeployment in progress`,
+  'cc-addon-header.state-msg.deployment-is-updating': `Update in progress`,
   'cc-addon-header.state-msg.unknown-state': `Unknown state, try to restart or contact our support if you have additional questions.`,
   //#endregion
   //#region cc-addon-info

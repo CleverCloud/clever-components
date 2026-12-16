@@ -23,9 +23,13 @@ import { CcAddonRebuildEvent, CcAddonRestartEvent } from './cc-addon-header.even
 /** @type {{ [Property in DeploymentStatus]: IconModel }} */
 const STATUS_ICON = {
   deploying: iconDeploying,
+  redeploying: iconDeploying,
+  updating: iconDeploying,
+  reconciling: iconDeploying,
   active: iconActive,
   failed: iconDeploymentFailed,
   deleted: null,
+  unknown: null,
 };
 
 /** @type {Partial<CcAddonHeaderStateLoaded>} */
@@ -98,6 +102,15 @@ export class CcAddonHeader extends LitElement {
   _getStatusMsg(deploymentStatus, providerId) {
     if (deploymentStatus === 'deploying') {
       return i18n('cc-addon-header.state-msg.deployment-is-deploying');
+    }
+    if (deploymentStatus === 'redeploying') {
+      return i18n('cc-addon-header.state-msg.deployment-is-redeploying');
+    }
+    if (deploymentStatus === 'updating') {
+      return i18n('cc-addon-header.state-msg.deployment-is-updating');
+    }
+    if (deploymentStatus === 'reconciling') {
+      return i18n('cc-addon-header.state-msg.deployment-is-reconciling');
     }
     if (deploymentStatus === 'active') {
       return i18n('cc-addon-header.state-msg.deployment-is-active', { providerId });
@@ -397,7 +410,10 @@ export class CcAddonHeader extends LitElement {
           --cc-icon-size: 1.25em;
         }
 
-        .status-icon.deploying {
+        .status-icon.deploying,
+        .status-icon.redeploying,
+        .status-icon.updating,
+        .status-icon.reconciling {
           --cc-icon-size: 1.25em;
         }
 
