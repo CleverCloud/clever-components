@@ -253,6 +253,23 @@ export const cellarInfo = {
 }
 
 /** @type {AddonInfoStateBaseProperties} */
+export const fsBucketInfo = {
+  specifications: [
+    {
+      code: 'plan',
+      type: 'string',
+      value: 'Basic',
+    },
+    {
+      code: 'mounts',
+      type: 'string',
+      value: 'Unlimited',
+    },
+  ],
+  creationDate: '2025-08-06T15:03:00Z',
+}
+
+/** @type {AddonInfoStateBaseProperties} */
 export const configInfo = {
   creationDate: '2025-06-15T10:30:00Z',
 }
