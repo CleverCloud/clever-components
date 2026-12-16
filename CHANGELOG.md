@@ -5,6 +5,13 @@ title: 'Changelog'
 
 # Changelog
 
+## [28.0.1](https://github.com/CleverCloud/clever-components/compare/28.0.0...28.0.1) (2026-12-16)
+
+
+### 🐛 Bug Fixes
+
+* **cc-addon-header:** handle the updating, redeploying and reconciling kubernetes statuses ([0cc892b](https://github.com/CleverCloud/clever-components/commit/0cc892b6f2997f00dfcb6a831c0b754ddd1b3fb3))
+
 ## [28.0.0](https://github.com/CleverCloud/clever-components/compare/27.0.0...28.0.0) (2026-12-10)
 
 
