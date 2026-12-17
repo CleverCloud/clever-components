@@ -5,6 +5,24 @@ title: 'Changelog'
 
 # Changelog
 
+## [28.1.0](https://github.com/CleverCloud/clever-components/compare/28.0.1...28.1.0) (2026-12-17)
+
+
+### 🚀 Features
+
+* **cc-addon-header.smart-fs-bucket:** init ([9a96dfd](https://github.com/CleverCloud/clever-components/commit/9a96dfd82d7baed936ae421fd18f3da63b2b2dae))
+* **cc-addon-header.smart-kms:** init ([ee3f64f](https://github.com/CleverCloud/clever-components/commit/ee3f64f8e91fc30f3045604d3f2b689da3d9c76e))
+* **cc-addon-header.smart-mongodb:** init ([6fd08d7](https://github.com/CleverCloud/clever-components/commit/6fd08d7c8a6732a32655a894dc069e7363623527))
+* **cc-addon-header.smart-mysql:** init ([e81470c](https://github.com/CleverCloud/clever-components/commit/e81470c4313c9a1dc46f70e44f1aecfa4977458d))
+* **cc-addon-header.smart-postgresql:** init ([34719bb](https://github.com/CleverCloud/clever-components/commit/34719bb129f78ea3ebb0c7fcd6e5e120a090b08b))
+* **cc-addon-header.smart-redis:** init ([127117f](https://github.com/CleverCloud/clever-components/commit/127117fe95815769edbb719d6becc9510c56500a))
+* **cc-addon-info.smart-fs-bucket:** init ([8259bd0](https://github.com/CleverCloud/clever-components/commit/8259bd0e535fc9eff752bd3c1f8ab1a73c998c1f))
+* **cc-addon-info.smart-kms:** init ([34930b3](https://github.com/CleverCloud/clever-components/commit/34930b33be2d5c22bb84e5caf316a3a2fd0c52e0))
+* **cc-addon-info.smart-mongodb:** init ([c97a402](https://github.com/CleverCloud/clever-components/commit/c97a4029097ddedc6e8af2b03ee525bd306885a9))
+* **cc-addon-info.smart-mysql:** init ([3378d7e](https://github.com/CleverCloud/clever-components/commit/3378d7eb0d1697aa0458f801d95a853c1d67eeae))
+* **cc-addon-info.smart-postgresql:** init ([bc14002](https://github.com/CleverCloud/clever-components/commit/bc140024bfff2da06fa3e40d5b17882d0cd1350b))
+* **cc-addon-info.smart-redis:** init ([f2c423a](https://github.com/CleverCloud/clever-components/commit/f2c423aeff50aff03aefd2af14022759b5535bc2))
+
 ## [28.0.1](https://github.com/CleverCloud/clever-components/compare/28.0.0...28.0.1) (2026-12-16)
 
 
