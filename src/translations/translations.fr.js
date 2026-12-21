@@ -1677,6 +1677,10 @@ export const translations = {
   'cc-orga-member-list.main-heading': `Gestion des membres de l'organisation`,
   'cc-orga-member-list.no-result': `Aucun résultat ne correspond à vos critères de recherche.`,
   //#endregion
+  //#region cc-otoroshi-dashboard
+  'cc-otoroshi-dashboard.billing': () =>
+    sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({
     orgaName,

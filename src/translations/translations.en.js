@@ -1666,6 +1666,10 @@ export const translations = {
   'cc-orga-member-list.main-heading': `Manage organisation members`,
   'cc-orga-member-list.no-result': `No results matching your criteria.`,
   //#endregion
+  //#region cc-otoroshi-dashboard
+  'cc-otoroshi-dashboard.billing': () =>
+    sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({
     orgaName,
