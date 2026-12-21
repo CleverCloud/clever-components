@@ -373,6 +373,7 @@ export const translations = {
     `Select the target version to update from ${currentVersion}`,
   'cc-addon-info.version.dialog.select.label': () => sanitize`<strong>to</strong>`,
   'cc-addon-info.version.heading': `Version`,
+  'cc-addon-info.version.refresh.error': `The update has started, but the version information could not be refreshed. Refresh the page.`,
   'cc-addon-info.version.update.error': `Something went wrong while updating the version`,
   'cc-addon-info.version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
     sanitize`An update and rebuild phase is in progress. See the application live <cc-link href="${logsUrl}">logs</cc-link>.`,
@@ -1094,6 +1095,10 @@ export const translations = {
   'cc-invoice-table.total.label': `Total`,
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
+  //#endregion
+  //#region cc-keycloak-dashboard
+  'cc-keycloak-dashboard.billing': () =>
+    sanitize`Keycloak, built with <cc-link href="https://please-open.it/">Please Open It</cc-link>, is billed based on its underlying resources (Java application, PostgreSQL database, FS Bucket), plus a price per monthly active user that decreases by tier. The first 100 monthly active users are included.`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Select a key in the list to get its content`,

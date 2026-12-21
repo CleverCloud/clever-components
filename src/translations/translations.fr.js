@@ -384,6 +384,7 @@ export const translations = {
     `Sélectionnez la version cible à mettre à jour à partir de ${currentVersion}`,
   'cc-addon-info.version.dialog.select.label': () => sanitize`<strong>vers</strong>`,
   'cc-addon-info.version.heading': `Version`,
+  'cc-addon-info.version.refresh.error': `La mise à jour a bien été lancée, mais les informations de version n'ont pas pu être actualisées. Rechargez la page.`,
   'cc-addon-info.version.update.error': `Une erreur est survenue pendant la mise à jour de la version`,
   'cc-addon-info.version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
     sanitize`La mise à jour et le redémarrage de l'application est en cours. Consultez les <cc-link href="${logsUrl}">logs</cc-link>.`,
@@ -1104,6 +1105,10 @@ export const translations = {
   'cc-invoice-table.total.label': `Total`,
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
+  //#endregion
+  //#region cc-keycloak-dashboard
+  'cc-keycloak-dashboard.billing': () =>
+    sanitize`Keycloak, conçu avec <cc-link href="https://please-open.it/">Please Open It</cc-link>, est facturé selon ses ressources sous-jacentes (application Java, base PostgreSQL, FS Bucket), auxquelles s'ajoute un prix par utilisateur actif mensuel, dégressif par palier. Les 100 premiers utilisateurs actifs mensuels sont inclus.`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Sélectionnez une clé pour en récupérer le contenu`,
