@@ -1405,6 +1405,10 @@ export const translations = {
   'cc-map.error.icon-a11y-name': `Warning`,
   'cc-map.no-points': `No data to display on the map right now.`,
   //#endregion
+  //#region cc-matomo-dashboard
+  'cc-matomo-dashboard.billing': () =>
+    sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  //#endregion
   //#region cc-metabase-dashboard
   'cc-metabase-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
