@@ -1095,6 +1095,10 @@ export const translations = {
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
   //#endregion
+  //#region cc-keycloak-dashboard
+  'cc-keycloak-dashboard.billing': () =>
+    sanitize`Keycloak, built with <cc-link href="https://please-open.it/">Please Open It</cc-link>, is billed based on its underlying resources (Java application, PostgreSQL database, FS Bucket), plus a price per monthly active user that decreases by tier. The first 100 monthly active users are included.`,
+  //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Select a key in the list to get its content`,
   'cc-kv-explorer.details.unsupported': `The selected key type is not supported`,

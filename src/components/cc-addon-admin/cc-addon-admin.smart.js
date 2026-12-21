@@ -54,7 +54,6 @@ defineSmartComponent({
     onEvent('cc-addon-name-change', ({ name }) => {
       updateComponent('state', (state) => ({
         ...state,
-        name,
         type: 'updating-name',
       }));
       api
@@ -64,6 +63,7 @@ defineSmartComponent({
           component.dispatchEvent(new CcAddonNameWasChangedEvent({ id: addonId, name }));
           updateComponent('state', (state) => ({
             ...state,
+            name,
             type: 'loaded',
           }));
         })
@@ -84,7 +84,6 @@ defineSmartComponent({
     onEvent('cc-addon-tags-change', ({ tags }) => {
       updateComponent('state', (state) => ({
         ...state,
-        tags,
         type: 'updating-tags',
       }));
       api
@@ -94,6 +93,7 @@ defineSmartComponent({
           component.dispatchEvent(new CcAddonTagsWasChangedEvent({ id: addonId, tags }));
           updateComponent('state', (state) => ({
             ...state,
+            tags,
             type: 'loaded',
           }));
         })
