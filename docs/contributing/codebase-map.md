@@ -26,7 +26,7 @@ One directory per component, named after the custom element tag. Files inside ar
 
 Variants and helpers:
 
-- A component can have several smart flavours: `cc-addon-credentials.smart-cellar.js` + `.smart-cellar.md`, `.smart-pulsar.js`, `.smart-elastic.js`.
+- A component can have several smart flavours: `cc-env-var-form.smart-env-var-app.js` + `.smart-env-var-app.md`, `.smart-env-var-addon.js`, `.smart-exposed-config.js`.
 - A few components ship a `*.client.js` (API helper) or plain helper modules without the `cc-` prefix (`logs-controller.js`, `kv-utils.js`, `products-controller.js`).
 - Test files may carry a sub-feature suffix: `cc-logs.follow.test.js`, `cc-logs.inspect.test.js`.
 
