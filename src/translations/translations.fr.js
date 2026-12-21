@@ -1416,6 +1416,9 @@ export const translations = {
   'cc-map.error.icon-a11y-name': `Avertissement`,
   'cc-map.no-points': `Pas de données à afficher sur la carte en ce moment.`,
   //#endregion
+  //#region cc-materia-kv-dashboard
+  'cc-materia-kv-dashboard.billing': `Materia KV utilise notre base de données serverless distribuée nouvelle génération, répliquée de manière synchrone. Gratuite pendant ses phases de test, elle sera proposée avec une tarification flexible, facturée à l'usage. Développez sans effort, elle est compatible avec des protocoles tiers, tel que celui de Redis.`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,

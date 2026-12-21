@@ -1405,6 +1405,10 @@ export const translations = {
   'cc-map.error.icon-a11y-name': `Warning`,
   'cc-map.no-points': `No data to display on the map right now.`,
   //#endregion
+  //#region cc-materia-kv-dashboard
+  'cc-materia-kv-dashboard.billing': () =>
+    sanitize`Materia KV uses our next generation of serverless distributed database, synchronously-replicated.<br>Free of charge during testing phases, it will be available on a pay-as-you-go flexible pricing.<br> Develop with ease, it's compatible with third-party protocols, such as Redis.`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
