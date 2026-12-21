@@ -1718,6 +1718,12 @@ export const translations = {
   'cc-plan-picker.legend': `Select your plan`,
   'cc-plan-picker.legend.customize': `Customize your plan`,
   //#endregion
+  //#region cc-postgresql-dashboard
+  'cc-postgresql-dashboard.replication.contact-support': `Contact support`,
+  'cc-postgresql-dashboard.replication.content': () =>
+    sanitize`Replication setup isn't yet available from the API or the Console. To create and configure PostgreSQL replicas, contact your sales representative or Clever Cloud support.<br>See more information about it and how to do it without the Console <cc-link href="${getDocUrl('/deploy/databases/postgresql/#replication')}">in the documentation</cc-link>.`,
+  'cc-postgresql-dashboard.replication.heading': `Database replication`,
+  //#endregion
   //#region cc-pricing-estimation
   'cc-pricing-estimation.count.label': /** @param {{productCount: number}} _ */ ({ productCount }) =>
     plural(productCount, 'product'),
