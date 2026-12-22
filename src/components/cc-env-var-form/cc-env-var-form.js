@@ -272,7 +272,14 @@ export class CcEnvVarForm extends LitElement {
     }
 
     if (changedProperties.has('state') && this.state.type === 'loaded') {
-      this._resetForm(this.state.variables);
+      // When saving fails, the state goes back to `loaded` with the same variables as before.
+      // In this case, we keep what the user typed so that they can try again.
+      const hasSavingFailed =
+        changedProperties.get('state')?.type === 'saving' && this.state.variables === this._initVariables;
+
+      if (!hasSavingFailed) {
+        this._resetForm(this.state.variables);
+      }
     }
   }
 

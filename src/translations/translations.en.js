@@ -373,6 +373,7 @@ export const translations = {
     `Select the target version to update from ${currentVersion}`,
   'cc-addon-info.version.dialog.select.label': () => sanitize`<strong>to</strong>`,
   'cc-addon-info.version.heading': `Version`,
+  'cc-addon-info.version.refresh.error': `The update has started, but the version information could not be refreshed. Refresh the page.`,
   'cc-addon-info.version.update.error': `Something went wrong while updating the version`,
   'cc-addon-info.version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
     sanitize`An update and rebuild phase is in progress. See the application live <cc-link href="${logsUrl}">logs</cc-link>.`,
@@ -897,6 +898,11 @@ export const translations = {
   'cc-feature-list.status.preview': `Preview`,
   'cc-feature-list.title': `Experimental Features`,
   //#endregion
+  //#region cc-fs-bucket-dashboard
+  'cc-fs-bucket-dashboard.danger-zone.ftp-app': /** @param {{href: string}} _ */ ({ href }) =>
+    sanitize`You can't delete the FS-Bucket of a PHP FTP application. You have to delete <cc-link href="${href}">the application</cc-link>.`,
+  'cc-fs-bucket-dashboard.danger-zone.git-warning': `Also, do not forget to delete the bucket.json file from your GIT / FTP repository. It can lead you to future mistakes.`,
+  //#endregion
   //#region cc-grafana-info
   'cc-grafana-info.disable-description': `Disabling Grafana will delete and end all accesses to this Grafana organisation. You will still be able to create another one.`,
   'cc-grafana-info.disable-title': `Disable Grafana`,
@@ -1094,6 +1100,10 @@ export const translations = {
   'cc-invoice-table.total.label': `Total`,
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
+  //#endregion
+  //#region cc-keycloak-dashboard
+  'cc-keycloak-dashboard.billing': () =>
+    sanitize`Keycloak, built with <cc-link href="https://please-open.it/">Please Open It</cc-link>, is billed based on its underlying resources (Java application, PostgreSQL database, FS Bucket), plus a price per monthly active user that decreases by tier. The first 100 monthly active users are included.`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Select a key in the list to get its content`,
@@ -1400,6 +1410,18 @@ export const translations = {
   'cc-map.error.icon-a11y-name': `Warning`,
   'cc-map.no-points': `No data to display on the map right now.`,
   //#endregion
+  //#region cc-materia-kv-dashboard
+  'cc-materia-kv-dashboard.billing': () =>
+    sanitize`Materia KV uses our next generation of serverless distributed database, synchronously-replicated.<br>Free of charge during testing phases, it will be available on a pay-as-you-go flexible pricing.<br> Develop with ease, it's compatible with third-party protocols, such as Redis.`,
+  //#endregion
+  //#region cc-matomo-dashboard
+  'cc-matomo-dashboard.billing': () =>
+    sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  //#endregion
+  //#region cc-metabase-dashboard
+  'cc-metabase-dashboard.billing': () =>
+    sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  //#endregion
   //#region cc-network-group-dashboard
   'cc-network-group-dashboard.danger-zone.btn': `Delete Network Group`,
   'cc-network-group-dashboard.danger-zone.desc': () =>
@@ -1661,6 +1683,10 @@ export const translations = {
   'cc-orga-member-list.main-heading': `Manage organisation members`,
   'cc-orga-member-list.no-result': `No results matching your criteria.`,
   //#endregion
+  //#region cc-otoroshi-dashboard
+  'cc-otoroshi-dashboard.billing': () =>
+    sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({
     orgaName,
@@ -1691,6 +1717,12 @@ export const translations = {
   //#region cc-plan-picker
   'cc-plan-picker.legend': `Select your plan`,
   'cc-plan-picker.legend.customize': `Customize your plan`,
+  //#endregion
+  //#region cc-postgresql-dashboard
+  'cc-postgresql-dashboard.replication.contact-support': `Contact support`,
+  'cc-postgresql-dashboard.replication.content': () =>
+    sanitize`Replication setup isn't yet available from the API or the Console. To create and configure PostgreSQL replicas, contact your sales representative or Clever Cloud support.<br>See more information about it and how to do it without the Console <cc-link href="${getDocUrl('/deploy/databases/postgresql/#replication')}">in the documentation</cc-link>.`,
+  'cc-postgresql-dashboard.replication.heading': `Database replication`,
   //#endregion
   //#region cc-pricing-estimation
   'cc-pricing-estimation.count.label': /** @param {{productCount: number}} _ */ ({ productCount }) =>

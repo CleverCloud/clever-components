@@ -1,7 +1,6 @@
 import './cc-env-var-form.js';
 // Load smart definition, so we can use it in the Markdown docs
 import { makeStory, storyWait } from '../../stories/lib/make-story.js';
-import './cc-env-var-form.smart-config-provider.js';
 import './cc-env-var-form.smart-env-var-addon.js';
 import './cc-env-var-form.smart-exposed-config.js';
 

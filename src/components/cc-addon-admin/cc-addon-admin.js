@@ -118,11 +118,21 @@ export class CcAddonAdmin extends LitElement {
    * @param {PropertyValues<CcAddonAdmin>} changedProperties
    */
   willUpdate(changedProperties) {
-    if (changedProperties.has('state') && 'name' in this.state) {
+    if (!changedProperties.has('state')) {
+      return;
+    }
+
+    // Fields are only reset when the actual name / tags change.
+    // This way, what the user typed is kept while saving and when saving fails.
+    const previousState = changedProperties.get('state');
+    const previousName = previousState != null && 'name' in previousState ? previousState.name : null;
+    const previousTags = previousState != null && 'tags' in previousState ? previousState.tags : null;
+
+    if ('name' in this.state && this.state.name !== previousName) {
       this._name = this.state.name;
     }
 
-    if (changedProperties.has('state') && 'tags' in this.state) {
+    if ('tags' in this.state && this.state.tags !== previousTags) {
       this._tags = this.state.tags;
     }
   }
