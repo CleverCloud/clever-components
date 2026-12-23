@@ -1193,6 +1193,9 @@ export const translations = {
   'cc-keycloak-dashboard.doc-link': `Keycloak - Documentation`,
   'cc-keycloak-dashboard.monthly-active-users.heading': `Utilisateurs actifs mensuels`,
   //#endregion
+  //#region cc-kms-dashboard
+  'cc-kms-dashboard.doc-link': `KMS - Documentation`,
+  //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Sélectionnez une clé pour en récupérer le contenu`,
   'cc-kv-explorer.details.unsupported': `Le type de la clé sélectionnée n'est pas supporté`,
