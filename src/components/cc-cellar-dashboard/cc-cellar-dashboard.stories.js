@@ -61,6 +61,23 @@ const loadedItem = {
 
 export const defaultStory = makeStory(conf, { items: [loadedItem] });
 
+export const dataLoadedWithEmptyStorage = makeStory(conf, {
+  items: [
+    {
+      ...loadedItem,
+      infoState: {
+        type: 'loaded',
+        creationDate: info.creationDate,
+        bucketCount: 0,
+        objectCount: 0,
+        inboundTraffic: 0,
+        outboundTraffic: 0,
+        usedSpace: 0,
+      },
+    },
+  ],
+});
+
 export const dataLoadedWithNotice = makeStory(conf, {
   items: [
     {

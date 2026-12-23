@@ -572,6 +572,18 @@ export const translations = {
   'cc-cellar-bucket-list.success.bucket-deleted': /** @param {{bucketName: string}} _ */ ({ bucketName }) =>
     `Le bucket ${bucketName} a été supprimé avec succès`,
   //#endregion
+  //#region cc-cellar-dashboard
+  'cc-cellar-dashboard.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 1),
+  'cc-cellar-dashboard.content.buckets': `Buckets`,
+  'cc-cellar-dashboard.content.heading': `Contenu`,
+  'cc-cellar-dashboard.content.objects': `Objets`,
+  'cc-cellar-dashboard.doc-link': `Cellar - Documentation`,
+  'cc-cellar-dashboard.storage.heading': `Stockage utilisé`,
+  'cc-cellar-dashboard.storage.size': `Taille`,
+  'cc-cellar-dashboard.traffic.heading': `Trafic`,
+  'cc-cellar-dashboard.traffic.inbound': `Entrant`,
+  'cc-cellar-dashboard.traffic.outbound': `Sortant`,
+  //#endregion
   //#region cc-cellar-explorer
   'cc-cellar-explorer.error': `Une erreur est survenue pendant le chargement de l'explorateur Cellar. Rechargez la page ou réessayez plus tard.`,
   //#endregion

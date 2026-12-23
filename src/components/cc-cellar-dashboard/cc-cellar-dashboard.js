@@ -1,18 +1,24 @@
 import { css, html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { iconRemixInformationFill as iconInfo } from '../../assets/cc-remix.icons.js';
 import { getDocUrl } from '../../lib/dev-hub-url.js';
 import { fakeString } from '../../lib/fake-strings.js';
+import { skeletonStyles } from '../../styles/skeleton.js';
 import { i18n } from '../../translations/translation.js';
 import '../cc-addon-admin/cc-addon-admin.js';
 import '../cc-addon-credentials/cc-addon-credentials.js';
 import '../cc-addon-header/cc-addon-header.js';
-import '../cc-addon-info/cc-addon-info.js';
+import '../cc-block/cc-block.js';
+import '../cc-info-list/cc-info-list.js';
+import '../cc-link/cc-link.js';
+import '../cc-notice/cc-notice.js';
+import '../cc-product-feature-list/cc-product-feature-list.js';
 
 /**
- * @import { CellarCredentials, CellarDashboardCredentialsState, CellarDashboardHeaderState, CellarDashboardInfoState } from './cc-cellar-dashboard.types.js'
+ * @import { CellarCredentials, CellarDashboardCredentialsState, CellarDashboardHeaderState, CellarDashboardInfoState, CellarInfo } from './cc-cellar-dashboard.types.js'
  * @import { AddonAdminState } from '../cc-addon-admin/cc-addon-admin.types.js'
  * @import { AddonCredentialsState } from '../cc-addon-credentials/cc-addon-credentials.types.js'
  * @import { CcAddonHeaderState, CcAddonHeaderStateLoading } from '../cc-addon-header/cc-addon-header.types.js'
- * @import { AddonInfoState, AddonInfoStateLoading } from '../cc-addon-info/cc-addon-info.types.js'
  */
 
 /** @type {CcAddonHeaderStateLoading} */
@@ -21,13 +27,14 @@ const SKELETON_HEADER_STATE = {
   openLinks: [{ url: fakeString(15), name: fakeString(15) }],
 };
 
-/** @type {AddonInfoStateLoading} */
-const SKELETON_INFO_STATE = {
-  type: 'loading',
-  creationDate: '2025-08-06 15:03:00',
-  totalContent: { buckets: 1, objects: 100 },
-  traffic: { inbound: 134217728, outbound: 134217728 },
-  usedSpaces: { size: 134217728 },
+/** @type {CellarInfo} */
+const SKELETON_INFO = {
+  creationDate: '2025-08-06T15:03:00Z',
+  bucketCount: 1,
+  objectCount: 100,
+  inboundTraffic: 134217728,
+  outboundTraffic: 134217728,
+  usedSpace: 134217728,
 };
 
 /** @type {CellarCredentials} */
@@ -92,24 +99,6 @@ export class CcCellarDashboard extends LitElement {
     };
   }
 
-  /** @returns {AddonInfoState} */
-  _getInfoState() {
-    if (this.infoState.type === 'error') {
-      return { type: 'error' };
-    }
-    if (this.infoState.type === 'loading') {
-      return SKELETON_INFO_STATE;
-    }
-
-    return {
-      type: this.infoState.type,
-      creationDate: this.infoState.creationDate,
-      totalContent: { buckets: this.infoState.bucketCount, objects: this.infoState.objectCount },
-      traffic: { inbound: this.infoState.inboundTraffic, outbound: this.infoState.outboundTraffic },
-      usedSpaces: { size: this.infoState.usedSpace },
-    };
-  }
-
   /** @returns {AddonCredentialsState} */
   _getCredentialsState() {
     if (this.credentialsState.type === 'error') {
@@ -133,26 +122,99 @@ export class CcCellarDashboard extends LitElement {
     };
   }
 
-  render() {
-    const docLink = { text: i18n('cc-addon-info.doc-link.cellar'), href: getDocUrl('/addons/cellar') };
+  /** @param {CellarInfo} info */
+  _getFeatures(info) {
+    return {
+      content: [
+        {
+          label: i18n('cc-cellar-dashboard.content.buckets'),
+          value: i18n('cc-addon-dashboard.type.number', { number: info.bucketCount }),
+        },
+        {
+          label: i18n('cc-cellar-dashboard.content.objects'),
+          value: i18n('cc-addon-dashboard.type.number', { number: info.objectCount }),
+        },
+      ],
+      traffic: [
+        {
+          label: i18n('cc-cellar-dashboard.traffic.inbound'),
+          value: i18n('cc-cellar-dashboard.bytes', { bytes: info.inboundTraffic }),
+        },
+        {
+          label: i18n('cc-cellar-dashboard.traffic.outbound'),
+          value: i18n('cc-cellar-dashboard.bytes', { bytes: info.outboundTraffic }),
+        },
+      ],
+      storage: [
+        {
+          label: i18n('cc-cellar-dashboard.storage.size'),
+          value: i18n('cc-cellar-dashboard.bytes', { bytes: info.usedSpace }),
+        },
+      ],
+    };
+  }
 
+  render() {
     return html`
       <cc-addon-header .state=${this._getHeaderState()}></cc-addon-header>
       <slot name="notices"></slot>
-      <cc-addon-info .docLink=${docLink} .state=${this._getInfoState()}></cc-addon-info>
+      ${this._renderInfo(this.infoState)}
       <cc-addon-credentials .state=${this._getCredentialsState()}></cc-addon-credentials>
       <cc-addon-admin no-danger-zone-backup-text no-danger-zone-vm-text .state=${this.adminState}></cc-addon-admin>
     `;
   }
 
+  /** @param {CellarDashboardInfoState} infoState */
+  _renderInfo(infoState) {
+    if (infoState.type === 'error') {
+      return html`<cc-notice intent="warning" message=${i18n('cc-addon-dashboard.info.error')}></cc-notice>`;
+    }
+
+    const skeleton = infoState.type === 'loading';
+    const info = skeleton ? SKELETON_INFO : infoState;
+    const features = this._getFeatures(info);
+
+    return html`
+      <cc-block>
+        <div slot="header-title">${i18n('cc-addon-dashboard.info.heading')}</div>
+        <cc-info-list slot="content">
+          <cc-info-row label=${i18n('cc-addon-dashboard.creation-date.heading')}>
+            <p class=${classMap({ skeleton })}>
+              ${i18n('cc-addon-dashboard.creation-date.value', { date: info.creationDate })}
+            </p>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-cellar-dashboard.content.heading')}>
+            <cc-product-feature-list ?skeleton=${skeleton} .features=${features.content}></cc-product-feature-list>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-cellar-dashboard.traffic.heading')}>
+            <cc-product-feature-list ?skeleton=${skeleton} .features=${features.traffic}></cc-product-feature-list>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-cellar-dashboard.storage.heading')}>
+            <cc-product-feature-list ?skeleton=${skeleton} .features=${features.storage}></cc-product-feature-list>
+          </cc-info-row>
+        </cc-info-list>
+        <div slot="footer-right">
+          <cc-link href=${getDocUrl('/addons/cellar')} .icon=${iconInfo}
+            >${i18n('cc-cellar-dashboard.doc-link')}</cc-link
+          >
+        </div>
+      </cc-block>
+    `;
+  }
+
   static get styles() {
     return [
+      skeletonStyles,
       // language=CSS
       css`
         :host {
           display: grid;
           gap: var(--cc-spacing-7, 1.5em);
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .skeleton {
+          background-color: #bbb;
         }
       `,
     ];

@@ -561,6 +561,18 @@ export const translations = {
   'cc-cellar-bucket-list.success.bucket-deleted': /** @param {{bucketName: string}} _ */ ({ bucketName }) =>
     `Bucket ${bucketName} deleted successfully`,
   //#endregion
+  //#region cc-cellar-dashboard
+  'cc-cellar-dashboard.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 1),
+  'cc-cellar-dashboard.content.buckets': `Buckets`,
+  'cc-cellar-dashboard.content.heading': `Content`,
+  'cc-cellar-dashboard.content.objects': `Objects`,
+  'cc-cellar-dashboard.doc-link': `Cellar - Documentation`,
+  'cc-cellar-dashboard.storage.heading': `Used storage`,
+  'cc-cellar-dashboard.storage.size': `Size`,
+  'cc-cellar-dashboard.traffic.heading': `Traffic`,
+  'cc-cellar-dashboard.traffic.inbound': `Inbound`,
+  'cc-cellar-dashboard.traffic.outbound': `Outbound`,
+  //#endregion
   //#region cc-cellar-explorer
   'cc-cellar-explorer.error': `Something went wrong while loading the explorer. Refresh the page or try again later.`,
   //#endregion
