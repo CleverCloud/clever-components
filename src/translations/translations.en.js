@@ -1180,6 +1180,8 @@ export const translations = {
   //#region cc-keycloak-dashboard
   'cc-keycloak-dashboard.billing': () =>
     sanitize`Keycloak, built with <cc-link href="https://please-open.it/">Please Open It</cc-link>, is billed based on its underlying resources (Java application, PostgreSQL database, FS Bucket), plus a price per monthly active user that decreases by tier. The first 100 monthly active users are included.`,
+  'cc-keycloak-dashboard.doc-link': `Keycloak - Documentation`,
+  'cc-keycloak-dashboard.monthly-active-users.heading': `Monthly active users`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Select a key in the list to get its content`,

@@ -33,7 +33,7 @@ const header = {
 /** @type {KeycloakInfo} */
 const info = {
   version: {
-    stateType: 'up-to-date',
+    type: 'up-to-date',
     installed: '26.3.0',
     latest: '26.3.0',
   },
@@ -98,7 +98,7 @@ export const dataLoadedWithUpdateAvailable = makeStory(conf, {
         type: 'loaded',
         ...info,
         version: {
-          stateType: 'update-available',
+          type: 'update-available',
           installed: '26.2.5',
           available: ['26.3.0', '26.2.6'],
           latest: '26.3.0',
@@ -107,6 +107,10 @@ export const dataLoadedWithUpdateAvailable = makeStory(conf, {
       },
     },
   ],
+});
+
+export const dataLoadedWithoutGrafana = makeStory(conf, {
+  items: [{ ...loadedItem, infoState: { type: 'loaded', ...info, grafanaUrl: null, monthlyActiveUsers: 0 } }],
 });
 
 export const dataLoadedWithNetworkGroupEnabled = makeStory(conf, {

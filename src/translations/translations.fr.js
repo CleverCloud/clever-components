@@ -1190,6 +1190,8 @@ export const translations = {
   //#region cc-keycloak-dashboard
   'cc-keycloak-dashboard.billing': () =>
     sanitize`Keycloak, conçu avec <cc-link href="https://please-open.it/">Please Open It</cc-link>, est facturé selon ses ressources sous-jacentes (application Java, base PostgreSQL, FS Bucket), auxquelles s'ajoute un prix par utilisateur actif mensuel, dégressif par palier. Les 100 premiers utilisateurs actifs mensuels sont inclus.`,
+  'cc-keycloak-dashboard.doc-link': `Keycloak - Documentation`,
+  'cc-keycloak-dashboard.monthly-active-users.heading': `Utilisateurs actifs mensuels`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Sélectionnez une clé pour en récupérer le contenu`,
