@@ -1533,7 +1533,12 @@ export const translations = {
   'cc-network-group-dashboard.danger-zone.heading': `Zone de danger`,
   'cc-network-group-dashboard.delete.error': `Une erreur est survenue pendant la suppression du Network Group`,
   'cc-network-group-dashboard.delete.success': `Le Network Group a été supprimé avec succès`,
+  'cc-network-group-dashboard.description.heading': `Description`,
   'cc-network-group-dashboard.doc-link.text': `Network Groups - Documentation`,
+  'cc-network-group-dashboard.last-ip.heading': `Dernière IP`,
+  'cc-network-group-dashboard.number-of-members.heading': `Nombre de membres`,
+  'cc-network-group-dashboard.number-of-peers.heading': `Nombre de pairs`,
+  'cc-network-group-dashboard.subnet.heading': `Sous-réseau`,
   //#endregion
   //#region cc-network-group-list
   'cc-network-group-list.cli.content.create-command': `Créer un Network Group\u00A0:`,
