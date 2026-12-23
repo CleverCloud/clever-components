@@ -72,7 +72,8 @@ export interface KeycloakInfo {
   creationDate: string;
   // `null` when Grafana is disabled
   grafanaUrl: string | null;
-  monthlyActiveUsers: number;
+  // `null` when the API does not provide it
+  monthlyActiveUsers: number | null;
   javaAppUrl: string;
   postgresqlUrl: string;
   fsBucketUrl: string;

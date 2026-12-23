@@ -122,7 +122,7 @@ defineSmartComponent({
           version: formatVersionState(versionInfo),
           creationDate: addon.createdAt,
           grafanaUrl,
-          monthlyActiveUsers: keycloak.monthlyActiveUsers,
+          monthlyActiveUsers: keycloak.monthlyActiveUsers ?? null,
           javaAppUrl: appOverviewUrlPattern.replace(':id', javaAppId),
           postgresqlUrl: addonDashboardUrlPattern.replace(':id', pgsqlId),
           fsBucketUrl: addonDashboardUrlPattern.replace(':id', fsbucketId),

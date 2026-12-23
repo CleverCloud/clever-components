@@ -224,11 +224,15 @@ export class CcKeycloakDashboard extends LitElement {
           <cc-info-row label=${i18n('cc-addon-dashboard.billing.heading')}>
             <p>${i18n('cc-keycloak-dashboard.billing')}</p>
           </cc-info-row>
-          <cc-info-row label=${i18n('cc-keycloak-dashboard.monthly-active-users.heading')}>
-            <cc-product-feature-value ?skeleton=${skeleton}>
-              ${i18n('cc-addon-dashboard.type.number', { number: info.monthlyActiveUsers })}
-            </cc-product-feature-value>
-          </cc-info-row>
+          ${info.monthlyActiveUsers != null
+            ? html`
+                <cc-info-row label=${i18n('cc-keycloak-dashboard.monthly-active-users.heading')}>
+                  <cc-product-feature-value ?skeleton=${skeleton}>
+                    ${i18n('cc-addon-dashboard.type.number', { number: info.monthlyActiveUsers })}
+                  </cc-product-feature-value>
+                </cc-info-row>
+              `
+            : ''}
           <cc-info-row label=${i18n('cc-addon-dashboard.resources.heading')}>
             <ul class="resources">
               ${resources.map(
