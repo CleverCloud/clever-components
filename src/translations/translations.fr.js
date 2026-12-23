@@ -1421,6 +1421,44 @@ export const translations = {
   'cc-materia-kv-dashboard.billing': `Materia KV utilise notre base de données serverless distribuée nouvelle génération, répliquée de manière synchrone. Gratuite pendant ses phases de test, elle sera proposée avec une tarification flexible, facturée à l'usage. Développez sans effort, elle est compatible avec des protocoles tiers, tel que celui de Redis.`,
   'cc-materia-kv-dashboard.doc-link': `Materia KV - Documentation`,
   //#endregion
+  //#region cc-materia-ts-dashboard
+  'cc-materia-ts-dashboard.active-series.dialog.desc': `Le nombre maximal de séries distinctes dans lesquelles cet add-on peut écrire au cours d'un mois calendaire (UTC).`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.estimate': `Le décompte est une estimation.`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.refused': `Une fois atteint, l'écriture dans une nouvelle série est refusée ; les séries déjà alimentées continuent d'accepter des points.`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.reset': `Le décompte repart à zéro le 1er de chaque mois.`,
+  'cc-materia-ts-dashboard.active-series.heading': `Séries distinctes autorisées utilisées`,
+  'cc-materia-ts-dashboard.active-series.usage': /** @param {{used: number|null, limit: number}} _ */ ({
+    used,
+    limit,
+  }) => `${used != null ? formatNumber(lang, used) : '-'} / ${formatNumber(lang, limit)}`,
+  'cc-materia-ts-dashboard.active-series.warning': `Vous devez nettoyer vos séries ou augmenter la limite`,
+  'cc-materia-ts-dashboard.doc-link': `Materia TS - Documentation`,
+  'cc-materia-ts-dashboard.endpoints.doc-link': `Documentation`,
+  'cc-materia-ts-dashboard.endpoints.doc-link.a11y-desc': /** @param {{endpoint: string}} _ */ ({ endpoint }) =>
+    `Documentation - ${endpoint}`,
+  'cc-materia-ts-dashboard.endpoints.error': `Une erreur est survenue pendant le chargement des endpoints`,
+  'cc-materia-ts-dashboard.endpoints.heading': `Endpoints`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc': `Le nombre de points que cet add-on peut écrire par jour, appliqué comme un débit régulier : 86 400 points par jour font un point par seconde.`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc.no-burst': `Ce n'est pas un budget journalier : les points non utilisés ne s'accumulent pas et ne peuvent pas être envoyés plus tard d'un coup.`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc.throttled': `Au-delà de ce débit, les écritures sont ralenties, puis refusées.`,
+  'cc-materia-ts-dashboard.points-per-day.heading': `Points écrits par jour`,
+  'cc-materia-ts-dashboard.points-per-day.usage': /** @param {{used: number|null, limit: number}} _ */ ({
+    used,
+    limit,
+  }) => `${used != null ? formatNumberUnit(used) : '-'} / ${formatNumberUnit(limit)}`,
+  'cc-materia-ts-dashboard.points-per-day.warning': `Vous devez attendre 24h ou augmenter la limite`,
+  'cc-materia-ts-dashboard.quota.configure': `Configurer`,
+  'cc-materia-ts-dashboard.quota.configure.a11y-name': /** @param {{quota: string}} _ */ ({ quota }) =>
+    `Configurer - ${quota}`,
+  'cc-materia-ts-dashboard.quota.dialog.error.not-integer': `Saisissez un nombre entier.`,
+  'cc-materia-ts-dashboard.quota.dialog.help': /** @param {{min: number, max: number}} _ */ ({ min, max }) =>
+    `Entre ${formatNumber(lang, min)} et ${formatNumber(lang, max)}`,
+  'cc-materia-ts-dashboard.quota.dialog.submit': `Modifier la limite`,
+  'cc-materia-ts-dashboard.quota.percent': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    formatPercent(lang, ratio, { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
+  'cc-materia-ts-dashboard.quota.update.error': `Une erreur est survenue pendant la modification de la limite.`,
+  'cc-materia-ts-dashboard.quota.update.success': `La limite a été modifiée.`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,

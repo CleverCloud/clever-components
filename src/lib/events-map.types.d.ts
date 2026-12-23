@@ -133,6 +133,7 @@ import {
   CcMapMarkerEnterEvent,
   CcMapMarkerLeaveEvent,
 } from '../components/cc-map/cc-map.events.js';
+import { CcMateriaTsQuotaChangeEvent } from '../components/cc-materia-ts-dashboard/cc-materia-ts-dashboard.events.js';
 import {
   CcNetworkGroupDeleteEvent,
   CcNetworkGroupWasDeletedEvent,
@@ -337,6 +338,7 @@ declare global {
     'cc-map-marker-click': CcMapMarkerClickEvent;
     'cc-map-marker-enter': CcMapMarkerEnterEvent;
     'cc-map-marker-leave': CcMapMarkerLeaveEvent;
+    'cc-materia-ts-quota-change': CcMateriaTsQuotaChangeEvent;
     'cc-multi-select': CcMultiSelectEvent;
     'cc-network-group-delete': CcNetworkGroupDeleteEvent;
     'cc-network-group-link': CcNetworkGroupLinkEvent;
