@@ -1504,6 +1504,7 @@ export const translations = {
   //#endregion
   //#region cc-materia-kv-dashboard
   'cc-materia-kv-dashboard.billing': `Materia KV utilise notre base de données serverless distribuée nouvelle génération, répliquée de manière synchrone. Gratuite pendant ses phases de test, elle sera proposée avec une tarification flexible, facturée à l'usage. Développez sans effort, elle est compatible avec des protocoles tiers, tel que celui de Redis.`,
+  'cc-materia-kv-dashboard.doc-link': `Materia KV - Documentation`,
   //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>

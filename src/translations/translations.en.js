@@ -1494,6 +1494,7 @@ export const translations = {
   //#region cc-materia-kv-dashboard
   'cc-materia-kv-dashboard.billing': () =>
     sanitize`Materia KV uses our next generation of serverless distributed database, synchronously-replicated.<br>Free of charge during testing phases, it will be available on a pay-as-you-go flexible pricing.<br> Develop with ease, it's compatible with third-party protocols, such as Redis.`,
+  'cc-materia-kv-dashboard.doc-link': `Materia KV - Documentation`,
   //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
