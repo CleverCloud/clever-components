@@ -1449,6 +1449,35 @@ export const translations = {
   'cc-materia-ts-dashboard.quota.update.error': `Something went wrong while updating the limit.`,
   'cc-materia-ts-dashboard.quota.update.success': `The limit has been updated.`,
   //#endregion
+  //#region cc-materia-ts-token-list
+  'cc-materia-ts-token-list.automatic-renewal': `Automatic renewal`,
+  'cc-materia-ts-token-list.description': `This read/write pair is automatically injected, in the form of environment variables, into linked applications. Clever Cloud ensures that they are updated.`,
+  'cc-materia-ts-token-list.dialog.heading': `Configure automatic renewal`,
+  'cc-materia-ts-token-list.dialog.input.help': /** @param {{ min: number, max: number }} _ */ ({ min, max }) =>
+    `Between ${formatNumber(lang, min)} and ${formatNumber(lang, max)} days. The previous tokens remain valid until they expire, so your linked applications have time to switch to the new ones.`,
+  'cc-materia-ts-token-list.dialog.input.label': `Days before expiration`,
+  'cc-materia-ts-token-list.dialog.submit': `Save`,
+  'cc-materia-ts-token-list.dialog.warning': `Each renewal redeploys the linked applications. The earlier the renewal, the more often it happens. If the tokens already expire within the number of days you choose, they will be renewed within a few minutes.`,
+  'cc-materia-ts-token-list.doc-link': `Materia TS - Documentation`,
+  'cc-materia-ts-token-list.error': `Something went wrong while loading the managed token`,
+  'cc-materia-ts-token-list.heading': `Managed token`,
+  'cc-materia-ts-token-list.last-renewal.label': `Last renewal`,
+  'cc-materia-ts-token-list.last-renewal.never': `Never`,
+  'cc-materia-ts-token-list.last-renewal.value': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.next-renewal.label': `Next renewal`,
+  'cc-materia-ts-token-list.next-renewal.never': `Never`,
+  'cc-materia-ts-token-list.next-renewal.value': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.read-token.label': `Reading token`,
+  'cc-materia-ts-token-list.renewal-period.configure': `Configure`,
+  'cc-materia-ts-token-list.renewal-period.configure.a11y-name': `Configure automatic renewal`,
+  'cc-materia-ts-token-list.renewal-period.label': `Automatic renewal`,
+  'cc-materia-ts-token-list.renewal-period.update.error': `Something went wrong while updating automatic renewal`,
+  'cc-materia-ts-token-list.renewal-period.update.success': `Automatic renewal has been updated`,
+  'cc-materia-ts-token-list.renewal-period.update.token-refresh-error': `Automatic renewal has been updated, but the tokens could not be refreshed. Reload the page to see the latest tokens`,
+  'cc-materia-ts-token-list.renewal-period.value': /** @param {{ days: number }} _ */ ({ days }) =>
+    `${formatNumber(lang, days)} ${plural(days, 'day')} before expiration`,
+  'cc-materia-ts-token-list.write-token.label': `Writing token`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,

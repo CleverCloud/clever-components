@@ -1459,6 +1459,35 @@ export const translations = {
   'cc-materia-ts-dashboard.quota.update.error': `Une erreur est survenue pendant la modification de la limite.`,
   'cc-materia-ts-dashboard.quota.update.success': `La limite a été modifiée.`,
   //#endregion
+  //#region cc-materia-ts-token-list
+  'cc-materia-ts-token-list.automatic-renewal': `Renouvellement automatique`,
+  'cc-materia-ts-token-list.description': `Cette paire lecture/écriture est automatiquement injectée, sous forme de variables d'environnement, dans les applications liées. Clever Cloud se charge de les maintenir à jour.`,
+  'cc-materia-ts-token-list.dialog.heading': `Configurer le renouvellement automatique`,
+  'cc-materia-ts-token-list.dialog.input.help': /** @param {{ min: number, max: number }} _ */ ({ min, max }) =>
+    `Entre ${formatNumber(lang, min)} et ${formatNumber(lang, max)} jours. Les tokens précédents restent valides jusqu'à leur expiration, ce qui laisse le temps à vos applications liées d'utiliser les nouveaux.`,
+  'cc-materia-ts-token-list.dialog.input.label': `Nombre de jours avant expiration`,
+  'cc-materia-ts-token-list.dialog.submit': `Enregistrer`,
+  'cc-materia-ts-token-list.dialog.warning': `Chaque renouvellement redéploie les applications liées. Plus le renouvellement est anticipé, plus il est fréquent. Si les tokens expirent déjà dans le nombre de jours choisi, ils seront renouvelés d'ici quelques minutes.`,
+  'cc-materia-ts-token-list.doc-link': `Materia TS - Documentation`,
+  'cc-materia-ts-token-list.error': `Une erreur est survenue pendant le chargement du token managé`,
+  'cc-materia-ts-token-list.heading': `Token managé`,
+  'cc-materia-ts-token-list.last-renewal.label': `Dernier renouvellement`,
+  'cc-materia-ts-token-list.last-renewal.never': `Jamais`,
+  'cc-materia-ts-token-list.last-renewal.value': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.next-renewal.label': `Prochain renouvellement`,
+  'cc-materia-ts-token-list.next-renewal.never': `Jamais`,
+  'cc-materia-ts-token-list.next-renewal.value': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.read-token.label': `Token de lecture`,
+  'cc-materia-ts-token-list.renewal-period.configure': `Configurer`,
+  'cc-materia-ts-token-list.renewal-period.configure.a11y-name': `Configurer le renouvellement automatique`,
+  'cc-materia-ts-token-list.renewal-period.label': `Renouvellement automatique`,
+  'cc-materia-ts-token-list.renewal-period.update.error': `Une erreur est survenue pendant la modification du renouvellement automatique`,
+  'cc-materia-ts-token-list.renewal-period.update.success': `Le renouvellement automatique a été modifié`,
+  'cc-materia-ts-token-list.renewal-period.update.token-refresh-error': `Le renouvellement automatique a été modifié, mais les tokens n'ont pas pu être rafraîchis. Rechargez la page pour voir les derniers tokens`,
+  'cc-materia-ts-token-list.renewal-period.value': /** @param {{ days: number }} _ */ ({ days }) =>
+    `${formatNumber(lang, days)} ${plural(days, 'jour')} avant expiration`,
+  'cc-materia-ts-token-list.write-token.label': `Token d'écriture`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
