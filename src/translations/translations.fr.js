@@ -2036,6 +2036,9 @@ export const translations = {
   'cc-product-list.search-empty': `Aucun produit ne correspond à vos critères de recherche.`,
   'cc-product-list.search-label': `Chercher un produit`,
   //#endregion
+  //#region cc-pulsar-dashboard
+  'cc-pulsar-dashboard.doc-link': `Pulsar - Documentation`,
+  //#endregion
   //#region cc-range-selector
   'cc-range-selector.custom': `Personnaliser`,
   'cc-range-selector.error.empty': `Sélectionnez une valeur`,

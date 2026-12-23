@@ -2015,6 +2015,9 @@ export const translations = {
   'cc-product-list.search-empty': `No products matching your search criteria were found.`,
   'cc-product-list.search-label': `Search for a product`,
   //#endregion
+  //#region cc-pulsar-dashboard
+  'cc-pulsar-dashboard.doc-link': `Pulsar - Documentation`,
+  //#endregion
   //#region cc-range-selector
   'cc-range-selector.custom': `Customize`,
   'cc-range-selector.error.empty': `You must select a value`,
