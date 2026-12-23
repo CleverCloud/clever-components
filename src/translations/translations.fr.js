@@ -1519,6 +1519,9 @@ export const translations = {
   //#region cc-mongodb-dashboard
   'cc-mongodb-dashboard.doc-link': `MongoDB - Documentation`,
   //#endregion
+  //#region cc-mysql-dashboard
+  'cc-mysql-dashboard.doc-link': `MySQL - Documentation`,
+  //#endregion
   //#region cc-network-group-dashboard
   'cc-network-group-dashboard.danger-zone.btn': `Supprimer le Network Group`,
   'cc-network-group-dashboard.danger-zone.desc': () =>
