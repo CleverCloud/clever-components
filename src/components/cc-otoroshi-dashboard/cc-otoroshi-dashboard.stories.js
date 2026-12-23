@@ -15,7 +15,7 @@ const conf = { component: 'cc-otoroshi-dashboard' };
 /**
  * @import { CcOtoroshiDashboard } from './cc-otoroshi-dashboard.js'
  * @import { OtoroshiCredentials, OtoroshiHeader, OtoroshiInfo } from './cc-otoroshi-dashboard.types.js'
- * @import { AddonVersionStateUpdateAvailable } from '../cc-addon-info/cc-addon-info.types.js'
+ * @import { AddonVersionStateUpdateAvailable } from '../cc-addon-version/cc-addon-version.types.js'
  */
 
 /** @type {OtoroshiHeader} */
@@ -32,7 +32,7 @@ const header = {
 
 /** @type {OtoroshiInfo} */
 const info = {
-  version: { stateType: 'up-to-date', installed: '17.3.2', latest: '17.3.2' },
+  version: { type: 'up-to-date', installed: '17.3.2', latest: '17.3.2' },
   creationDate: '2025-06-15T10:30:00Z',
   grafanaUrl: 'https://grafana.example.com',
   scalabilityUrl: 'https://example.com/scalability',
@@ -46,7 +46,7 @@ const info = {
 
 /** @type {AddonVersionStateUpdateAvailable} */
 const updateAvailable = {
-  stateType: 'update-available',
+  type: 'update-available',
   installed: '17.3.1',
   available: ['17.3.2'],
   latest: '17.3.2',
@@ -128,7 +128,7 @@ export const updatingVersion = makeStory(conf, {
   items: [
     {
       ...loadedItem,
-      infoState: { type: 'loaded', ...info, version: { ...updateAvailable, stateType: 'requesting-update' } },
+      infoState: { type: 'loaded', ...info, version: { ...updateAvailable, type: 'requesting-update' } },
     },
   ],
 });

@@ -1791,6 +1791,7 @@ export const translations = {
   //#region cc-otoroshi-dashboard
   'cc-otoroshi-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  'cc-otoroshi-dashboard.doc-link': `Otoroshi - Documentation`,
   //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({

@@ -1781,6 +1781,7 @@ export const translations = {
   //#region cc-otoroshi-dashboard
   'cc-otoroshi-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  'cc-otoroshi-dashboard.doc-link': `Otoroshi - Documentation`,
   //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({
