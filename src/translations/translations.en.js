@@ -1411,6 +1411,44 @@ export const translations = {
     sanitize`Materia KV uses our next generation of serverless distributed database, synchronously-replicated.<br>Free of charge during testing phases, it will be available on a pay-as-you-go flexible pricing.<br> Develop with ease, it's compatible with third-party protocols, such as Redis.`,
   'cc-materia-kv-dashboard.doc-link': `Materia KV - Documentation`,
   //#endregion
+  //#region cc-materia-ts-dashboard
+  'cc-materia-ts-dashboard.active-series.dialog.desc': `The most distinct series this add-on can write to in a calendar month (UTC).`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.estimate': `The count is an estimate.`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.refused': `Once it is reached, writes to a new series are refused; series already written to keep accepting points.`,
+  'cc-materia-ts-dashboard.active-series.dialog.desc.reset': `The count restarts on the 1st of each month.`,
+  'cc-materia-ts-dashboard.active-series.heading': `Permitted separate series used`,
+  'cc-materia-ts-dashboard.active-series.usage': /** @param {{used: number|null, limit: number}} _ */ ({
+    used,
+    limit,
+  }) => `${used != null ? formatNumber(lang, used) : '-'} / ${formatNumber(lang, limit)}`,
+  'cc-materia-ts-dashboard.active-series.warning': `You need to clean your series or upgrade`,
+  'cc-materia-ts-dashboard.doc-link': `Materia TS - Documentation`,
+  'cc-materia-ts-dashboard.endpoints.doc-link': `Documentation`,
+  'cc-materia-ts-dashboard.endpoints.doc-link.a11y-desc': /** @param {{endpoint: string}} _ */ ({ endpoint }) =>
+    `Documentation - ${endpoint}`,
+  'cc-materia-ts-dashboard.endpoints.error': `Something went wrong while loading the endpoints`,
+  'cc-materia-ts-dashboard.endpoints.heading': `Endpoints`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc': `The number of data points this add-on can write per day, applied as a steady rate: 86,400 points per day is one point per second.`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc.no-burst': `It is not a daily budget: unused points do not add up and cannot be sent later in a burst.`,
+  'cc-materia-ts-dashboard.points-per-day.dialog.desc.throttled': `Writes above that rate are slowed down, then refused.`,
+  'cc-materia-ts-dashboard.points-per-day.heading': `Written points per day`,
+  'cc-materia-ts-dashboard.points-per-day.usage': /** @param {{used: number|null, limit: number}} _ */ ({
+    used,
+    limit,
+  }) => `${used != null ? formatNumberUnit(used) : '-'} / ${formatNumberUnit(limit)}`,
+  'cc-materia-ts-dashboard.points-per-day.warning': `You need to wait 24h or upgrade`,
+  'cc-materia-ts-dashboard.quota.configure': `Configure`,
+  'cc-materia-ts-dashboard.quota.configure.a11y-name': /** @param {{quota: string}} _ */ ({ quota }) =>
+    `Configure - ${quota}`,
+  'cc-materia-ts-dashboard.quota.dialog.error.not-integer': `Enter a whole number.`,
+  'cc-materia-ts-dashboard.quota.dialog.help': /** @param {{min: number, max: number}} _ */ ({ min, max }) =>
+    `Between ${formatNumber(lang, min)} and ${formatNumber(lang, max)}`,
+  'cc-materia-ts-dashboard.quota.dialog.submit': `Update the limit`,
+  'cc-materia-ts-dashboard.quota.percent': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    formatPercent(lang, ratio, { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
+  'cc-materia-ts-dashboard.quota.update.error': `Something went wrong while updating the limit.`,
+  'cc-materia-ts-dashboard.quota.update.success': `The limit has been updated.`,
+  //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
