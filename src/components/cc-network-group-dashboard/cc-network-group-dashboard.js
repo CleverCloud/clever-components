@@ -1,14 +1,20 @@
 import { css, html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { iconRemixInformationFill as iconInfo } from '../../assets/cc-remix.icons.js';
 import { getAssetUrl } from '../../lib/assets-url.js';
 import { getDocUrl } from '../../lib/dev-hub-url.js';
 import { fakeString } from '../../lib/fake-strings.js';
+import { isStringEmpty } from '../../lib/utils.js';
+import { skeletonStyles } from '../../styles/skeleton.js';
 import { i18n } from '../../translations/translation.js';
 import '../cc-addon-header/cc-addon-header.js';
-import '../cc-addon-info/cc-addon-info.js';
 import '../cc-block/cc-block.js';
 import '../cc-button/cc-button.js';
+import '../cc-clipboard/cc-clipboard.js';
 import '../cc-dialog-confirm-form/cc-dialog-confirm-form.js';
 import '../cc-dialog/cc-dialog.js';
+import '../cc-info-list/cc-info-list.js';
+import '../cc-link/cc-link.js';
 import '../cc-notice/cc-notice.js';
 import { CcNetworkGroupDeleteEvent } from './cc-network-group-dashboard.events.js';
 
@@ -20,8 +26,8 @@ const SKELETON_HEADER_STATE = {
   providerLogoUrl: getAssetUrl('logos/network-group.svg'),
 };
 
-const SKELETON_INFO_STATE = {
-  type: /** @type {const} */ ('loading'),
+/** @type {NetworkGroupDashboardInfoProperties} */
+const SKELETON_INFO = {
   description: fakeString(32),
   subnet: fakeString(6),
   lastIp: fakeString(6),
@@ -30,9 +36,8 @@ const SKELETON_INFO_STATE = {
 };
 
 /**
- * @import { NetworkGroupDashboardState } from './cc-network-group-dashboard.types.js'
+ * @import { NetworkGroupDashboardInfoProperties, NetworkGroupDashboardState } from './cc-network-group-dashboard.types.js'
  * @import { CcAddonHeaderState } from '../cc-addon-header/cc-addon-header.types.js'
- * @import { AddonInfoState } from '../cc-addon-info/cc-addon-info.types.js'
  * @import { PropertyValues } from 'lit'
  */
 
@@ -80,27 +85,6 @@ export class CcNetworkGroupDashboard extends LitElement {
     return SKELETON_HEADER_STATE;
   }
 
-  /**
-   * Returns the info state object for <cc-addon-info>.
-   *
-   * @param {NetworkGroupDashboardState} state
-   * @returns {AddonInfoState}
-   * @private
-   */
-  _getInfoState(state) {
-    if (state.type === 'loaded' || state.type === 'deleting') {
-      return {
-        type: 'loaded',
-        description: state.description,
-        subnet: state.subnet,
-        lastIp: state.lastIp,
-        numberOfMembers: state.numberOfMembers,
-        numberOfPeers: state.numberOfPeers,
-      };
-    }
-    return SKELETON_INFO_STATE;
-  }
-
   _onDeleteRequest() {
     this._isDeleteConfirmPending = true;
   }
@@ -133,16 +117,9 @@ export class CcNetworkGroupDashboard extends LitElement {
       `;
     }
 
-    const headerState = this._getHeaderState(this.state);
-    const infoState = this._getInfoState(this.state);
-    const docLink = {
-      href: getDocUrl('/develop/network-groups'),
-      text: i18n('cc-network-group-dashboard.doc-link.text'),
-    };
-
     return html`
-      <cc-addon-header .state="${headerState}"></cc-addon-header>
-      <cc-addon-info .state="${infoState}" .docLink="${docLink}"></cc-addon-info>
+      <cc-addon-header .state=${this._getHeaderState(this.state)}></cc-addon-header>
+      ${this._renderInfo(this.state)}
       <cc-block>
         <div class="danger-zone__heading" slot="header-title">
           ${i18n('cc-network-group-dashboard.danger-zone.heading')}
@@ -179,8 +156,66 @@ export class CcNetworkGroupDashboard extends LitElement {
     `;
   }
 
+  /** @param {Exclude<NetworkGroupDashboardState, {type: 'error'}>} state */
+  _renderInfo(state) {
+    const skeleton = state.type === 'loading';
+    const info = skeleton ? SKELETON_INFO : state;
+
+    return html`
+      <cc-block>
+        <div slot="header-title">${i18n('cc-addon-dashboard.info.heading')}</div>
+        <cc-info-list slot="content">
+          ${!isStringEmpty(info.description)
+            ? html`
+                <cc-info-row label=${i18n('cc-network-group-dashboard.description.heading')}>
+                  <p class=${classMap({ skeleton })}>${info.description}</p>
+                </cc-info-row>
+              `
+            : ''}
+          ${info.subnet != null
+            ? html`
+                <cc-info-row label=${i18n('cc-network-group-dashboard.subnet.heading')}>
+                  <span class=${classMap({ skeleton })}>${info.subnet}</span>
+                  ${!skeleton ? html`<cc-clipboard value=${info.subnet}></cc-clipboard>` : ''}
+                </cc-info-row>
+              `
+            : ''}
+          ${info.lastIp != null
+            ? html`
+                <cc-info-row label=${i18n('cc-network-group-dashboard.last-ip.heading')}>
+                  <span class=${classMap({ skeleton })}>${info.lastIp}</span>
+                  ${!skeleton ? html`<cc-clipboard value=${info.lastIp}></cc-clipboard>` : ''}
+                </cc-info-row>
+              `
+            : ''}
+          ${info.numberOfMembers != null
+            ? html`
+                <cc-info-row label=${i18n('cc-network-group-dashboard.number-of-members.heading')}>
+                  <span class=${classMap({ skeleton })}>${info.numberOfMembers}</span>
+                </cc-info-row>
+              `
+            : ''}
+          ${info.numberOfPeers != null
+            ? html`
+                <cc-info-row label=${i18n('cc-network-group-dashboard.number-of-peers.heading')}>
+                  <span class=${classMap({ skeleton })}>${info.numberOfPeers}</span>
+                </cc-info-row>
+              `
+            : ''}
+        </cc-info-list>
+        <div slot="footer-right">
+          <cc-link href=${getDocUrl('/develop/network-groups')} .icon=${iconInfo}>
+            ${i18n('cc-network-group-dashboard.doc-link.text')}
+          </cc-link>
+        </div>
+      </cc-block>
+    `;
+  }
+
   static get styles() {
     return [
+      skeletonStyles,
+      // language=CSS
       css`
         :host {
           container-type: inline-size;
@@ -188,8 +223,12 @@ export class CcNetworkGroupDashboard extends LitElement {
           gap: var(--cc-spacing-7, 1.5em);
         }
 
+        .skeleton {
+          background-color: #bbb;
+        }
+
         .danger-zone__heading {
-          color: var(--cc-color-text-danger);
+          color: var(--cc-color-text-danger, #be242d);
         }
 
         .danger-zone__content {

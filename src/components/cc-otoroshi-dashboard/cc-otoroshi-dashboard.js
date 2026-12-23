@@ -1,20 +1,31 @@
 import { css, html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import {
+  iconRemixInformationFill as iconInfo,
+  iconRemixSettings_3Line as iconUpdate,
+} from '../../assets/cc-remix.icons.js';
 import { getAssetUrl } from '../../lib/assets-url.js';
 import { getDocUrl } from '../../lib/dev-hub-url.js';
 import { fakeString } from '../../lib/fake-strings.js';
+import { dashboardLinkStyles } from '../../styles/addon-dashboard.js';
+import { skeletonStyles } from '../../styles/skeleton.js';
 import { i18n } from '../../translations/translation.js';
 import '../cc-addon-admin/cc-addon-admin.js';
 import '../cc-addon-credentials/cc-addon-credentials.js';
 import '../cc-addon-header/cc-addon-header.js';
-import '../cc-addon-info/cc-addon-info.js';
+import '../cc-addon-version/cc-addon-version.js';
+import '../cc-block/cc-block.js';
+import '../cc-img/cc-img.js';
+import '../cc-info-list/cc-info-list.js';
+import '../cc-link/cc-link.js';
+import '../cc-notice/cc-notice.js';
 
 /**
- * @import { OtoroshiCredentials, OtoroshiDashboardCredentialsState, OtoroshiDashboardHeaderState, OtoroshiDashboardInfoState } from './cc-otoroshi-dashboard.types.js'
+ * @import { OtoroshiCredentials, OtoroshiDashboardCredentialsState, OtoroshiDashboardHeaderState, OtoroshiDashboardInfoState, OtoroshiInfo } from './cc-otoroshi-dashboard.types.js'
  * @import { AddonAdminState } from '../cc-addon-admin/cc-addon-admin.types.js'
  * @import { AddonCredentialNg } from '../cc-addon-credentials-content/cc-addon-credentials-content.types.js'
  * @import { AddonCredentialsState } from '../cc-addon-credentials/cc-addon-credentials.types.js'
  * @import { CcAddonHeaderState, CcAddonHeaderStateLoading } from '../cc-addon-header/cc-addon-header.types.js'
- * @import { AddonInfoState, AddonInfoStateLoading, LinkedService } from '../cc-addon-info/cc-addon-info.types.js'
  */
 
 const HEADER_ACTIONS = { restart: true, rebuildAndRestart: true };
@@ -28,17 +39,18 @@ const SKELETON_HEADER_STATE = {
   productStatus: fakeString(4),
 };
 
-/** @type {AddonInfoStateLoading} */
-const SKELETON_INFO_STATE = {
-  type: 'loading',
-  version: { stateType: 'up-to-date', installed: '0.0.0', latest: '0.0.0' },
+/** @type {OtoroshiInfo} */
+const SKELETON_INFO = {
+  version: { type: 'up-to-date', installed: '0.0.0', latest: '0.0.0' },
   creationDate: '2025-08-06 15:03:00',
-  openGrafanaLink: 'https://example.com',
-  openScalabilityLink: 'https://example.com',
-  linkedServices: [
-    { type: 'app', name: 'Java', logoUrl: null, link: 'https://example.com' },
-    { type: 'addon', name: 'Redis', logoUrl: null, link: 'https://example.com' },
-  ],
+  grafanaUrl: 'https://example.com',
+  scalabilityUrl: 'https://example.com',
+  javaAppUrl: 'https://example.com',
+  redisUrl: 'https://example.com',
+  cellarUrl: null,
+  pulsarUrl: null,
+  elasticsearchUrl: null,
+  postgresqlUrl: null,
 };
 
 /** @type {OtoroshiCredentials} */
@@ -107,45 +119,6 @@ export class CcOtoroshiDashboard extends LitElement {
     };
   }
 
-  /** @returns {AddonInfoState} */
-  _getInfoState() {
-    if (this.infoState.type === 'error') {
-      return { type: 'error' };
-    }
-    if (this.infoState.type === 'loading') {
-      return SKELETON_INFO_STATE;
-    }
-
-    /** @type {LinkedService[]} */
-    const services = [
-      { type: 'app', name: 'Java', logoUrl: getAssetUrl('/logos/java-jar.svg'), link: this.infoState.javaAppUrl },
-      { type: 'addon', name: 'Redis', logoUrl: getAssetUrl('/logos/redis.svg'), link: this.infoState.redisUrl },
-      { type: 'addon', name: 'Cellar', logoUrl: getAssetUrl('/logos/cellar.svg'), link: this.infoState.cellarUrl },
-      { type: 'addon', name: 'Pulsar', logoUrl: getAssetUrl('/logos/pulsar.svg'), link: this.infoState.pulsarUrl },
-      {
-        type: 'addon',
-        name: 'Elasticsearch',
-        logoUrl: getAssetUrl('/logos/elastic.svg'),
-        link: this.infoState.elasticsearchUrl,
-      },
-      {
-        type: 'addon',
-        name: 'PostgreSQL',
-        logoUrl: getAssetUrl('/logos/pgsql.svg'),
-        link: this.infoState.postgresqlUrl,
-      },
-    ];
-
-    return {
-      type: this.infoState.type,
-      version: this.infoState.version,
-      creationDate: this.infoState.creationDate,
-      openGrafanaLink: this.infoState.grafanaUrl,
-      openScalabilityLink: this.infoState.scalabilityUrl,
-      linkedServices: services.filter((service) => service.link != null),
-    };
-  }
-
   /** @returns {AddonCredentialsState} */
   _getCredentialsState() {
     if (this.credentialsState.type === 'error') {
@@ -188,27 +161,121 @@ export class CcOtoroshiDashboard extends LitElement {
   }
 
   render() {
-    const docLink = { text: i18n('cc-addon-info.doc-link.otoroshi'), href: getDocUrl('/addons/otoroshi') };
-
     return html`
       <cc-addon-header .state=${this._getHeaderState()}></cc-addon-header>
       <slot name="notices"></slot>
-      <cc-addon-info .docLink=${docLink} .state=${this._getInfoState()}>
-        <p slot="billing">${i18n('cc-otoroshi-dashboard.billing')}</p>
-      </cc-addon-info>
+      ${this._renderInfo(this.infoState)}
       <cc-addon-credentials .state=${this._getCredentialsState()}></cc-addon-credentials>
       <cc-addon-admin .state=${this.adminState}></cc-addon-admin>
     `;
   }
 
+  /** @param {OtoroshiDashboardInfoState} infoState */
+  _renderInfo(infoState) {
+    if (infoState.type === 'error') {
+      return html`<cc-notice intent="warning" message=${i18n('cc-addon-dashboard.info.error')}></cc-notice>`;
+    }
+
+    const skeleton = infoState.type === 'loading';
+    const info = skeleton ? SKELETON_INFO : infoState;
+    const resources = [
+      {
+        href: info.javaAppUrl,
+        logo: getAssetUrl('/logos/java-jar.svg'),
+        label: i18n('cc-addon-dashboard.service.name.app', { name: 'Java' }),
+      },
+      {
+        href: info.redisUrl,
+        logo: getAssetUrl('/logos/redis.svg'),
+        label: i18n('cc-addon-dashboard.service.name.addon', { name: 'Redis' }),
+      },
+      {
+        href: info.cellarUrl,
+        logo: getAssetUrl('/logos/cellar.svg'),
+        label: i18n('cc-addon-dashboard.service.name.addon', { name: 'Cellar' }),
+      },
+      {
+        href: info.pulsarUrl,
+        logo: getAssetUrl('/logos/pulsar.svg'),
+        label: i18n('cc-addon-dashboard.service.name.addon', { name: 'Pulsar' }),
+      },
+      {
+        href: info.elasticsearchUrl,
+        logo: getAssetUrl('/logos/elastic.svg'),
+        label: i18n('cc-addon-dashboard.service.name.addon', { name: 'Elasticsearch' }),
+      },
+      {
+        href: info.postgresqlUrl,
+        logo: getAssetUrl('/logos/pgsql.svg'),
+        label: i18n('cc-addon-dashboard.service.name.addon', { name: 'PostgreSQL' }),
+      },
+    ].filter(({ href }) => href != null);
+
+    return html`
+      <cc-block>
+        <div slot="header-title">${i18n('cc-addon-dashboard.info.heading')}</div>
+        <cc-info-list slot="content">
+          <cc-info-row label=${i18n('cc-addon-dashboard.version.heading')}>
+            <cc-addon-version .state=${info.version} ?skeleton=${skeleton}></cc-addon-version>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-addon-dashboard.creation-date.heading')}>
+            <p class=${classMap({ skeleton })}>
+              ${i18n('cc-addon-dashboard.creation-date.value', { date: info.creationDate })}
+            </p>
+          </cc-info-row>
+          ${info.grafanaUrl != null
+            ? html`
+                <cc-info-row label="Grafana">
+                  <cc-link href=${info.grafanaUrl} image=${getAssetUrl('/logos/grafana.svg')} ?skeleton=${skeleton}>
+                    ${i18n('cc-addon-dashboard.grafana.link')}
+                  </cc-link>
+                </cc-info-row>
+              `
+            : ''}
+          <cc-info-row label=${i18n('cc-addon-dashboard.scalability.heading')}>
+            <cc-link href=${info.scalabilityUrl} .icon=${iconUpdate} ?skeleton=${skeleton}>
+              ${i18n('cc-addon-dashboard.scalability.link')}
+            </cc-link>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-addon-dashboard.billing.heading')}>
+            <p>${i18n('cc-otoroshi-dashboard.billing')}</p>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-addon-dashboard.resources.heading')}>
+            <ul class="resources">
+              ${resources.map(
+                ({ href, logo, label }) => html`
+                  <li>
+                    <cc-img .src=${skeleton ? null : logo} ?skeleton=${skeleton}></cc-img>
+                    <cc-link href=${href} ?skeleton=${skeleton}>${skeleton ? fakeString(15) : label}</cc-link>
+                  </li>
+                `,
+              )}
+            </ul>
+          </cc-info-row>
+        </cc-info-list>
+        <div slot="footer-right">
+          <cc-link href=${getDocUrl('/addons/otoroshi')} .icon=${iconInfo}>
+            ${i18n('cc-otoroshi-dashboard.doc-link')}
+          </cc-link>
+        </div>
+      </cc-block>
+    `;
+  }
+
   static get styles() {
     return [
+      skeletonStyles,
+      dashboardLinkStyles,
       // language=CSS
       css`
         :host {
           display: grid;
           gap: var(--cc-spacing-7, 1.5em);
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .skeleton {
+          background-color: #bbb;
         }
       `,
     ];

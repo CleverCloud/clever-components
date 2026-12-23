@@ -13,7 +13,7 @@ title: '💡 Smart'
 </table>
 
 This smart component handles the whole dashboard.
-You don't need the smart components of `<cc-addon-header>`, `<cc-addon-info>`, `<cc-addon-credentials>` and `<cc-addon-admin>`.
+You don't need to load separate smart components for its blocks.
 
 ## 👋️ Events fired
 

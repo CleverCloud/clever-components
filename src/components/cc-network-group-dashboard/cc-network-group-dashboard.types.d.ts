@@ -1,12 +1,14 @@
 import { AddonHeaderBaseProperties } from '../cc-addon-header/cc-addon-header.types.js';
-import { AddonInfoStateBaseProperties } from '../cc-addon-info/cc-addon-info.types.js';
 
 export interface NetworkGroupDashboardHeaderProperties extends Pick<AddonHeaderBaseProperties, 'id' | 'name'> {}
 
-export interface NetworkGroupDashboardInfoProperties extends Pick<
-  AddonInfoStateBaseProperties,
-  'description' | 'subnet' | 'lastIp' | 'numberOfMembers' | 'numberOfPeers'
-> {}
+export interface NetworkGroupDashboardInfoProperties {
+  description?: string;
+  subnet?: string;
+  lastIp?: string;
+  numberOfMembers?: number;
+  numberOfPeers?: number;
+}
 
 export type NetworkGroupDashboardState =
   | NetworkGroupDashboardStateLoaded

@@ -6,7 +6,7 @@ import {
   AddonCredentialNgEnabled,
   AddonCredentialNgEnabling,
 } from '../cc-addon-credentials-content/cc-addon-credentials-content.types.js';
-import { AddonVersionState } from '../cc-addon-info/cc-addon-info.types.js';
+import { AddonVersionState } from '../cc-addon-version/cc-addon-version.types.js';
 
 // -- HEADER
 
@@ -72,7 +72,8 @@ export interface KeycloakInfo {
   creationDate: string;
   // `null` when Grafana is disabled
   grafanaUrl: string | null;
-  monthlyActiveUsers: number;
+  // `null` when the API does not provide it
+  monthlyActiveUsers: number | null;
   javaAppUrl: string;
   postgresqlUrl: string;
   fsBucketUrl: string;

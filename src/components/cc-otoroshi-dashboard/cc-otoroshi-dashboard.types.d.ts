@@ -5,7 +5,7 @@ import {
   AddonCredentialNgEnabled,
   AddonCredentialNgEnabling,
 } from '../cc-addon-credentials-content/cc-addon-credentials-content.types.js';
-import { AddonVersionState } from '../cc-addon-info/cc-addon-info.types.js';
+import { AddonVersionState } from '../cc-addon-version/cc-addon-version.types.js';
 
 export type OtoroshiDashboardHeaderState =
   | OtoroshiDashboardHeaderStateLoading

@@ -1,5 +1,5 @@
 import { Zone } from '@clevercloud/client/cc-api-commands/zone/zone.types.js';
-import { AddonVersionState } from '../cc-addon-info/cc-addon-info.types.js';
+import { AddonVersionState } from '../cc-addon-version/cc-addon-version.types.js';
 
 export type MetabaseDashboardHeaderState =
   | MetabaseDashboardHeaderStateLoading

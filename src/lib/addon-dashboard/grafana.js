@@ -1,37 +1,9 @@
 import { GetGrafanaCommand } from '@clevercloud/client/cc-api-commands/grafana/get-grafana-command.js';
 import { tolerateNotFound } from '@clevercloud/client/utils/error-utils.js';
-import { getDevHubUrl } from '../../lib/dev-hub-url.js';
 
 /**
  * @import { CcApiClient } from '@clevercloud/client/cc-api-client.js'
- * @import { AddonInfoStateLoaded } from './cc-addon-info.types.js'
- * @import { CheckKeycloakVersionCommandOutput } from '@clevercloud/client/cc-api-commands/keycloak/check-keycloak-version-command.types.js'
- * @import { CheckOtoroshiVersionCommandOutput } from '@clevercloud/client/cc-api-commands/otoroshi/check-otoroshi-version-command.types.js'
- * @import { CheckMetabaseVersionCommandOutput } from '@clevercloud/client/cc-api-commands/metabase/check-metabase-version-command.types.js'
- * @import { CheckMatomoVersionCommandOutput } from '@clevercloud/client/cc-api-commands/matomo/check-matomo-version-command.types.js'
  */
-
-/**
- * @param {CheckKeycloakVersionCommandOutput | CheckOtoroshiVersionCommandOutput | CheckMetabaseVersionCommandOutput | CheckMatomoVersionCommandOutput} operatorVersionInfo
- * @returns {AddonInfoStateLoaded['version']}
- **/
-export function formatVersionState(operatorVersionInfo) {
-  if (operatorVersionInfo.needUpdate) {
-    return {
-      stateType: 'update-available',
-      installed: operatorVersionInfo.installed,
-      available: operatorVersionInfo.availableVersions.filter((version) => version !== operatorVersionInfo.installed),
-      latest: operatorVersionInfo.latest,
-      changelogLink: `${getDevHubUrl('/changelog')}`,
-    };
-  }
-
-  return {
-    stateType: 'up-to-date',
-    installed: operatorVersionInfo.installed,
-    latest: operatorVersionInfo.latest,
-  };
-}
 
 /**
  * Resolves the Grafana app link for an addon.

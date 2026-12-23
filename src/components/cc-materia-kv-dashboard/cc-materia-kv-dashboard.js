@@ -1,18 +1,23 @@
 import { css, html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { iconRemixInformationFill as iconInfo } from '../../assets/cc-remix.icons.js';
 import { getDocUrl } from '../../lib/dev-hub-url.js';
 import { fakeString } from '../../lib/fake-strings.js';
+import { skeletonStyles } from '../../styles/skeleton.js';
 import { i18n } from '../../translations/translation.js';
 import '../cc-addon-admin/cc-addon-admin.js';
 import '../cc-addon-credentials/cc-addon-credentials.js';
 import '../cc-addon-header/cc-addon-header.js';
-import '../cc-addon-info/cc-addon-info.js';
+import '../cc-block/cc-block.js';
+import '../cc-info-list/cc-info-list.js';
+import '../cc-link/cc-link.js';
+import '../cc-notice/cc-notice.js';
 
 /**
- * @import { MateriaKvCredentials, MateriaKvDashboardCredentialsState, MateriaKvDashboardHeaderState, MateriaKvDashboardInfoState } from './cc-materia-kv-dashboard.types.js'
+ * @import { MateriaKvCredentials, MateriaKvDashboardCredentialsState, MateriaKvDashboardHeaderState, MateriaKvDashboardInfoState, MateriaKvInfo } from './cc-materia-kv-dashboard.types.js'
  * @import { AddonAdminState } from '../cc-addon-admin/cc-addon-admin.types.js'
  * @import { AddonCredentialsState } from '../cc-addon-credentials/cc-addon-credentials.types.js'
  * @import { CcAddonHeaderState, CcAddonHeaderStateLoading } from '../cc-addon-header/cc-addon-header.types.js'
- * @import { AddonInfoState, AddonInfoStateLoading } from '../cc-addon-info/cc-addon-info.types.js'
  */
 
 /** @type {CcAddonHeaderStateLoading} */
@@ -22,9 +27,8 @@ const SKELETON_HEADER_STATE = {
   productStatus: fakeString(4),
 };
 
-/** @type {AddonInfoStateLoading} */
-const SKELETON_INFO_STATE = {
-  type: 'loading',
+/** @type {MateriaKvInfo} */
+const SKELETON_INFO = {
   creationDate: '2025-08-06 15:03:00',
 };
 
@@ -88,21 +92,6 @@ export class CcMateriaKvDashboard extends LitElement {
     };
   }
 
-  /** @returns {AddonInfoState} */
-  _getInfoState() {
-    if (this.infoState.type === 'error') {
-      return { type: 'error' };
-    }
-    if (this.infoState.type === 'loading') {
-      return SKELETON_INFO_STATE;
-    }
-
-    return {
-      type: this.infoState.type,
-      creationDate: this.infoState.creationDate,
-    };
-  }
-
   /** @returns {AddonCredentialsState} */
   _getCredentialsState() {
     if (this.credentialsState.type === 'error') {
@@ -126,27 +115,59 @@ export class CcMateriaKvDashboard extends LitElement {
   }
 
   render() {
-    const docLink = { text: i18n('cc-addon-info.doc-link.materia-kv'), href: getDocUrl('/addons/materia-kv') };
-
     return html`
       <cc-addon-header .state=${this._getHeaderState()}></cc-addon-header>
       <slot name="notices"></slot>
-      <cc-addon-info .docLink=${docLink} .state=${this._getInfoState()}>
-        <p slot="billing">${i18n('cc-materia-kv-dashboard.billing')}</p>
-      </cc-addon-info>
+      ${this._renderInfo(this.infoState)}
       <cc-addon-credentials .state=${this._getCredentialsState()}></cc-addon-credentials>
       <cc-addon-admin no-danger-zone-backup-text no-danger-zone-vm-text .state=${this.adminState}></cc-addon-admin>
     `;
   }
 
+  /** @param {MateriaKvDashboardInfoState} infoState */
+  _renderInfo(infoState) {
+    if (infoState.type === 'error') {
+      return html`<cc-notice intent="warning" message=${i18n('cc-addon-dashboard.info.error')}></cc-notice>`;
+    }
+
+    const skeleton = infoState.type === 'loading';
+    const info = skeleton ? SKELETON_INFO : infoState;
+
+    return html`
+      <cc-block>
+        <div slot="header-title">${i18n('cc-addon-dashboard.info.heading')}</div>
+        <cc-info-list slot="content">
+          <cc-info-row label=${i18n('cc-addon-dashboard.creation-date.heading')}>
+            <p class=${classMap({ skeleton })}>
+              ${i18n('cc-addon-dashboard.creation-date.value', { date: info.creationDate })}
+            </p>
+          </cc-info-row>
+          <cc-info-row label=${i18n('cc-addon-dashboard.billing.heading')}>
+            <p>${i18n('cc-materia-kv-dashboard.billing')}</p>
+          </cc-info-row>
+        </cc-info-list>
+        <div slot="footer-right">
+          <cc-link href=${getDocUrl('/addons/materia-kv')} .icon=${iconInfo}>
+            ${i18n('cc-materia-kv-dashboard.doc-link')}
+          </cc-link>
+        </div>
+      </cc-block>
+    `;
+  }
+
   static get styles() {
     return [
+      skeletonStyles,
       // language=CSS
       css`
         :host {
           display: grid;
           gap: var(--cc-spacing-7, 1.5em);
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .skeleton {
+          background-color: #bbb;
         }
       `,
     ];

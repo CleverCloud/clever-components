@@ -3,10 +3,10 @@ import { GetElasticsearchInfoCommand } from '@clevercloud/client/cc-api-commands
 import { GetZoneCommand } from '@clevercloud/client/cc-api-commands/zone/get-zone-command.js';
 import { unlessAborted } from '../../lib/abortable.js';
 import { setupAddonAdmin } from '../../lib/addon-dashboard/admin.js';
+import { getGrafanaAppLink } from '../../lib/addon-dashboard/grafana.js';
 import { getPlanFeatures } from '../../lib/addon-dashboard/plan-features.js';
 import { getCcApiClientWithOAuth } from '../../lib/cc-api-client.js';
 import { defineSmartComponent } from '../../lib/smart/define-smart-component.js';
-import { getGrafanaAppLink } from '../cc-addon-info/cc-addon-info.client.js';
 import '../cc-smart-container/cc-smart-container.js';
 import './cc-elasticsearch-dashboard.js';
 

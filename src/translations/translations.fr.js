@@ -237,6 +237,45 @@ export const translations = {
   'cc-addon-credentials-content.ng.enable-multi-instances': `Activer le multi-instances sécurisé`,
   'cc-addon-credentials-content.ng.enable-standard': `Activer le Network Group`,
   //#endregion
+  //#region cc-addon-dashboard
+  'cc-addon-dashboard.billing.heading': `Facturation`,
+  'cc-addon-dashboard.creation-date.heading': `Date de création`,
+  'cc-addon-dashboard.creation-date.value': /** @param {{ date: string | number }} _ */ ({ date }) =>
+    formatDatetime(date),
+  'cc-addon-dashboard.encryption.heading': `Chiffrement au repos`,
+  'cc-addon-dashboard.grafana.link': `Ouvrir Grafana`,
+  'cc-addon-dashboard.info.error': `Une erreur est survenue pendant le chargement des informations`,
+  'cc-addon-dashboard.info.heading': `Informations`,
+  'cc-addon-dashboard.plan.heading': `Plan`,
+  'cc-addon-dashboard.resources.heading': `Ressources`,
+  'cc-addon-dashboard.scalability.heading': `Scalabilité`,
+  'cc-addon-dashboard.scalability.link': `Configurer la scalabilité`,
+  'cc-addon-dashboard.service.name.addon': /** @param {{name: string}} _ */ ({ name }) => `Add-on ${name}`,
+  'cc-addon-dashboard.service.name.app': /** @param {{name: string}} _ */ ({ name }) => `Application ${name}`,
+  'cc-addon-dashboard.specification.connection-limit': `Limite de connexions`,
+  'cc-addon-dashboard.specification.cpu': `vCPUs`,
+  'cc-addon-dashboard.specification.data-exploration': `Exploration des données`,
+  'cc-addon-dashboard.specification.databases': `Bases de données`,
+  'cc-addon-dashboard.specification.db-analysis': `Analyse BDD`,
+  'cc-addon-dashboard.specification.dedicated': `Dédié`,
+  'cc-addon-dashboard.specification.disk-size': `Taille du disque`,
+  'cc-addon-dashboard.specification.gpu': `GPUs`,
+  'cc-addon-dashboard.specification.has-logs': `Logs`,
+  'cc-addon-dashboard.specification.has-metrics': `Métriques`,
+  'cc-addon-dashboard.specification.heading': `Spécifications`,
+  'cc-addon-dashboard.specification.is-migratable': `Outil de migration`,
+  'cc-addon-dashboard.specification.max-db-size': `Taille BDD max`,
+  'cc-addon-dashboard.specification.memory': `RAM`,
+  'cc-addon-dashboard.specification.users': `Utilisateurs`,
+  'cc-addon-dashboard.type.boolean': /** @param {{boolean: boolean}} _ */ ({ boolean }) => `${boolean ? 'Oui' : 'Non'}`,
+  'cc-addon-dashboard.type.boolean-shared': /** @param {{shared: boolean}} _ */ ({ shared }) =>
+    `${shared ? 'Partagé' : 'Dédié'}`,
+  'cc-addon-dashboard.type.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 0, 3),
+  'cc-addon-dashboard.type.number': /** @param {{number: number}} _ */ ({ number }) => formatNumber(lang, number),
+  'cc-addon-dashboard.type.number-cpu-runtime': /** @param {{cpu: number, shared: boolean}} _ */ ({ cpu, shared }) =>
+    `${formatNumber(lang, cpu)}${shared ? '*' : ''}`,
+  'cc-addon-dashboard.version.heading': `Version`,
+  //#endregion
   //#region cc-addon-elasticsearch-options
   'cc-addon-elasticsearch-options.additional-cost': () =>
     sanitize`<strong>Activer ces options augmentera votre consommation de crédits.</strong>`,
@@ -293,104 +332,6 @@ export const translations = {
   'cc-addon-header.state-msg.deployment-is-updating': `En cours de mise à jour…`,
   'cc-addon-header.state-msg.unknown-state': `État inconnu, essayez de redémarrer ou de contacter notre support si vous avez des questions`,
   //#endregion
-  //#region cc-addon-info
-  'cc-addon-info.billing.heading': `Facturation`,
-  'cc-addon-info.creation-date.heading': `Date de création`,
-  'cc-addon-info.creation-date.human-friendly-date': /** @param {{ date: string | number }} _ */ ({ date }) =>
-    formatDatetime(date),
-  'cc-addon-info.description.heading': `Description`,
-  'cc-addon-info.doc-link.cellar': `Cellar - Documentation`,
-  'cc-addon-info.doc-link.elastic': `Elastic Stack - Documentation`,
-  'cc-addon-info.doc-link.fs-bucket': `FS Bucket - Documentation`,
-  'cc-addon-info.doc-link.jenkins': `Jenkins - Documentation`,
-  'cc-addon-info.doc-link.keycloak': `Keycloak - Documentation`,
-  'cc-addon-info.doc-link.kms': `KMS - Documentation`,
-  'cc-addon-info.doc-link.kubernetes': `Kubernetes - Documentation`,
-  'cc-addon-info.doc-link.materia-kv': `Materia KV - Documentation`,
-  'cc-addon-info.doc-link.matomo': `Matomo - Documentation`,
-  'cc-addon-info.doc-link.metabase': `Metabase - Documentation`,
-  'cc-addon-info.doc-link.mongodb': `MongoDB - Documentation`,
-  'cc-addon-info.doc-link.mysql': `MySQL - Documentation`,
-  'cc-addon-info.doc-link.otoroshi': `Otoroshi - Documentation`,
-  'cc-addon-info.doc-link.postgresql': `PostgreSQL - Documentation`,
-  'cc-addon-info.doc-link.pulsar': `Pulsar - Documentation`,
-  'cc-addon-info.doc-link.redis': `Redis - Documentation`,
-  'cc-addon-info.encryption.heading': `Chiffrement au repos`,
-  'cc-addon-info.error': `Une erreur est survenue pendant le chargement des informations`,
-  'cc-addon-info.grafana.link': `Ouvrir Grafana`,
-  'cc-addon-info.heading': `Informations`,
-  'cc-addon-info.last-ip.heading': `Dernière IP`,
-  'cc-addon-info.monthly-active-users.heading': `Utilisateurs actifs mensuels`,
-  'cc-addon-info.number-of-members.heading': `Nombre de membres`,
-  'cc-addon-info.number-of-peers.heading': `Nombre de pairs`,
-  'cc-addon-info.plan.heading': `Plan`,
-  'cc-addon-info.replication-role.heading': `Rôle de réplication`,
-  'cc-addon-info.resources.heading': `Ressources`,
-  'cc-addon-info.scalability-link.heading': `Scalabilité`,
-  'cc-addon-info.scalability.link': `Configurer la scalabilité`,
-  'cc-addon-info.service.name.addon': /** @param {{name: string}} _ */ ({ name }) => `Add-on ${name}`,
-  'cc-addon-info.service.name.app': /** @param {{name: string}} _ */ ({ name }) => `Application ${name}`,
-  'cc-addon-info.specification.connection-limit': `Limite de connexions`,
-  'cc-addon-info.specification.cpu': `vCPUs`,
-  'cc-addon-info.specification.data-exploration': `Exploration des données`,
-  'cc-addon-info.specification.databases': `Bases de données`,
-  'cc-addon-info.specification.db-analysis': `Analyse BDD`,
-  'cc-addon-info.specification.dedicated': `Dédié`,
-  'cc-addon-info.specification.disk-size': `Taille du disque`,
-  'cc-addon-info.specification.gpu': `GPUs`,
-  'cc-addon-info.specification.has-logs': `Logs`,
-  'cc-addon-info.specification.has-metrics': `Métriques`,
-  'cc-addon-info.specification.heading': `Spécifications`,
-  'cc-addon-info.specification.is-migratable': `Outil de migration`,
-  'cc-addon-info.specification.max-db-size': `Taille BDD max`,
-  'cc-addon-info.specification.memory': `RAM`,
-  'cc-addon-info.specification.mounts': `Mounts`,
-  'cc-addon-info.specification.plan': `Plan`,
-  'cc-addon-info.specification.users': `Utilisateurs`,
-  'cc-addon-info.specification.version': `Version`,
-  'cc-addon-info.subnet.heading': `Sous-réseau`,
-  'cc-addon-info.total-content.buckets': `Buckets`,
-  'cc-addon-info.total-content.count': /** @param {{count: number}} _ */ ({ count }) => formatNumber(lang, count),
-  'cc-addon-info.total-content.heading': `Contenu`,
-  'cc-addon-info.total-content.objects': `Objets`,
-  'cc-addon-info.traffic.heading': `Trafic`,
-  'cc-addon-info.traffic.inbound': `Entrant`,
-  'cc-addon-info.traffic.inbound.inbound-in-bytes': /** @param {{bytes: number}} _ */ ({ bytes }) =>
-    formatBytes(bytes, 1),
-  'cc-addon-info.traffic.outbound': `Sortant`,
-  'cc-addon-info.traffic.outbound.outbound-in-bytes': /** @param {{bytes: number}} _ */ ({ bytes }) =>
-    formatBytes(bytes, 1),
-  'cc-addon-info.type.boolean': /** @param {{boolean: boolean}} _ */ ({ boolean }) => `${boolean ? 'Oui' : 'Non'}`,
-  'cc-addon-info.type.boolean-shared': /** @param {{shared: boolean}} _ */ ({ shared }) =>
-    `${shared ? 'Partagé' : 'Dédié'}`,
-  'cc-addon-info.type.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 0, 3),
-  'cc-addon-info.type.number': /** @param {{number: number}} _ */ ({ number }) => formatNumber(lang, number),
-  'cc-addon-info.type.number-cpu-runtime': /** @param {{cpu: number, shared: boolean}} _ */ ({ cpu, shared }) => {
-    return shared
-      ? sanitize`<em title="Accès au vCPU moins prioritaire">${formatNumber(lang, cpu)}<code>*</code></em>`
-      : formatNumber(lang, cpu);
-  },
-  'cc-addon-info.used-spaces.heading': `Stockage utilisé`,
-  'cc-addon-info.used-spaces.size': `Taille`,
-  'cc-addon-info.used-spaces.size.size-in-bytes': /** @param {{bytes: number}} _ */ ({ bytes }) =>
-    formatBytes(bytes, 1),
-  'cc-addon-info.version.btn': `Mise à jour disponible`,
-  'cc-addon-info.version.dialog.btn.submit': `Mettre à jour et rebuild`,
-  'cc-addon-info.version.dialog.desc': /** @param {{ url: string }} _ */ ({ url }) =>
-    sanitize`Une ou plusieurs nouvelles versions sont disponibles. Choisissez la version que vous souhaitez appliquer et confirmez pour rebuild et redémarrer application. Consultez notre <cc-link href="${url}">Changelog</cc-link> pour en savoir plus.`,
-  'cc-addon-info.version.dialog.heading': `Mise à jour disponible`,
-  'cc-addon-info.version.dialog.select.desc': `Version actuelle`,
-  'cc-addon-info.version.dialog.select.help': /** @param {{ currentVersion: string }} _ */ ({ currentVersion }) =>
-    `Sélectionnez la version cible à mettre à jour à partir de ${currentVersion}`,
-  'cc-addon-info.version.dialog.select.label': () => sanitize`<strong>vers</strong>`,
-  'cc-addon-info.version.heading': `Version`,
-  'cc-addon-info.version.refresh.error': `La mise à jour a bien été lancée, mais les informations de version n'ont pas pu être actualisées. Rechargez la page.`,
-  'cc-addon-info.version.update.error': `Une erreur est survenue pendant la mise à jour de la version`,
-  'cc-addon-info.version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
-    sanitize`La mise à jour et le redémarrage de l'application est en cours. Consultez les <cc-link href="${logsUrl}">logs</cc-link>.`,
-  'cc-addon-info.version.update.success.heading': /** @param {{ version: string }} _ */ ({ version }) =>
-    `Mise à jour vers "${version}" en cours`,
-  //#endregion
   //#region cc-addon-jenkins-options
   'cc-addon-jenkins-options.description': `Sélectionnez les options que vous souhaitez pour votre add-on Jenkins.`,
   'cc-addon-jenkins-options.title': `Options pour l'add-on Jenkins`,
@@ -423,6 +364,23 @@ export const translations = {
   //#region cc-addon-redis-options
   'cc-addon-redis-options.description': `Sélectionnez les options que vous souhaitez pour votre add-on Redis.`,
   'cc-addon-redis-options.title': `Options pour l'add-on Redis`,
+  //#endregion
+  //#region cc-addon-version
+  'cc-addon-version.btn': `Mise à jour disponible`,
+  'cc-addon-version.dialog.btn.submit': `Mettre à jour et rebuild`,
+  'cc-addon-version.dialog.desc': /** @param {{ url: string }} _ */ ({ url }) =>
+    sanitize`Une ou plusieurs nouvelles versions sont disponibles. Choisissez la version que vous souhaitez appliquer et confirmez pour rebuild et redémarrer application. Consultez notre <cc-link href="${url}">Changelog</cc-link> pour en savoir plus.`,
+  'cc-addon-version.dialog.heading': `Mise à jour disponible`,
+  'cc-addon-version.dialog.select.desc': `Version actuelle`,
+  'cc-addon-version.dialog.select.help': /** @param {{ currentVersion: string }} _ */ ({ currentVersion }) =>
+    `Sélectionnez la version cible à mettre à jour à partir de ${currentVersion}`,
+  'cc-addon-version.dialog.select.label': () => sanitize`<strong>vers</strong>`,
+  'cc-addon-version.refresh.error': `La mise à jour a bien été lancée, mais les informations de version n'ont pas pu être actualisées. Rechargez la page.`,
+  'cc-addon-version.update.error': `Une erreur est survenue pendant la mise à jour de la version`,
+  'cc-addon-version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
+    sanitize`La mise à jour et le redémarrage de l'application est en cours. Consultez les <cc-link href="${logsUrl}">logs</cc-link>.`,
+  'cc-addon-version.update.success.heading': /** @param {{ version: string }} _ */ ({ version }) =>
+    `Mise à jour vers "${version}" en cours`,
   //#endregion
   //#region cc-ansi-palette
   'cc-ansi-palette.compliant': `Couleur qui respecte le RGAA`,
@@ -515,6 +473,18 @@ export const translations = {
     `Le bucket ${bucketName} a été créé avec succès`,
   'cc-cellar-bucket-list.success.bucket-deleted': /** @param {{bucketName: string}} _ */ ({ bucketName }) =>
     `Le bucket ${bucketName} a été supprimé avec succès`,
+  //#endregion
+  //#region cc-cellar-dashboard
+  'cc-cellar-dashboard.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 1),
+  'cc-cellar-dashboard.content.buckets': `Buckets`,
+  'cc-cellar-dashboard.content.heading': `Contenu`,
+  'cc-cellar-dashboard.content.objects': `Objets`,
+  'cc-cellar-dashboard.doc-link': `Cellar - Documentation`,
+  'cc-cellar-dashboard.storage.heading': `Stockage utilisé`,
+  'cc-cellar-dashboard.storage.size': `Taille`,
+  'cc-cellar-dashboard.traffic.heading': `Trafic`,
+  'cc-cellar-dashboard.traffic.inbound': `Entrant`,
+  'cc-cellar-dashboard.traffic.outbound': `Sortant`,
   //#endregion
   //#region cc-cellar-explorer
   'cc-cellar-explorer.error': `Une erreur est survenue pendant le chargement de l'explorateur Cellar. Rechargez la page ou réessayez plus tard.`,
@@ -725,6 +695,9 @@ export const translations = {
   //#region cc-drawer
   'cc-drawer.close': `Fermer`,
   //#endregion
+  //#region cc-elasticsearch-dashboard
+  'cc-elasticsearch-dashboard.doc-link': `Elastic Stack - Documentation`,
+  //#endregion
   //#region cc-elasticsearch-info
   'cc-elasticsearch-info.documentation.text': `Elasticsearch - Documentation`,
   'cc-elasticsearch-info.error': `Une erreur est survenue pendant le chargement des liens des add-on liés à cette application.`,
@@ -910,6 +883,8 @@ export const translations = {
   'cc-fs-bucket-dashboard.danger-zone.ftp-app': /** @param {{href: string}} _ */ ({ href }) =>
     sanitize`Vous ne pouvez pas supprimer le FS-Bucket d'une application PHP FTP. Vous devez supprimer <cc-link href="${href}">l'application</cc-link>.`,
   'cc-fs-bucket-dashboard.danger-zone.git-warning': `N'oubliez pas de supprimer le fichier bucket.json de votre dépôt GIT / FTP. Cela peut amener des erreurs si vous utilisez un autre fs-bucket dans le futur.`,
+  'cc-fs-bucket-dashboard.doc-link': `FS Bucket - Documentation`,
+  'cc-fs-bucket-dashboard.mounts': `Mounts`,
   //#endregion
   //#region cc-grafana-info
   'cc-grafana-info.disable-description': `Désactiver Grafana supprimera et mettra fin aux accès à l'organisation du Grafana. Vous pourrez toujours recréer une nouvelle organisation Grafana.`,
@@ -1111,9 +1086,30 @@ export const translations = {
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
   //#endregion
+  //#region cc-jenkins-dashboard
+  'cc-jenkins-dashboard.doc-link': `Jenkins - Documentation`,
+  //#endregion
   //#region cc-keycloak-dashboard
   'cc-keycloak-dashboard.billing': () =>
     sanitize`Keycloak, conçu avec <cc-link href="https://please-open.it/">Please Open It</cc-link>, est facturé selon ses ressources sous-jacentes (application Java, base PostgreSQL, FS Bucket), auxquelles s'ajoute un prix par utilisateur actif mensuel, dégressif par palier. Les 100 premiers utilisateurs actifs mensuels sont inclus.`,
+  'cc-keycloak-dashboard.doc-link': `Keycloak - Documentation`,
+  'cc-keycloak-dashboard.monthly-active-users.heading': `Utilisateurs actifs mensuels`,
+  //#endregion
+  //#region cc-kms-dashboard
+  'cc-kms-dashboard.doc-link': `KMS - Documentation`,
+  //#endregion
+  //#region cc-kubernetes-dashboard
+  'cc-kubernetes-dashboard.danger-zone.button': `Supprimer le cluster`,
+  'cc-kubernetes-dashboard.danger-zone.description': `Supprimer le cluster le rend immédiatement indisponible`,
+  'cc-kubernetes-dashboard.danger-zone.error': `Une erreur est survenue pendant le chargement des informations du cluster`,
+  'cc-kubernetes-dashboard.danger-zone.heading': `Zone de danger`,
+  'cc-kubernetes-dashboard.delete.dialog.description': `En supprimant ce cluster, vous risquez de perdre toutes ses données.`,
+  'cc-kubernetes-dashboard.delete.dialog.heading': `Confirmation de suppression`,
+  'cc-kubernetes-dashboard.delete.dialog.label': `Saisissez le nom du cluster`,
+  'cc-kubernetes-dashboard.delete.error': `Une erreur est survenue pendant la suppression du cluster`,
+  'cc-kubernetes-dashboard.delete.success': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Le cluster "${name}" a été supprimé avec succès`,
+  'cc-kubernetes-dashboard.doc-link': `Kubernetes - Documentation`,
   //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Sélectionnez une clé pour en récupérer le contenu`,
@@ -1423,14 +1419,23 @@ export const translations = {
   //#endregion
   //#region cc-materia-kv-dashboard
   'cc-materia-kv-dashboard.billing': `Materia KV utilise notre base de données serverless distribuée nouvelle génération, répliquée de manière synchrone. Gratuite pendant ses phases de test, elle sera proposée avec une tarification flexible, facturée à l'usage. Développez sans effort, elle est compatible avec des protocoles tiers, tel que celui de Redis.`,
+  'cc-materia-kv-dashboard.doc-link': `Materia KV - Documentation`,
   //#endregion
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  'cc-matomo-dashboard.doc-link': `Matomo - Documentation`,
   //#endregion
   //#region cc-metabase-dashboard
   'cc-metabase-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  'cc-metabase-dashboard.doc-link': `Metabase - Documentation`,
+  //#endregion
+  //#region cc-mongodb-dashboard
+  'cc-mongodb-dashboard.doc-link': `MongoDB - Documentation`,
+  //#endregion
+  //#region cc-mysql-dashboard
+  'cc-mysql-dashboard.doc-link': `MySQL - Documentation`,
   //#endregion
   //#region cc-network-group-dashboard
   'cc-network-group-dashboard.danger-zone.btn': `Supprimer le Network Group`,
@@ -1443,7 +1448,12 @@ export const translations = {
   'cc-network-group-dashboard.danger-zone.heading': `Zone de danger`,
   'cc-network-group-dashboard.delete.error': `Une erreur est survenue pendant la suppression du Network Group`,
   'cc-network-group-dashboard.delete.success': `Le Network Group a été supprimé avec succès`,
+  'cc-network-group-dashboard.description.heading': `Description`,
   'cc-network-group-dashboard.doc-link.text': `Network Groups - Documentation`,
+  'cc-network-group-dashboard.last-ip.heading': `Dernière IP`,
+  'cc-network-group-dashboard.number-of-members.heading': `Nombre de membres`,
+  'cc-network-group-dashboard.number-of-peers.heading': `Nombre de pairs`,
+  'cc-network-group-dashboard.subnet.heading': `Sous-réseau`,
   //#endregion
   //#region cc-network-group-list
   'cc-network-group-list.cli.content.create-command': `Créer un Network Group\u00A0:`,
@@ -1696,6 +1706,7 @@ export const translations = {
   //#region cc-otoroshi-dashboard
   'cc-otoroshi-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  'cc-otoroshi-dashboard.doc-link': `Otoroshi - Documentation`,
   //#endregion
   //#region cc-payment-warning
   'cc-payment-warning.billing-page-link': /** @param {{orgaName: string, orgaBillingLink: string}} _ */ ({
@@ -1729,6 +1740,7 @@ export const translations = {
   'cc-plan-picker.legend.customize': `Personnalisez votre plan`,
   //#endregion
   //#region cc-postgresql-dashboard
+  'cc-postgresql-dashboard.doc-link': `PostgreSQL - Documentation`,
   'cc-postgresql-dashboard.replication.contact-support': `Contacter le support`,
   'cc-postgresql-dashboard.replication.content': () =>
     sanitize`La configuration de la réplication n'est pas encore disponible via l'API ou la Console. Pour créer et configurer des répliques PostgreSQL, contactez votre représentant commercial ou le support technique de Clever Cloud.<br>Pour plus d'informations à ce sujet et pour savoir comment procéder sans utiliser la Console, consultez <cc-link href="${getDocUrl('/deploy/databases/postgresql/#replication')}">la documentation</cc-link>.`,
@@ -1939,6 +1951,9 @@ export const translations = {
   'cc-product-list.search-empty': `Aucun produit ne correspond à vos critères de recherche.`,
   'cc-product-list.search-label': `Chercher un produit`,
   //#endregion
+  //#region cc-pulsar-dashboard
+  'cc-pulsar-dashboard.doc-link': `Pulsar - Documentation`,
+  //#endregion
   //#region cc-range-selector
   'cc-range-selector.custom': `Personnaliser`,
   'cc-range-selector.error.empty': `Sélectionnez une valeur`,
@@ -1951,6 +1966,9 @@ export const translations = {
     `Récapitulatif pour "${legend}"\u00A0:`,
   'cc-range-selector.summary.selected': `sélectionné`,
   'cc-range-selector.summary.unselected': `non sélectionné`,
+  //#endregion
+  //#region cc-redis-dashboard
+  'cc-redis-dashboard.doc-link': `Redis - Documentation`,
   //#endregion
   //#region cc-search-bar
   'cc-search-bar.badge.addon': `ADD-ON`,

@@ -13,9 +13,9 @@ import {
   CcNgEnable,
 } from '../components/cc-addon-credentials-content/cc-addon-credentials-content.events.js';
 import { CcAddonRebuildEvent, CcAddonRestartEvent } from '../components/cc-addon-header/cc-addon-header.events.js';
-import { CcAddonVersionChangeEvent } from '../components/cc-addon-info/cc-addon-info.events.js';
 import { CcAddonOptionFormSubmitEvent } from '../components/cc-addon-option-form/cc-addon-option-form.events.js';
 import { CcAddonOptionChangeEvent } from '../components/cc-addon-option/cc-addon-option.events.js';
+import { CcAddonVersionChangeEvent } from '../components/cc-addon-version/cc-addon-version.events.js';
 import { CcBreadcrumbClickEvent } from '../components/cc-breadcrumbs/cc-breadcrumbs.events.js';
 import {
   CcCellarBucketCreatedEvent,
@@ -78,6 +78,10 @@ import {
   CcHomepageOnboardingNewResourceEvent,
 } from '../components/cc-homepage-onboarding/cc-homepage-onboarding.events.js';
 import { CcTagsChangeEvent } from '../components/cc-input-text/cc-input-text.events.js';
+import {
+  CcKubernetesClusterDeleteEvent,
+  CcKubernetesClusterWasDeletedEvent,
+} from '../components/cc-kubernetes-dashboard/cc-kubernetes-dashboard.events.js';
 import {
   CcKvKeyAddEvent,
   CcKvKeyDeleteEvent,
@@ -292,6 +296,8 @@ declare global {
     'cc-homepage-onboarding-dismiss': CcHomepageOnboardingDismissEvent;
     'cc-homepage-onboarding-new-resource': CcHomepageOnboardingNewResourceEvent;
     'cc-input': CcInputEvent;
+    'cc-kubernetes-cluster-delete': CcKubernetesClusterDeleteEvent;
+    'cc-kubernetes-cluster-was-deleted': CcKubernetesClusterWasDeletedEvent;
     'cc-kv-command-execute': CcKvCommandExecuteEvent;
     'cc-kv-hash-element-add': CcKvHashElementAddEvent;
     'cc-kv-hash-element-delete': CcKvHashElementDeleteEvent;
