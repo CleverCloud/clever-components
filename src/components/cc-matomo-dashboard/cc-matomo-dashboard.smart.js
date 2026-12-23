@@ -7,12 +7,12 @@ import { UpdateMatomoVersionCommand } from '@clevercloud/client/cc-api-commands/
 import { GetZoneCommand } from '@clevercloud/client/cc-api-commands/zone/get-zone-command.js';
 import { unlessAborted } from '../../lib/abortable.js';
 import { setupAddonAdmin } from '../../lib/addon-dashboard/admin.js';
+import { getGrafanaAppLink } from '../../lib/addon-dashboard/grafana.js';
 import { runAddonHeaderRebuild, runAddonHeaderRestart } from '../../lib/addon-dashboard/header.js';
-import { runAddonVersionUpdate } from '../../lib/addon-dashboard/version.js';
+import { formatVersionState, runAddonVersionUpdate } from '../../lib/addon-dashboard/version.js';
 import { getCcApiClientWithOAuth } from '../../lib/cc-api-client.js';
 import { getDocUrl } from '../../lib/dev-hub-url.js';
 import { defineSmartComponent } from '../../lib/smart/define-smart-component.js';
-import { formatVersionState, getGrafanaAppLink } from '../cc-addon-info/cc-addon-info.client.js';
 import '../cc-smart-container/cc-smart-container.js';
 import './cc-matomo-dashboard.js';
 
@@ -20,7 +20,7 @@ import './cc-matomo-dashboard.js';
  * @import { CcMatomoDashboard } from './cc-matomo-dashboard.js'
  * @import { MatomoInfo as MatomoDashboardInfo } from './cc-matomo-dashboard.types.js'
  * @import { MatomoInfo } from '@clevercloud/client/cc-api-commands/matomo/matomo.types.js'
- * @import { AddonVersionState } from '../cc-addon-info/cc-addon-info.types.js'
+ * @import { AddonVersionState } from '../cc-addon-version/cc-addon-version.types.js'
  * @import { OnContextUpdateArgs } from '../../lib/smart/smart-component.types.js'
  */
 
@@ -165,7 +165,7 @@ defineSmartComponent({
 
     onEvent('cc-addon-version-change', (targetVersion) => {
       const { infoState } = component;
-      if (infoState.type !== 'loaded' || infoState.version.stateType !== 'update-available') {
+      if (infoState.type !== 'loaded' || infoState.version.type !== 'update-available') {
         return;
       }
 

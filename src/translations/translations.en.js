@@ -1499,6 +1499,7 @@ export const translations = {
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
+  'cc-matomo-dashboard.doc-link': `Matomo - Documentation`,
   //#endregion
   //#region cc-metabase-dashboard
   'cc-metabase-dashboard.billing': () =>

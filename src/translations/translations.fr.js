@@ -1509,6 +1509,7 @@ export const translations = {
   //#region cc-matomo-dashboard
   'cc-matomo-dashboard.billing': () =>
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
+  'cc-matomo-dashboard.doc-link': `Matomo - Documentation`,
   //#endregion
   //#region cc-metabase-dashboard
   'cc-metabase-dashboard.billing': () =>
