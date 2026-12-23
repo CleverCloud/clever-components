@@ -784,6 +784,9 @@ export const translations = {
   //#region cc-drawer
   'cc-drawer.close': `Close`,
   //#endregion
+  //#region cc-elasticsearch-dashboard
+  'cc-elasticsearch-dashboard.doc-link': `Elastic Stack - Documentation`,
+  //#endregion
   //#region cc-elasticsearch-info
   'cc-elasticsearch-info.documentation.text': `Elasticsearch - Documentation`,
   'cc-elasticsearch-info.error': `Something went wrong while loading add-ons linked to this application.`,

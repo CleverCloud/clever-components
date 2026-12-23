@@ -793,6 +793,9 @@ export const translations = {
   //#region cc-drawer
   'cc-drawer.close': `Fermer`,
   //#endregion
+  //#region cc-elasticsearch-dashboard
+  'cc-elasticsearch-dashboard.doc-link': `Elastic Stack - Documentation`,
+  //#endregion
   //#region cc-elasticsearch-info
   'cc-elasticsearch-info.documentation.text': `Elasticsearch - Documentation`,
   'cc-elasticsearch-info.error': `Une erreur est survenue pendant le chargement des liens des add-on liés à cette application.`,
