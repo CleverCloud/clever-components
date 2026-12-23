@@ -21,7 +21,7 @@ import '../cc-dialog/cc-dialog.js';
 import '../cc-link/cc-link.js';
 import '../cc-notice/cc-notice.js';
 import '../cc-select/cc-select.js';
-import { CcAddonVersionChangeEvent } from './cc-addon-info.events.js';
+import { CcAddonVersionChangeEvent } from '../cc-addon-version/cc-addon-version.events.js';
 
 /** @type {Record<FormattedFeature['code'], () => string>} */
 const FEATURES_I18N = {

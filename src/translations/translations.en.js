@@ -413,6 +413,23 @@ export const translations = {
   'cc-addon-redis-options.description': `Choose the options you want for your Redis add-on.`,
   'cc-addon-redis-options.title': `Options for the Redis add-on`,
   //#endregion
+  //#region cc-addon-version
+  'cc-addon-version.btn': `Update available`,
+  'cc-addon-version.dialog.btn.submit': `Update and rebuild`,
+  'cc-addon-version.dialog.desc': /** @param {{ url: string }} _ */ ({ url }) =>
+    sanitize`One or more new versions are available. Choose the version you wish to apply and confirm to start and rebuild the application. Learn more in our <cc-link href="${url}">Changelog</cc-link>.`,
+  'cc-addon-version.dialog.heading': `Update available`,
+  'cc-addon-version.dialog.select.desc': `Version from`,
+  'cc-addon-version.dialog.select.help': /** @param {{ currentVersion: string }} _ */ ({ currentVersion }) =>
+    `Select the target version to update from ${currentVersion}`,
+  'cc-addon-version.dialog.select.label': () => sanitize`<strong>to</strong>`,
+  'cc-addon-version.refresh.error': `The update has started, but the version information could not be refreshed. Refresh the page.`,
+  'cc-addon-version.update.error': `Something went wrong while updating the version`,
+  'cc-addon-version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
+    sanitize`An update and rebuild phase is in progress. See the application live <cc-link href="${logsUrl}">logs</cc-link>.`,
+  'cc-addon-version.update.success.heading': /** @param {{ version: string }} _ */ ({ version }) =>
+    `Update to ${version} in progress`,
+  //#endregion
   //#region cc-ansi-palette
   'cc-ansi-palette.compliant': `Color compliant with RGAA`,
   'cc-ansi-palette.fg-bg': /** @param {{foreground: string, background: string}} _ */ ({ foreground, background }) =>

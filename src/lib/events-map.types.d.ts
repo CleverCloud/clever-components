@@ -13,9 +13,9 @@ import {
   CcNgEnable,
 } from '../components/cc-addon-credentials-content/cc-addon-credentials-content.events.js';
 import { CcAddonRebuildEvent, CcAddonRestartEvent } from '../components/cc-addon-header/cc-addon-header.events.js';
-import { CcAddonVersionChangeEvent } from '../components/cc-addon-info/cc-addon-info.events.js';
 import { CcAddonOptionFormSubmitEvent } from '../components/cc-addon-option-form/cc-addon-option-form.events.js';
 import { CcAddonOptionChangeEvent } from '../components/cc-addon-option/cc-addon-option.events.js';
+import { CcAddonVersionChangeEvent } from '../components/cc-addon-version/cc-addon-version.events.js';
 import { CcBreadcrumbClickEvent } from '../components/cc-breadcrumbs/cc-breadcrumbs.events.js';
 import {
   CcCellarBucketCreatedEvent,

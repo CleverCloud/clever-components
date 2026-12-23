@@ -424,6 +424,23 @@ export const translations = {
   'cc-addon-redis-options.description': `Sélectionnez les options que vous souhaitez pour votre add-on Redis.`,
   'cc-addon-redis-options.title': `Options pour l'add-on Redis`,
   //#endregion
+  //#region cc-addon-version
+  'cc-addon-version.btn': `Mise à jour disponible`,
+  'cc-addon-version.dialog.btn.submit': `Mettre à jour et rebuild`,
+  'cc-addon-version.dialog.desc': /** @param {{ url: string }} _ */ ({ url }) =>
+    sanitize`Une ou plusieurs nouvelles versions sont disponibles. Choisissez la version que vous souhaitez appliquer et confirmez pour rebuild et redémarrer application. Consultez notre <cc-link href="${url}">Changelog</cc-link> pour en savoir plus.`,
+  'cc-addon-version.dialog.heading': `Mise à jour disponible`,
+  'cc-addon-version.dialog.select.desc': `Version actuelle`,
+  'cc-addon-version.dialog.select.help': /** @param {{ currentVersion: string }} _ */ ({ currentVersion }) =>
+    `Sélectionnez la version cible à mettre à jour à partir de ${currentVersion}`,
+  'cc-addon-version.dialog.select.label': () => sanitize`<strong>vers</strong>`,
+  'cc-addon-version.refresh.error': `La mise à jour a bien été lancée, mais les informations de version n'ont pas pu être actualisées. Rechargez la page.`,
+  'cc-addon-version.update.error': `Une erreur est survenue pendant la mise à jour de la version`,
+  'cc-addon-version.update.success.content': /** @param {{logsUrl: string}} _*/ ({ logsUrl }) =>
+    sanitize`La mise à jour et le redémarrage de l'application est en cours. Consultez les <cc-link href="${logsUrl}">logs</cc-link>.`,
+  'cc-addon-version.update.success.heading': /** @param {{ version: string }} _ */ ({ version }) =>
+    `Mise à jour vers "${version}" en cours`,
+  //#endregion
   //#region cc-ansi-palette
   'cc-ansi-palette.compliant': `Couleur qui respecte le RGAA`,
   'cc-ansi-palette.fg-bg': /** @param {{foreground: string, background: string}} _ */ ({ foreground, background }) =>
