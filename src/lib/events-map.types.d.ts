@@ -79,6 +79,10 @@ import {
 } from '../components/cc-homepage-onboarding/cc-homepage-onboarding.events.js';
 import { CcTagsChangeEvent } from '../components/cc-input-text/cc-input-text.events.js';
 import {
+  CcKubernetesClusterDeleteEvent,
+  CcKubernetesClusterWasDeletedEvent,
+} from '../components/cc-kubernetes-dashboard/cc-kubernetes-dashboard.events.js';
+import {
   CcKvKeyAddEvent,
   CcKvKeyDeleteEvent,
   CcKvKeyFilterChangeEvent,
@@ -292,6 +296,8 @@ declare global {
     'cc-homepage-onboarding-dismiss': CcHomepageOnboardingDismissEvent;
     'cc-homepage-onboarding-new-resource': CcHomepageOnboardingNewResourceEvent;
     'cc-input': CcInputEvent;
+    'cc-kubernetes-cluster-delete': CcKubernetesClusterDeleteEvent;
+    'cc-kubernetes-cluster-was-deleted': CcKubernetesClusterWasDeletedEvent;
     'cc-kv-command-execute': CcKvCommandExecuteEvent;
     'cc-kv-hash-element-add': CcKvHashElementAddEvent;
     'cc-kv-hash-element-delete': CcKvHashElementDeleteEvent;

@@ -1186,6 +1186,19 @@ export const translations = {
   //#region cc-kms-dashboard
   'cc-kms-dashboard.doc-link': `KMS - Documentation`,
   //#endregion
+  //#region cc-kubernetes-dashboard
+  'cc-kubernetes-dashboard.danger-zone.button': `Delete the cluster`,
+  'cc-kubernetes-dashboard.danger-zone.description': `Deleting this cluster makes it immediately unavailable`,
+  'cc-kubernetes-dashboard.danger-zone.error': `An error occurred while loading your cluster information`,
+  'cc-kubernetes-dashboard.danger-zone.heading': `Danger Zone`,
+  'cc-kubernetes-dashboard.delete.dialog.description': `Be aware that by deleting this cluster, all data related to it may be lost.`,
+  'cc-kubernetes-dashboard.delete.dialog.heading': `Confirm deletion`,
+  'cc-kubernetes-dashboard.delete.dialog.label': `Enter the cluster name`,
+  'cc-kubernetes-dashboard.delete.error': `An error occurred while deleting your cluster`,
+  'cc-kubernetes-dashboard.delete.success': /** @param {{ name: string }} _ */ ({ name }) =>
+    `The "${name}" cluster has been deleted successfully`,
+  'cc-kubernetes-dashboard.doc-link': `Kubernetes - Documentation`,
+  //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Select a key in the list to get its content`,
   'cc-kv-explorer.details.unsupported': `The selected key type is not supported`,

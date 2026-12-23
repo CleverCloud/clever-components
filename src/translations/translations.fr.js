@@ -1196,6 +1196,19 @@ export const translations = {
   //#region cc-kms-dashboard
   'cc-kms-dashboard.doc-link': `KMS - Documentation`,
   //#endregion
+  //#region cc-kubernetes-dashboard
+  'cc-kubernetes-dashboard.danger-zone.button': `Supprimer le cluster`,
+  'cc-kubernetes-dashboard.danger-zone.description': `Supprimer le cluster le rend immédiatement indisponible`,
+  'cc-kubernetes-dashboard.danger-zone.error': `Une erreur est survenue pendant le chargement des informations du cluster`,
+  'cc-kubernetes-dashboard.danger-zone.heading': `Zone de danger`,
+  'cc-kubernetes-dashboard.delete.dialog.description': `En supprimant ce cluster, vous risquez de perdre toutes ses données.`,
+  'cc-kubernetes-dashboard.delete.dialog.heading': `Confirmation de suppression`,
+  'cc-kubernetes-dashboard.delete.dialog.label': `Saisissez le nom du cluster`,
+  'cc-kubernetes-dashboard.delete.error': `Une erreur est survenue pendant la suppression du cluster`,
+  'cc-kubernetes-dashboard.delete.success': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Le cluster "${name}" a été supprimé avec succès`,
+  'cc-kubernetes-dashboard.doc-link': `Kubernetes - Documentation`,
+  //#endregion
   //#region cc-kv-explorer
   'cc-kv-explorer.details.empty': `Sélectionnez une clé pour en récupérer le contenu`,
   'cc-kv-explorer.details.unsupported': `Le type de la clé sélectionnée n'est pas supporté`,
