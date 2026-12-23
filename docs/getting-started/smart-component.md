@@ -91,3 +91,13 @@ For instance, check the [`cc-addon-linked-apps` smart doc page](🛠-addon-cc-ad
 
 Most smart components require authentication via an `apiConfig` object containing API credentials.
 Some of them may require additional parameters like `ownerId` or `appId` depending on their functionality.
+
+## Migrating from `cc-addon-info`
+
+**Breaking change:** We removed `<cc-addon-info>`, its `AddonInfoState` type and its smart modules. Remove their imports before upgrading, even if you only render the component behind a feature flag.
+
+- If you already use an add-on dashboard with its smart component, you have nothing to change.
+- **Breaking change:** If you set `infoState` yourself on `<cc-keycloak-dashboard>`, `<cc-matomo-dashboard>`, `<cc-metabase-dashboard>` or `<cc-otoroshi-dashboard>`, rename the `stateType` property of `infoState.version` to `type`. Its values (`up-to-date`, `update-available`, `requesting-update`) do not change. Import the `AddonVersionState` type from `cc-addon-version` instead of `cc-addon-info`.
+- For a full overview, use the product's dashboard, such as `<cc-postgresql-dashboard>`, and follow its Smart documentation for the required context.
+- For a standalone information block, render your own data in `<cc-info-list>` and `<cc-info-row>`. Use `<cc-product-feature-list>` for labeled values and `<cc-addon-version>` for version updates. The `cc-addon-version-change` event still carries the selected version string.
+- For Kubernetes, replace the `cc-addon-header.smart-kubernetes.js` and `cc-addon-info.smart-kubernetes.js` imports with `@clevercloud/components/dist/cc-kubernetes-dashboard.smart.js`. Use `<cc-kubernetes-dashboard>` in place of the separate header, information block and deletion controls. Keep the same smart context. Listen for `cc-kubernetes-cluster-was-deleted` to refresh the cluster list and navigate away.
