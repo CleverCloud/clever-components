@@ -2052,6 +2052,9 @@ export const translations = {
   'cc-range-selector.summary.selected': `sélectionné`,
   'cc-range-selector.summary.unselected': `non sélectionné`,
   //#endregion
+  //#region cc-redis-dashboard
+  'cc-redis-dashboard.doc-link': `Redis - Documentation`,
+  //#endregion
   //#region cc-search-bar
   'cc-search-bar.badge.addon': `ADD-ON`,
   'cc-search-bar.badge.addon-provider': `ADD-ON PROVIDER`,
