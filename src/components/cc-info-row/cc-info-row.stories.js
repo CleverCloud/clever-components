@@ -31,6 +31,26 @@ export const defaultStory = makeStory(conf, {
   ],
 });
 
+export const withCenteredAlignment = makeStory(conf, {
+  // language=CSS
+  css: `
+    cc-info-list {
+      --cc-info-row-align: center;
+    }
+  `,
+  items: [
+    {
+      // language=HTML
+      innerHTML: `
+        <cc-info-row label="Version">2.1.0 <cc-button outlined>Update version</cc-button></cc-info-row>
+        <cc-info-row label="Password">
+          <cc-input-text label="Password" hidden-label secret clipboard readonly value="example"></cc-input-text>
+        </cc-info-row>
+      `,
+    },
+  ],
+});
+
 export const withLongLabelAndValue = makeStory(conf, {
   items: [
     {

@@ -7,6 +7,8 @@ import { css, html, LitElement } from 'lit';
  *
  * @cssdisplay grid
  *
+ * @cssprop {AlignItems} --cc-info-row-align - Sets the vertical alignment of the label and its content when they are side by side. Use `center` when the content is a single line control, like an input or a button (defaults: `start`).
+ *
  * @slot - The value, links or controls associated with the label.
  */
 export class CcInfoRow extends LitElement {
@@ -36,7 +38,7 @@ export class CcInfoRow extends LitElement {
       // language=CSS
       css`
         :host {
-          align-items: start;
+          align-items: var(--cc-info-row-align, start);
           display: grid;
           gap: var(--cc-spacing-3, 0.5em);
           overflow-wrap: anywhere;
