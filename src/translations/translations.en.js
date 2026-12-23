@@ -973,6 +973,8 @@ export const translations = {
   'cc-fs-bucket-dashboard.danger-zone.ftp-app': /** @param {{href: string}} _ */ ({ href }) =>
     sanitize`You can't delete the FS-Bucket of a PHP FTP application. You have to delete <cc-link href="${href}">the application</cc-link>.`,
   'cc-fs-bucket-dashboard.danger-zone.git-warning': `Also, do not forget to delete the bucket.json file from your GIT / FTP repository. It can lead you to future mistakes.`,
+  'cc-fs-bucket-dashboard.doc-link': `FS Bucket - Documentation`,
+  'cc-fs-bucket-dashboard.mounts': `Mounts`,
   //#endregion
   //#region cc-grafana-info
   'cc-grafana-info.disable-description': `Disabling Grafana will delete and end all accesses to this Grafana organisation. You will still be able to create another one.`,
