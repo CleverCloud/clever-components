@@ -237,6 +237,45 @@ export const translations = {
   'cc-addon-credentials-content.ng.enable-multi-instances': `Activer le multi-instances sécurisé`,
   'cc-addon-credentials-content.ng.enable-standard': `Activer le Network Group`,
   //#endregion
+  //#region cc-addon-dashboard
+  'cc-addon-dashboard.billing.heading': `Facturation`,
+  'cc-addon-dashboard.creation-date.heading': `Date de création`,
+  'cc-addon-dashboard.creation-date.value': /** @param {{ date: string | number }} _ */ ({ date }) =>
+    formatDatetime(date),
+  'cc-addon-dashboard.encryption.heading': `Chiffrement au repos`,
+  'cc-addon-dashboard.grafana.link': `Ouvrir Grafana`,
+  'cc-addon-dashboard.info.error': `Une erreur est survenue pendant le chargement des informations`,
+  'cc-addon-dashboard.info.heading': `Informations`,
+  'cc-addon-dashboard.plan.heading': `Plan`,
+  'cc-addon-dashboard.resources.heading': `Ressources`,
+  'cc-addon-dashboard.scalability.heading': `Scalabilité`,
+  'cc-addon-dashboard.scalability.link': `Configurer la scalabilité`,
+  'cc-addon-dashboard.service.name.addon': /** @param {{name: string}} _ */ ({ name }) => `Add-on ${name}`,
+  'cc-addon-dashboard.service.name.app': /** @param {{name: string}} _ */ ({ name }) => `Application ${name}`,
+  'cc-addon-dashboard.specification.connection-limit': `Limite de connexions`,
+  'cc-addon-dashboard.specification.cpu': `vCPUs`,
+  'cc-addon-dashboard.specification.data-exploration': `Exploration des données`,
+  'cc-addon-dashboard.specification.databases': `Bases de données`,
+  'cc-addon-dashboard.specification.db-analysis': `Analyse BDD`,
+  'cc-addon-dashboard.specification.dedicated': `Dédié`,
+  'cc-addon-dashboard.specification.disk-size': `Taille du disque`,
+  'cc-addon-dashboard.specification.gpu': `GPUs`,
+  'cc-addon-dashboard.specification.has-logs': `Logs`,
+  'cc-addon-dashboard.specification.has-metrics': `Métriques`,
+  'cc-addon-dashboard.specification.heading': `Spécifications`,
+  'cc-addon-dashboard.specification.is-migratable': `Outil de migration`,
+  'cc-addon-dashboard.specification.max-db-size': `Taille BDD max`,
+  'cc-addon-dashboard.specification.memory': `RAM`,
+  'cc-addon-dashboard.specification.users': `Utilisateurs`,
+  'cc-addon-dashboard.type.boolean': /** @param {{boolean: boolean}} _ */ ({ boolean }) => `${boolean ? 'Oui' : 'Non'}`,
+  'cc-addon-dashboard.type.boolean-shared': /** @param {{shared: boolean}} _ */ ({ shared }) =>
+    `${shared ? 'Partagé' : 'Dédié'}`,
+  'cc-addon-dashboard.type.bytes': /** @param {{bytes: number}} _ */ ({ bytes }) => formatBytes(bytes, 0, 3),
+  'cc-addon-dashboard.type.number': /** @param {{number: number}} _ */ ({ number }) => formatNumber(lang, number),
+  'cc-addon-dashboard.type.number-cpu-runtime': /** @param {{cpu: number, shared: boolean}} _ */ ({ cpu, shared }) =>
+    `${formatNumber(lang, cpu)}${shared ? '*' : ''}`,
+  'cc-addon-dashboard.version.heading': `Version`,
+  //#endregion
   //#region cc-addon-elasticsearch-options
   'cc-addon-elasticsearch-options.additional-cost': () =>
     sanitize`<strong>Activer ces options augmentera votre consommation de crédits.</strong>`,

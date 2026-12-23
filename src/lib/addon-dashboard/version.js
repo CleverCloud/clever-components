@@ -1,11 +1,37 @@
-import { formatVersionState } from '../../components/cc-addon-info/cc-addon-info.client.js';
 import { i18n } from '../../translations/translation.js';
 import { unlessAborted } from '../abortable.js';
+import { getDevHubUrl } from '../dev-hub-url.js';
 import { notify, notifyError, notifySuccess } from '../notifications.js';
 
 /**
- * @import { AddonVersionState, AddonVersionStateUpdateAvailable } from '../../components/cc-addon-info/cc-addon-info.types.js'
+ * @import { AddonVersionState, AddonVersionStateUpdateAvailable } from '../../components/cc-addon-version/cc-addon-version.types.js'
+ * @import { CheckKeycloakVersionCommandOutput } from '@clevercloud/client/cc-api-commands/keycloak/check-keycloak-version-command.types.js'
+ * @import { CheckOtoroshiVersionCommandOutput } from '@clevercloud/client/cc-api-commands/otoroshi/check-otoroshi-version-command.types.js'
+ * @import { CheckMetabaseVersionCommandOutput } from '@clevercloud/client/cc-api-commands/metabase/check-metabase-version-command.types.js'
+ * @import { CheckMatomoVersionCommandOutput } from '@clevercloud/client/cc-api-commands/matomo/check-matomo-version-command.types.js'
  */
+
+/**
+ * @param {CheckKeycloakVersionCommandOutput | CheckOtoroshiVersionCommandOutput | CheckMetabaseVersionCommandOutput | CheckMatomoVersionCommandOutput} operatorVersionInfo
+ * @returns {AddonVersionState}
+ **/
+export function formatVersionState(operatorVersionInfo) {
+  if (operatorVersionInfo.needUpdate) {
+    return {
+      type: 'update-available',
+      installed: operatorVersionInfo.installed,
+      available: operatorVersionInfo.availableVersions.filter((version) => version !== operatorVersionInfo.installed),
+      latest: operatorVersionInfo.latest,
+      changelogLink: getDevHubUrl('/changelog'),
+    };
+  }
+
+  return {
+    type: 'up-to-date',
+    installed: operatorVersionInfo.installed,
+    latest: operatorVersionInfo.latest,
+  };
+}
 
 /**
  * Updates the version of an add-on, then asks the API for the new version state.
@@ -31,20 +57,20 @@ export async function runAddonVersionUpdate({
   getLogsUrl,
   signal,
 }) {
-  setVersion({ ...version, stateType: 'requesting-update' });
+  setVersion({ ...version, type: 'requesting-update' });
 
   try {
     await sendUpdate();
   } catch (error) {
     console.error(error);
     setVersion(version);
-    notifyError(i18n('cc-addon-info.version.update.error'));
+    notifyError(i18n('cc-addon-version.update.error'));
     return;
   }
 
   notifySuccess(
-    i18n('cc-addon-info.version.update.success.content', { logsUrl: getLogsUrl() }),
-    i18n('cc-addon-info.version.update.success.heading', { version: targetVersion }),
+    i18n('cc-addon-version.update.success.content', { logsUrl: getLogsUrl() }),
+    i18n('cc-addon-version.update.success.heading', { version: targetVersion }),
   );
 
   try {
@@ -54,7 +80,7 @@ export async function runAddonVersionUpdate({
       console.error(refreshError);
       setVersion(getVersionAfterUpdate(version, targetVersion));
       notify({
-        message: i18n('cc-addon-info.version.refresh.error'),
+        message: i18n('cc-addon-version.refresh.error'),
         intent: 'danger',
         options: { timeout: 0 },
       });
