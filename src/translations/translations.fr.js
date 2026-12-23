@@ -1184,6 +1184,9 @@ export const translations = {
   'cc-invoice-table.total.value': /** @param {{amount: number, currency: string}} _ */ ({ amount, currency }) =>
     `${formatCurrency(lang, amount, { currency })}`,
   //#endregion
+  //#region cc-jenkins-dashboard
+  'cc-jenkins-dashboard.doc-link': `Jenkins - Documentation`,
+  //#endregion
   //#region cc-keycloak-dashboard
   'cc-keycloak-dashboard.billing': () =>
     sanitize`Keycloak, conçu avec <cc-link href="https://please-open.it/">Please Open It</cc-link>, est facturé selon ses ressources sous-jacentes (application Java, base PostgreSQL, FS Bucket), auxquelles s'ajoute un prix par utilisateur actif mensuel, dégressif par palier. Les 100 premiers utilisateurs actifs mensuels sont inclus.`,
