@@ -1506,6 +1506,9 @@ export const translations = {
     sanitize`Operator services and management fees are added to the price of the resources.<br><strong>During the discovery phase, these fees are offered free of charge</strong>.`,
   'cc-metabase-dashboard.doc-link': `Metabase - Documentation`,
   //#endregion
+  //#region cc-mongodb-dashboard
+  'cc-mongodb-dashboard.doc-link': `MongoDB - Documentation`,
+  //#endregion
   //#region cc-network-group-dashboard
   'cc-network-group-dashboard.danger-zone.btn': `Delete Network Group`,
   'cc-network-group-dashboard.danger-zone.desc': () =>

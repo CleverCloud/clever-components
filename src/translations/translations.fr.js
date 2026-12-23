@@ -1516,6 +1516,9 @@ export const translations = {
     sanitize`Les frais de service et de gestion de l'opérateur sont ajoutés au prix des ressources.<br><strong>Pendant la phase de découverte, ces frais sont offerts gratuitement</strong>.`,
   'cc-metabase-dashboard.doc-link': `Metabase - Documentation`,
   //#endregion
+  //#region cc-mongodb-dashboard
+  'cc-mongodb-dashboard.doc-link': `MongoDB - Documentation`,
+  //#endregion
   //#region cc-network-group-dashboard
   'cc-network-group-dashboard.danger-zone.btn': `Supprimer le Network Group`,
   'cc-network-group-dashboard.danger-zone.desc': () =>
