@@ -15,7 +15,7 @@ const conf = { component: 'cc-metabase-dashboard' };
 /**
  * @import { CcMetabaseDashboard } from './cc-metabase-dashboard.js'
  * @import { MetabaseHeader, MetabaseInfo } from './cc-metabase-dashboard.types.js'
- * @import { AddonVersionStateUpdateAvailable } from '../cc-addon-info/cc-addon-info.types.js'
+ * @import { AddonVersionStateUpdateAvailable } from '../cc-addon-version/cc-addon-version.types.js'
  */
 
 /** @type {MetabaseHeader} */
@@ -32,7 +32,7 @@ const header = {
 
 /** @type {MetabaseInfo} */
 const info = {
-  version: { stateType: 'up-to-date', installed: '0.56.2', latest: '0.56.2' },
+  version: { type: 'up-to-date', installed: '0.56.2', latest: '0.56.2' },
   creationDate: '2025-06-15T10:30:00Z',
   grafanaUrl: 'https://grafana.example.com',
   scalabilityUrl: 'https://example.com/scalability',
@@ -42,7 +42,7 @@ const info = {
 
 /** @type {AddonVersionStateUpdateAvailable} */
 const updateAvailable = {
-  stateType: 'update-available',
+  type: 'update-available',
   installed: '0.56.1',
   available: ['0.56.2'],
   latest: '0.56.2',
@@ -100,7 +100,7 @@ export const updatingVersion = makeStory(conf, {
   items: [
     {
       ...loadedItem,
-      infoState: { type: 'loaded', ...info, version: { ...updateAvailable, stateType: 'requesting-update' } },
+      infoState: { type: 'loaded', ...info, version: { ...updateAvailable, type: 'requesting-update' } },
     },
   ],
 });
