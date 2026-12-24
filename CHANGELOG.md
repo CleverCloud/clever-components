@@ -5,6 +5,123 @@ title: 'Changelog'
 
 # Changelog
 
+## [29.0.0](https://github.com/CleverCloud/clever-components/compare/28.1.0...29.0.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* **@clevercloud/client:** the `@clevercloud/client` peer dependency is now `^13.0.1`.
+* **cc-addon-info:** Remove cc-addon-info and its AddonInfoState type. Use the product dashboard, or compose cc-info-list and cc-info-row.
+* **cc-addon-info:** Remove cc-addon-info.smart-kubernetes.js. Import cc-kubernetes-dashboard.smart.js and use <cc-kubernetes-dashboard> with the same smart context in place of <cc-addon-info smart-mode="kubernetes">. Listen for cc-kubernetes-cluster-was-deleted to refresh the cluster list and navigate away.
+* **cc-addon-header:** Remove cc-addon-header.smart-kubernetes.js. Import cc-kubernetes-dashboard.smart.js and use <cc-kubernetes-dashboard> with the same smart context in place of <cc-addon-header smart-mode="kubernetes">.
+* **cc-otoroshi-dashboard:** In infoState.version, rename the stateType property to type. Its values do not change. Import the AddonVersionState type from cc-addon-version instead of cc-addon-info.
+* **cc-metabase-dashboard:** In infoState.version, rename the stateType property to type. Its values do not change. Import the AddonVersionState type from cc-addon-version instead of cc-addon-info.
+* **cc-matomo-dashboard:** In infoState.version, rename the stateType property to type. Its values do not change. Import the AddonVersionState type from cc-addon-version instead of cc-addon-info.
+* **cc-keycloak-dashboard:** In infoState.version, rename the stateType property to type. Its values do not change. Import the AddonVersionState type from cc-addon-version instead of cc-addon-info.
+* **cc-addon-admin:** the `cc-addon-admin` smart component has been removed, use the dashboard component of each add-on instead. The UI component is still available.
+* **cc-config-provider-dashboard:** the following smart components have been removed, use `cc-config-provider-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="config-provider"`
+    - `cc-env-var-form` with `context="config-provider"`
+* **cc-postgresql-dashboard:** the following smart components have been removed, use `cc-postgresql-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="postgresql"`
+    - `cc-addon-info` with `smart-mode="postgresql"`
+* **cc-fs-bucket-dashboard:** the following smart components have been removed, use `cc-fs-bucket-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="fs-bucket"`
+    - `cc-addon-info` with `smart-mode="fs-bucket"`
+* **cc-elasticsearch-dashboard:** the following smart components have been removed, use `cc-elasticsearch-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="elastic"`
+    - `cc-addon-info` with `smart-mode="elastic"`
+    - `cc-addon-credentials` with `smart-mode="elastic"`
+* **cc-cellar-dashboard:** the following smart components have been removed, use `cc-cellar-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="cellar"`
+    - `cc-addon-info` with `smart-mode="cellar"`
+    - `cc-addon-credentials` with `smart-mode="cellar"`
+* **cc-materia-kv-dashboard:** the following smart components have been removed, use `cc-materia-kv-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="materia-kv"`
+    - `cc-addon-info` with `smart-mode="materia-kv"`
+    - `cc-addon-credentials` with `smart-mode="materia-kv"`
+* **cc-pulsar-dashboard:** the following smart components have been removed, use `cc-pulsar-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="pulsar"`
+    - `cc-addon-info` with `smart-mode="pulsar"`
+    - `cc-addon-credentials` with `smart-mode="pulsar"`
+* **cc-redis-dashboard:** the following smart components have been removed, use `cc-redis-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="redis"`
+    - `cc-addon-info` with `smart-mode="redis"`
+* **cc-mongodb-dashboard:** the following smart components have been removed, use `cc-mongodb-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="mongodb"`
+    - `cc-addon-info` with `smart-mode="mongodb"`
+* **cc-mysql-dashboard:** the following smart components have been removed, use `cc-mysql-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="mysql"`
+    - `cc-addon-info` with `smart-mode="mysql"`
+* **cc-jenkins-dashboard:** the following smart components have been removed, use `cc-jenkins-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="jenkins"`
+    - `cc-addon-info` with `smart-mode="jenkins"`
+* **cc-kms-dashboard:** the following smart components have been removed, use `cc-kms-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="kms"`
+    - `cc-addon-info` with `smart-mode="kms"`
+* **cc-matomo-dashboard:** the following smart components have been removed, use `cc-matomo-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="matomo"`
+    - `cc-addon-info` with `smart-mode="matomo"`
+* **cc-metabase-dashboard:** the following smart components have been removed, use `cc-metabase-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="metabase"`
+    - `cc-addon-info` with `smart-mode="metabase"`
+* **cc-otoroshi-dashboard:** the following smart components have been removed, use `cc-otoroshi-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="otoroshi"`
+    - `cc-addon-info` with `smart-mode="otoroshi"`
+    - `cc-addon-credentials` with `smart-mode="otoroshi"`
+* **cc-keycloak-dashboard:** the following smart components have been removed, use `cc-keycloak-dashboard` instead:
+    - `cc-addon-header` with `smart-mode="keycloak"`
+    - `cc-addon-info` with `smart-mode="keycloak"`
+    - `cc-addon-credentials` with `smart-mode="keycloak"`
+
+### 🚀 Features
+
+* **@clevercloud/client:** upgrade peer dep to `13.0.1` ([f2fabc8](https://github.com/CleverCloud/clever-components/commit/f2fabc8b3c0c05833dc4059805968ad2bd3bef7a))
+* **cc-addon-version:** init component ([397f685](https://github.com/CleverCloud/clever-components/commit/397f68562b5cac8472b284f8552a50734004bbf2))
+* **cc-cellar-dashboard:** group all add-on blocks into one component ([fa366c2](https://github.com/CleverCloud/clever-components/commit/fa366c2f1687309860ed2152ed292c243710c335))
+* **cc-config-provider-dashboard:** group all add-on blocks into one component ([ac6c40a](https://github.com/CleverCloud/clever-components/commit/ac6c40aeb42e8523a2606136dd5ac0cfd3e00422))
+* **cc-elasticsearch-dashboard:** group all add-on blocks into one component ([76a0e03](https://github.com/CleverCloud/clever-components/commit/76a0e0323134091905e6aa9e4ebe29cb7e9e5111))
+* **cc-fs-bucket-dashboard:** group all add-on blocks into one component ([a23d0b1](https://github.com/CleverCloud/clever-components/commit/a23d0b1ee30712ab7805a54be00003e7725cdbc6))
+* **cc-info-list:** init component ([b4fc224](https://github.com/CleverCloud/clever-components/commit/b4fc2240de4de97395cb06ec41f08826d1c28a63))
+* **cc-info-row:** add `--cc-info-row-align` to change the vertical alignment ([a01bf72](https://github.com/CleverCloud/clever-components/commit/a01bf72bf16ade7dbe62ec961d579ad7411e2fa2))
+* **cc-info-row:** init component ([a35c27c](https://github.com/CleverCloud/clever-components/commit/a35c27c745bf8e8010223ad4c5c280e54d89307a))
+* **cc-jenkins-dashboard:** group all add-on blocks into one component ([c025365](https://github.com/CleverCloud/clever-components/commit/c0253650d90c0d4d524761b29f547f16c6a6138c))
+* **cc-keycloak-dashboard:** group all add-on blocks into one component ([68d79d9](https://github.com/CleverCloud/clever-components/commit/68d79d94315e3e1feb75ec39451c42b7a3ec973e))
+* **cc-kms-dashboard:** group all add-on blocks into one component ([2d677ae](https://github.com/CleverCloud/clever-components/commit/2d677aea1f239e5a9a73a12dc88af20648b11baa))
+* **cc-kubernetes-dashboard:** init component ([e262acc](https://github.com/CleverCloud/clever-components/commit/e262accd0d985ed0e160cd0a56c5b2e95d8cf625))
+* **cc-materia-kv-dashboard:** group all add-on blocks into one component ([ce53ebe](https://github.com/CleverCloud/clever-components/commit/ce53ebefb1d19b75008008bf3770ba8893466a62))
+* **cc-materia-ts-dashboard:** init component ([5abfb2e](https://github.com/CleverCloud/clever-components/commit/5abfb2ed540370e6f62c67e85112fd1083b8d686))
+* **cc-materia-ts-token-list:** init component ([617cbe6](https://github.com/CleverCloud/clever-components/commit/617cbe60a83cf29e4eb2591ef4443a236dbfaa3e))
+* **cc-matomo-dashboard:** group all add-on blocks into one component ([87f61ed](https://github.com/CleverCloud/clever-components/commit/87f61ed050555c24e2025205ffeeda9f5d54423f))
+* **cc-metabase-dashboard:** group all add-on blocks into one component ([714ab9a](https://github.com/CleverCloud/clever-components/commit/714ab9aae566fa73b7f38168236c336f3ff06660))
+* **cc-mongodb-dashboard:** group all add-on blocks into one component ([a8c6a0f](https://github.com/CleverCloud/clever-components/commit/a8c6a0f3f961d5ced880ed595136b285312de4da))
+* **cc-mysql-dashboard:** group all add-on blocks into one component ([64a0ab7](https://github.com/CleverCloud/clever-components/commit/64a0ab7b5d6049823d440a6884be5073022c506c))
+* **cc-otoroshi-dashboard:** group all add-on blocks into one component ([fd98920](https://github.com/CleverCloud/clever-components/commit/fd989205a2e3575bc09c09c1cb5245e93367f8f9))
+* **cc-postgresql-dashboard:** group all add-on blocks into one component ([259b4d7](https://github.com/CleverCloud/clever-components/commit/259b4d7e2a7e7229f3d186107339f87af69c66e7))
+* **cc-product-feature-list:** init component ([dfd317c](https://github.com/CleverCloud/clever-components/commit/dfd317ca25ea64c42137553d6e46effc063de9d1))
+* **cc-product-feature-value:** init component ([d9b7287](https://github.com/CleverCloud/clever-components/commit/d9b7287268749ae87c81a34dbd7068967638175e))
+* **cc-pulsar-dashboard:** group all add-on blocks into one component ([7538b66](https://github.com/CleverCloud/clever-components/commit/7538b663d53fa8e38ed9f94a869420544e45487c))
+* **cc-redis-dashboard:** group all add-on blocks into one component ([5f05503](https://github.com/CleverCloud/clever-components/commit/5f05503e6ce2d2286941675af45421f5608d4350))
+
+
+### 🐛 Bug Fixes
+
+* **cc-addon-admin:** keep user input when an update fails ([c2a72fc](https://github.com/CleverCloud/clever-components/commit/c2a72fc2b8733434262fe9d21e715110517ba371))
+* **cc-env-var-form:** keep unsaved variables when saving fails ([f64b7c7](https://github.com/CleverCloud/clever-components/commit/f64b7c734e4c93cb16d526a85d371f9e91074268))
+* **cc-keycloak-dashboard:** hide monthly active users when the API does not provide them ([ce52979](https://github.com/CleverCloud/clever-components/commit/ce52979960ca667642ea75f7458572d410e1e0fb))
+
+
+### 🛠 Code Refactoring
+
+* **cc-addon-admin:** remove the smart component ([f267585](https://github.com/CleverCloud/clever-components/commit/f26758513a3ccff7177e4fd3eb1d0e4e9276c107))
+* **cc-addon-header:** remove the Kubernetes smart component ([bc0227a](https://github.com/CleverCloud/clever-components/commit/bc0227a4d2414384821573c8dbe0938b3219a7b2))
+* **cc-addon-info:** remove component ([8a7a8b5](https://github.com/CleverCloud/clever-components/commit/8a7a8b5973ac028ae0a6cf19a4cfb0aa8e20b0c4))
+* **cc-addon-info:** remove the Kubernetes smart component ([bcc2d8d](https://github.com/CleverCloud/clever-components/commit/bcc2d8d89bdee9b7e02316ef963f76fa2a64cf14))
+* **cc-keycloak-dashboard:** replace cc-addon-info with composable dashboard rows ([89f7117](https://github.com/CleverCloud/clever-components/commit/89f711781c627ea7ded10dcb0cf4c426aa2ba4cd))
+* **cc-matomo-dashboard:** replace cc-addon-info with composable dashboard rows ([260938c](https://github.com/CleverCloud/clever-components/commit/260938c3ea4be770f6399aa80a29959838469731))
+* **cc-metabase-dashboard:** replace cc-addon-info with composable dashboard rows ([3ea69bb](https://github.com/CleverCloud/clever-components/commit/3ea69bbb59c515baabb9e1ca669e79acf159fd8d))
+* **cc-otoroshi-dashboard:** replace cc-addon-info with composable dashboard rows ([fd8d451](https://github.com/CleverCloud/clever-components/commit/fd8d4510d87880d047e2817b40a5147c372e66b5))
+
 ## [28.1.0](https://github.com/CleverCloud/clever-components/compare/28.0.1...28.1.0) (2026-12-17)
 
 
