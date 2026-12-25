@@ -21,7 +21,7 @@ const MANIFEST_VERSION = 1;
 const SOURCE_DIR = 'dist-cdn';
 
 const SEMVER_ENTRY_COMPARATOR = (e1, e2) => semver.rcompare(e1.name, e2.name);
-const DEFAULT_ENTRY_COMPARATOR = (e1, e2) => e1.name.localeCompare(e2.name, null, { sensitivity: 'base' });
+const DEFAULT_ENTRY_COMPARATOR = (e1, e2) => e1.name.localeCompare(e2.name, undefined, { sensitivity: 'base' });
 
 /**
  * The class manages CDN entries stored in a Clever Cloud Cellar addon.
