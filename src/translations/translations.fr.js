@@ -1582,6 +1582,32 @@ export const translations = {
   'cc-materia-ts-dashboard.quota.update.success': `La limite a été modifiée.`,
   //#endregion
   //#region cc-materia-ts-token-list
+  'cc-materia-ts-token-list.additional.create': `Créer un token`,
+  'cc-materia-ts-token-list.additional.creation': `Création\u00A0: `,
+  'cc-materia-ts-token-list.additional.date': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.additional.description': `Pour les usages en dehors de Clever Cloud (Grafana, CI, scripts). Ils ne sont ni injectés automatiquement, ni renouvelés. Un token révoqué cesse de fonctionner immédiatement.`,
+  'cc-materia-ts-token-list.additional.edit': `Modifier`,
+  'cc-materia-ts-token-list.additional.edit.a11y-name': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Modifier les tags du token ${name}`,
+  'cc-materia-ts-token-list.additional.empty': `Vous n'avez encore créé aucun token additionnel.`,
+  'cc-materia-ts-token-list.additional.expiration': `Expiration\u00A0: `,
+  'cc-materia-ts-token-list.additional.expired': `Expiré`,
+  'cc-materia-ts-token-list.additional.expires-soon': `Expire bientôt`,
+  'cc-materia-ts-token-list.additional.heading': `Tokens additionnels`,
+  'cc-materia-ts-token-list.additional.id.a11y-name': `ID du token`,
+  'cc-materia-ts-token-list.additional.kind': `Type\u00A0: `,
+  'cc-materia-ts-token-list.additional.kind.read': `Lecture`,
+  'cc-materia-ts-token-list.additional.kind.write': `Écriture`,
+  'cc-materia-ts-token-list.additional.labels': `Filtre de données\u00A0: `,
+  'cc-materia-ts-token-list.additional.revoke': `Révoquer`,
+  'cc-materia-ts-token-list.additional.revoke.a11y-name': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Révoquer le token ${name}`,
+  'cc-materia-ts-token-list.additional.revoke.error': `Une erreur est survenue pendant la révocation du token.`,
+  'cc-materia-ts-token-list.additional.revoke.success': `Le token a bien été révoqué.`,
+  'cc-materia-ts-token-list.additional.revoked': `Révoqué`,
+  'cc-materia-ts-token-list.additional.tags-update.error': `Une erreur est survenue pendant la mise à jour des tags.`,
+  'cc-materia-ts-token-list.additional.tags-update.success': `Les tags ont bien été mis à jour.`,
+  'cc-materia-ts-token-list.additional.token': /** @param {{ name: string }} _ */ ({ name }) => `Token de ${name}`,
   'cc-materia-ts-token-list.automatic-renewal': `Renouvellement automatique`,
   'cc-materia-ts-token-list.description': `Cette paire lecture/écriture est automatiquement injectée, sous forme de variables d'environnement, dans les applications liées. Clever Cloud se charge de les maintenir à jour.`,
   'cc-materia-ts-token-list.dialog.heading': `Configurer le renouvellement automatique`,
@@ -1608,6 +1634,18 @@ export const translations = {
   'cc-materia-ts-token-list.renewal-period.update.token-refresh-error': `Le renouvellement automatique a été modifié, mais les tokens n'ont pas pu être rafraîchis. Rechargez la page pour voir les derniers tokens`,
   'cc-materia-ts-token-list.renewal-period.value': /** @param {{ days: number }} _ */ ({ days }) =>
     `${formatNumber(lang, days)} ${plural(days, 'jour')} avant expiration`,
+  'cc-materia-ts-token-list.tags-dialog.error.too-long': /** @param {{ max: number }} _ */ ({ max }) =>
+    `Un tag ne peut pas dépasser ${max} caractères.`,
+  'cc-materia-ts-token-list.tags-dialog.error.too-many': /** @param {{ max: number }} _ */ ({ max }) =>
+    `Un token ne peut pas avoir plus de ${max} tags.`,
+  'cc-materia-ts-token-list.tags-dialog.heading': /** @param {{ name: string }} _ */ ({ name }) => `Tags de ${name}`,
+  'cc-materia-ts-token-list.tags-dialog.input.help': /** @param {{ max: number, maxLength: number }} _ */ ({
+    max,
+    maxLength,
+  }) =>
+    `Étiquettes libres pour trier vos tokens, séparées par des espaces. ${max} tags de ${maxLength} caractères au plus.`,
+  'cc-materia-ts-token-list.tags-dialog.input.label': `Tags`,
+  'cc-materia-ts-token-list.tags-dialog.submit': `Enregistrer`,
   'cc-materia-ts-token-list.write-token.label': `Token d'écriture`,
   //#endregion
   //#region cc-matomo-dashboard

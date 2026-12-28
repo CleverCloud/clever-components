@@ -136,7 +136,11 @@ import {
   CcMapMarkerLeaveEvent,
 } from '../components/cc-map/cc-map.events.js';
 import { CcMateriaTsQuotaChangeEvent } from '../components/cc-materia-ts-dashboard/cc-materia-ts-dashboard.events.js';
-import { CcMateriaTsTokenRenewalPeriodChangeEvent } from '../components/cc-materia-ts-token-list/cc-materia-ts-token-list.events.js';
+import {
+  CcMateriaTsTokenRenewalPeriodChangeEvent,
+  CcMateriaTsTokenRevokeEvent,
+  CcMateriaTsTokenTagsUpdateEvent,
+} from '../components/cc-materia-ts-token-list/cc-materia-ts-token-list.events.js';
 import {
   CcNetworkGroupDeleteEvent,
   CcNetworkGroupWasDeletedEvent,
@@ -345,6 +349,8 @@ declare global {
     'cc-map-marker-leave': CcMapMarkerLeaveEvent;
     'cc-materia-ts-quota-change': CcMateriaTsQuotaChangeEvent;
     'cc-materia-ts-token-renewal-period-change': CcMateriaTsTokenRenewalPeriodChangeEvent;
+    'cc-materia-ts-token-revoke': CcMateriaTsTokenRevokeEvent;
+    'cc-materia-ts-token-tags-update': CcMateriaTsTokenTagsUpdateEvent;
     'cc-multi-select': CcMultiSelectEvent;
     'cc-network-group-delete': CcNetworkGroupDeleteEvent;
     'cc-network-group-link': CcNetworkGroupLinkEvent;

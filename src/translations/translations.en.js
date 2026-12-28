@@ -1572,6 +1572,32 @@ export const translations = {
   'cc-materia-ts-dashboard.quota.update.success': `The limit has been updated.`,
   //#endregion
   //#region cc-materia-ts-token-list
+  'cc-materia-ts-token-list.additional.create': `Create new token`,
+  'cc-materia-ts-token-list.additional.creation': `Creation: `,
+  'cc-materia-ts-token-list.additional.date': /** @param {{ date: string }} _ */ ({ date }) => formatDatetime(date),
+  'cc-materia-ts-token-list.additional.description': `For uses outside of Clever Cloud (Grafana, CI, scripts). These are neither automatically injected nor renewed. A revoked token stops working immediately.`,
+  'cc-materia-ts-token-list.additional.edit': `Modify`,
+  'cc-materia-ts-token-list.additional.edit.a11y-name': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Modify the tags of the token ${name}`,
+  'cc-materia-ts-token-list.additional.empty': `You have not created any additional token yet.`,
+  'cc-materia-ts-token-list.additional.expiration': `Expiration: `,
+  'cc-materia-ts-token-list.additional.expired': `Expired`,
+  'cc-materia-ts-token-list.additional.expires-soon': `Expires soon`,
+  'cc-materia-ts-token-list.additional.heading': `Additional tokens`,
+  'cc-materia-ts-token-list.additional.id.a11y-name': `Token ID`,
+  'cc-materia-ts-token-list.additional.kind': `Type: `,
+  'cc-materia-ts-token-list.additional.kind.read': `Reading`,
+  'cc-materia-ts-token-list.additional.kind.write': `Writing`,
+  'cc-materia-ts-token-list.additional.labels': `Data filter: `,
+  'cc-materia-ts-token-list.additional.revoke': `Revoke`,
+  'cc-materia-ts-token-list.additional.revoke.a11y-name': /** @param {{ name: string }} _ */ ({ name }) =>
+    `Revoke the token ${name}`,
+  'cc-materia-ts-token-list.additional.revoke.error': `Something went wrong while revoking the token.`,
+  'cc-materia-ts-token-list.additional.revoke.success': `The token has been revoked.`,
+  'cc-materia-ts-token-list.additional.revoked': `Revoked`,
+  'cc-materia-ts-token-list.additional.tags-update.error': `Something went wrong while updating the tags.`,
+  'cc-materia-ts-token-list.additional.tags-update.success': `The tags have been updated.`,
+  'cc-materia-ts-token-list.additional.token': /** @param {{ name: string }} _ */ ({ name }) => `Token of ${name}`,
   'cc-materia-ts-token-list.automatic-renewal': `Automatic renewal`,
   'cc-materia-ts-token-list.description': `This read/write pair is automatically injected, in the form of environment variables, into linked applications. Clever Cloud ensures that they are updated.`,
   'cc-materia-ts-token-list.dialog.heading': `Configure automatic renewal`,
@@ -1598,6 +1624,17 @@ export const translations = {
   'cc-materia-ts-token-list.renewal-period.update.token-refresh-error': `Automatic renewal has been updated, but the tokens could not be refreshed. Reload the page to see the latest tokens`,
   'cc-materia-ts-token-list.renewal-period.value': /** @param {{ days: number }} _ */ ({ days }) =>
     `${formatNumber(lang, days)} ${plural(days, 'day')} before expiration`,
+  'cc-materia-ts-token-list.tags-dialog.error.too-long': /** @param {{ max: number }} _ */ ({ max }) =>
+    `A tag cannot be longer than ${max} characters.`,
+  'cc-materia-ts-token-list.tags-dialog.error.too-many': /** @param {{ max: number }} _ */ ({ max }) =>
+    `A token cannot have more than ${max} tags.`,
+  'cc-materia-ts-token-list.tags-dialog.heading': /** @param {{ name: string }} _ */ ({ name }) => `Tags of ${name}`,
+  'cc-materia-ts-token-list.tags-dialog.input.help': /** @param {{ max: number, maxLength: number }} _ */ ({
+    max,
+    maxLength,
+  }) => `Free labels to sort your tokens, separated by spaces. At most ${max} tags of ${maxLength} characters.`,
+  'cc-materia-ts-token-list.tags-dialog.input.label': `Tags`,
+  'cc-materia-ts-token-list.tags-dialog.submit': `Save`,
   'cc-materia-ts-token-list.write-token.label': `Writing token`,
   //#endregion
   //#region cc-matomo-dashboard
