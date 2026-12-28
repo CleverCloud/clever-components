@@ -586,7 +586,6 @@ export const translations = {
   'cc-communications-dashboard.channels.heading': `Types de canaux`,
   'cc-communications-dashboard.product.heading': `Produit lié`,
   'cc-communications-dashboard.product.none': `Aucun pour le moment`,
-  'cc-communications-dashboard.status.active': `Actif`,
   'cc-communications-dashboard.status.heading': `Statut`,
   'cc-communications-dashboard.status.suspended': `Suspendu`,
   'cc-communications-dashboard.status.suspended.warning': `Aucune nouvelle campagne ne peut démarrer et les messages en file d'attente sont bloqués jusqu'à la levée de la suspension. Les envois directs par l'API peuvent aussi être refusés.`,

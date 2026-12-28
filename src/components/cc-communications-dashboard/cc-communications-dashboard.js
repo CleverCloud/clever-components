@@ -169,13 +169,14 @@ export class CcCommunicationsDashboard extends LitElement {
 
     const skeleton = infoState.type === 'loading';
     const info = skeleton ? SKELETON_INFO : infoState;
+    // The status is only worth a row when something is wrong
     const suspended = info.status === 'suspended';
 
     return html`
       <cc-block>
         <div slot="header-title">${i18n('cc-addon-dashboard.info.heading')}</div>
         <div slot="content" class="info-content">
-          ${suspended && !skeleton
+          ${suspended
             ? html`
                 <cc-notice
                   intent="warning"
@@ -190,18 +191,15 @@ export class CcCommunicationsDashboard extends LitElement {
                 ${i18n('cc-addon-dashboard.creation-date.value', { date: info.creationDate })}
               </p>
             </cc-info-row>
-            <cc-info-row label=${i18n('cc-communications-dashboard.status.heading')}>
-              <cc-badge
-                intent=${suspended ? 'warning' : 'success'}
-                weight="outlined"
-                .icon=${suspended ? iconSuspended : iconAvailable}
-                ?skeleton=${skeleton}
-              >
-                ${suspended
-                  ? i18n('cc-communications-dashboard.status.suspended')
-                  : i18n('cc-communications-dashboard.status.active')}
-              </cc-badge>
-            </cc-info-row>
+            ${suspended
+              ? html`
+                  <cc-info-row label=${i18n('cc-communications-dashboard.status.heading')}>
+                    <cc-badge intent="warning" weight="outlined" .icon=${iconSuspended}>
+                      ${i18n('cc-communications-dashboard.status.suspended')}
+                    </cc-badge>
+                  </cc-info-row>
+                `
+              : ''}
             <cc-info-row label=${i18n('cc-communications-dashboard.product.heading')}>
               <p class=${classMap({ skeleton })}>${info.product ?? i18n('cc-communications-dashboard.product.none')}</p>
             </cc-info-row>

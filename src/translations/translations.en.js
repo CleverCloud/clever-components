@@ -575,7 +575,6 @@ export const translations = {
   'cc-communications-dashboard.channels.heading': `Channel types`,
   'cc-communications-dashboard.product.heading': `Linked product`,
   'cc-communications-dashboard.product.none': `None yet`,
-  'cc-communications-dashboard.status.active': `Active`,
   'cc-communications-dashboard.status.heading': `Status`,
   'cc-communications-dashboard.status.suspended': `Suspended`,
   'cc-communications-dashboard.status.suspended.warning': `No new campaign can start and queued messages are on hold until the suspension is lifted. Direct sends through the API may also be refused.`,
