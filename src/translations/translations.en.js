@@ -561,6 +561,31 @@ export const translations = {
     `Copy to clipboard - ${text.substring(0, 5).trim()}${text.length >= 5 ? '…' : ''}`,
   'cc-clipboard.copy.empty': `Copy to clipboard`,
   //#endregion
+  //#region cc-communications-campaigns
+  'cc-communications-campaigns.channel.chat': `Chat`,
+  'cc-communications-campaigns.channel.console-notification': `Console notification`,
+  'cc-communications-campaigns.channel.email': `Email`,
+  'cc-communications-campaigns.channel.notice': `Notice`,
+  'cc-communications-campaigns.channel.webhook': `Webhook`,
+  'cc-communications-campaigns.column.campaign': `Campaign`,
+  'cc-communications-campaigns.column.channels': `Channels`,
+  'cc-communications-campaigns.column.created': `Created`,
+  'cc-communications-campaigns.column.failed': `Failed`,
+  'cc-communications-campaigns.column.pending': `Pending`,
+  'cc-communications-campaigns.column.sent': `Sent`,
+  'cc-communications-campaigns.column.state': `State`,
+  'cc-communications-campaigns.date': /** @param {{date: string|number}} _ */ ({ date }) => formatDatetime(date),
+  'cc-communications-campaigns.empty': `No campaign yet.`,
+  'cc-communications-campaigns.error': `Something went wrong while loading campaigns`,
+  'cc-communications-campaigns.heading': `Campaigns`,
+  'cc-communications-campaigns.load-more': `Show more`,
+  'cc-communications-campaigns.load-more.error': `Something went wrong while loading more campaigns`,
+  'cc-communications-campaigns.loaded': /** @param {{count: number}} _ */ ({ count }) =>
+    `${formatNumber(lang, count)} ${plural(count, 'campaign')} displayed`,
+  'cc-communications-campaigns.number': /** @param {{value: number}} _ */ ({ value }) => formatNumber(lang, value),
+  'cc-communications-campaigns.table.a11y-name': `Campaigns table, scrollable`,
+  'cc-communications-campaigns.table.caption': `Latest campaigns with their state and the number of messages sent, failed and pending`,
+  //#endregion
   //#region cc-communications-dashboard
   'cc-communications-dashboard.channel.available': `Available`,
   'cc-communications-dashboard.channel.chat': `Chat`,
@@ -578,6 +603,71 @@ export const translations = {
   'cc-communications-dashboard.status.heading': `Status`,
   'cc-communications-dashboard.status.suspended': `Suspended`,
   'cc-communications-dashboard.status.suspended.warning': `No new campaign can start and queued messages are on hold until the suspension is lifted. Direct sends through the API may also be refused.`,
+  //#endregion
+  //#region cc-communications-usage
+  'cc-communications-usage.bucket.day': /** @param {{date: number}} _ */ ({ date }) => formatDateOnly(date),
+  'cc-communications-usage.bucket.day.full': /** @param {{date: number}} _ */ ({ date }) => formatDateOnly(date),
+  'cc-communications-usage.bucket.hour': /** @param {{date: string}} _ */ ({ date }) => formatHours(date),
+  'cc-communications-usage.bucket.hour.full': /** @param {{date: string}} _ */ ({ date }) => formatDatetime(date),
+  'cc-communications-usage.channel.chat': `Chat`,
+  'cc-communications-usage.channel.console-notification': `Console notification`,
+  'cc-communications-usage.channel.email': `Email`,
+  'cc-communications-usage.channel.failed': `Failed`,
+  'cc-communications-usage.channel.notice': `Notice`,
+  'cc-communications-usage.channel.sent': `Sent`,
+  'cc-communications-usage.channel.webhook': `Webhook`,
+  'cc-communications-usage.chart.a11y-name':
+    /** @param {{channel: string, sent: number, failed: number, period: string}} _ */ ({
+      channel,
+      sent,
+      failed,
+      period,
+    }) =>
+      `${channel}, ${period}: ${formatNumber(lang, sent)} sent, ${formatNumber(lang, failed)} failed. Bar chart, the same data is available in the table below.`,
+  'cc-communications-usage.chart.caption': /** @param {{channel: string, period: string}} _ */ ({ channel, period }) =>
+    `Messages sent and failed, ${channel}, ${period}`,
+  'cc-communications-usage.chart.column.date': `Date`,
+  'cc-communications-usage.chart.data': `Show the data as a table`,
+  'cc-communications-usage.chart.tooltip.failed': /** @param {{count: number}} _ */ ({ count }) =>
+    `Failed: ${formatNumber(lang, count)}`,
+  'cc-communications-usage.chart.tooltip.sent': /** @param {{count: number}} _ */ ({ count }) =>
+    `Sent: ${formatNumber(lang, count)}`,
+  'cc-communications-usage.error': `Something went wrong while loading quotas and usage`,
+  'cc-communications-usage.heading': `Quotas and usage`,
+  'cc-communications-usage.messages.empty': `No message was sent over this period.`,
+  'cc-communications-usage.messages.heading': `Messages`,
+  'cc-communications-usage.number': /** @param {{value: number}} _ */ ({ value }) => formatNumber(lang, value),
+  'cc-communications-usage.period.day': `Last 24 hours`,
+  'cc-communications-usage.period.legend': `Period`,
+  'cc-communications-usage.period.month': `Last 30 days`,
+  'cc-communications-usage.period.week': `Last 7 days`,
+  'cc-communications-usage.quota.campaigns-per-day': `Campaigns per day`,
+  'cc-communications-usage.quota.chats-per-day': `Chats per day`,
+  'cc-communications-usage.quota.chats-per-hour': `Chats per hour`,
+  'cc-communications-usage.quota.emails-per-day': `Emails per day`,
+  'cc-communications-usage.quota.emails-per-hour': `Emails per hour`,
+  'cc-communications-usage.quota.numbers': /** @param {{used: number, limit: number}} _ */ ({ used, limit }) =>
+    `${formatNumber(lang, used)} / ${formatNumber(lang, limit)}`,
+  'cc-communications-usage.quota.sends-per-day': `Direct sends per day`,
+  'cc-communications-usage.quota.sends-per-hour': `Direct sends per hour`,
+  'cc-communications-usage.quota.status.exceeded': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    `${formatPercent(lang, ratio)} used, over the limit`,
+  'cc-communications-usage.quota.status.ok': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    `${formatPercent(lang, ratio)} used`,
+  'cc-communications-usage.quota.status.reached': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    `${formatPercent(lang, ratio)} used, limit reached`,
+  'cc-communications-usage.quota.status.warning': /** @param {{ratio: number}} _ */ ({ ratio }) =>
+    `${formatPercent(lang, ratio)} used, close to the limit`,
+  'cc-communications-usage.quota.status.zero': `The limit is 0: nothing is allowed.`,
+  'cc-communications-usage.quota.updates-per-hour': `Updates per hour`,
+  'cc-communications-usage.quota.webhooks-per-day': `Webhooks per day`,
+  'cc-communications-usage.quota.webhooks-per-hour': `Webhooks per hour`,
+  'cc-communications-usage.quotas.day': `Last 24 hours`,
+  'cc-communications-usage.quotas.heading': `Quotas`,
+  'cc-communications-usage.quotas.hour': `Last hour`,
+  'cc-communications-usage.range': /** @param {{from: string, to: string}} _ */ ({ from, to }) =>
+    `From ${formatDatetime(from)} to ${formatDatetime(to)}`,
+  'cc-communications-usage.updating': `Updating…`,
   //#endregion
   //#region cc-datetime-relative
   'cc-datetime-relative.distance': /** @param {{date: string|number}} _ */ ({ date }) => formatDistanceToNow(date),

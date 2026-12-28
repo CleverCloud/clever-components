@@ -14,11 +14,13 @@ import '../cc-addon-credentials/cc-addon-credentials.js';
 import '../cc-addon-header/cc-addon-header.js';
 import '../cc-badge/cc-badge.js';
 import '../cc-block/cc-block.js';
+import '../cc-communications-campaigns/cc-communications-campaigns.js';
+import '../cc-communications-usage/cc-communications-usage.js';
 import '../cc-info-list/cc-info-list.js';
 import '../cc-notice/cc-notice.js';
 
 /**
- * @import { CommunicationsChannel, CommunicationsChannelCode, CommunicationsCredentials, CommunicationsDashboardChannelsState, CommunicationsDashboardCredentialsState, CommunicationsDashboardHeaderState, CommunicationsDashboardInfoState, CommunicationsInfo } from './cc-communications-dashboard.types.js'
+ * @import { CommunicationsChannel, CommunicationsChannelCode, CommunicationsCredentials, CommunicationsDashboardCampaignsState, CommunicationsDashboardChannelsState, CommunicationsDashboardCredentialsState, CommunicationsDashboardHeaderState, CommunicationsDashboardInfoState, CommunicationsDashboardUsageState, CommunicationsInfo } from './cc-communications-dashboard.types.js'
  * @import { AddonAdminState } from '../cc-addon-admin/cc-addon-admin.types.js'
  * @import { AddonCredential } from '../cc-addon-credentials-content/cc-addon-credentials-content.types.js'
  * @import { AddonCredentialsState } from '../cc-addon-credentials/cc-addon-credentials.types.js'
@@ -53,7 +55,7 @@ const SKELETON_CHANNELS = ['email', 'webhook', 'chat', 'console_notification', '
 }));
 
 /**
- * A component displaying the dashboard of a communication add-on: header, information, credentials, channels and administration.
+ * A component displaying the dashboard of a communication add-on: header, information, credentials, channels, quotas and usage, campaigns and administration.
  *
  * @cssdisplay grid
  * @slot notices - Notices about the add-on, displayed between the header and the information block.
@@ -62,10 +64,12 @@ export class CcCommunicationsDashboard extends LitElement {
   static get properties() {
     return {
       adminState: { type: Object, attribute: false },
+      campaignsState: { type: Object, attribute: false },
       channelsState: { type: Object, attribute: false },
       credentialsState: { type: Object, attribute: false },
       headerState: { type: Object, attribute: false },
       infoState: { type: Object, attribute: false },
+      usageState: { type: Object, attribute: false },
     };
   }
 
@@ -74,6 +78,9 @@ export class CcCommunicationsDashboard extends LitElement {
 
     /** @type {AddonAdminState} Sets the state of the administration block. */
     this.adminState = { type: 'loading' };
+
+    /** @type {CommunicationsDashboardCampaignsState} Sets the state of the campaigns block. */
+    this.campaignsState = { type: 'loading' };
 
     /** @type {CommunicationsDashboardChannelsState} Sets the state of the channels block. */
     this.channelsState = { type: 'loading' };
@@ -86,6 +93,9 @@ export class CcCommunicationsDashboard extends LitElement {
 
     /** @type {CommunicationsDashboardInfoState} Sets the state of the information block. */
     this.infoState = { type: 'loading' };
+
+    /** @type {CommunicationsDashboardUsageState} Sets the state of the quotas and usage block. */
+    this.usageState = { type: 'loading', period: 'day' };
   }
 
   /** @returns {CcAddonHeaderState} */
@@ -157,6 +167,8 @@ export class CcCommunicationsDashboard extends LitElement {
       ${this._renderInfo(this.infoState)}
       <cc-addon-credentials .state=${this._getCredentialsState()}></cc-addon-credentials>
       ${this._renderChannels(this.channelsState)}
+      <cc-communications-usage .state=${this.usageState}></cc-communications-usage>
+      <cc-communications-campaigns .state=${this.campaignsState}></cc-communications-campaigns>
       <cc-addon-admin no-danger-zone-backup-text no-danger-zone-vm-text .state=${this.adminState}></cc-addon-admin>
     `;
   }
