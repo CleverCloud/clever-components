@@ -562,6 +562,8 @@ export const translations = {
   'cc-clipboard.copy.empty': `Copy to clipboard`,
   //#endregion
   //#region cc-communications-campaigns
+  'cc-communications-campaigns.category.announcement': `Announcement`,
+  'cc-communications-campaigns.category.service': `Service`,
   'cc-communications-campaigns.channel.chat': `Chat`,
   'cc-communications-campaigns.channel.console-notification': `Console notification`,
   'cc-communications-campaigns.channel.email': `Email`,
@@ -583,6 +585,11 @@ export const translations = {
   'cc-communications-campaigns.loaded': /** @param {{count: number}} _ */ ({ count }) =>
     `${formatNumber(lang, count)} ${plural(count, 'campaign')} displayed`,
   'cc-communications-campaigns.number': /** @param {{value: number}} _ */ ({ value }) => formatNumber(lang, value),
+  'cc-communications-campaigns.state.closed': `Closed`,
+  'cc-communications-campaigns.state.draft': `Draft`,
+  'cc-communications-campaigns.state.open': `Open`,
+  'cc-communications-campaigns.state.rejected': `Rejected`,
+  'cc-communications-campaigns.state.sending': `Sending`,
   'cc-communications-campaigns.table.a11y-name': `Campaigns table, scrollable`,
   'cc-communications-campaigns.table.caption': `Latest campaigns with their state and the number of messages sent, failed and pending`,
   //#endregion
@@ -672,6 +679,7 @@ export const translations = {
   'cc-communications-usage.quotas.hour': `Last hour`,
   'cc-communications-usage.range': /** @param {{from: string, to: string}} _ */ ({ from, to }) =>
     `From ${formatDatetime(from)} to ${formatDatetime(to)}`,
+  'cc-communications-usage.retry': `Try again`,
   'cc-communications-usage.updating': `Updating…`,
   //#endregion
   //#region cc-datetime-relative

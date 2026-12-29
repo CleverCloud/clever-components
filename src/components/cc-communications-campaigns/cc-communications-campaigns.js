@@ -67,6 +67,42 @@ export class CcCommunicationsCampaigns extends LitElement {
     this._listRef = createRef();
   }
 
+  /**
+   * @param {string} category
+   * @returns {string} The category as the API names it when it is not a known one
+   */
+  _getCategoryLabel(category) {
+    switch (category) {
+      case 'service':
+        return i18n('cc-communications-campaigns.category.service');
+      case 'announcement':
+        return i18n('cc-communications-campaigns.category.announcement');
+      default:
+        return category;
+    }
+  }
+
+  /**
+   * @param {string} state
+   * @returns {string} The state as the API names it when it is not a known one
+   */
+  _getStateLabel(state) {
+    switch (state) {
+      case 'draft':
+        return i18n('cc-communications-campaigns.state.draft');
+      case 'sending':
+        return i18n('cc-communications-campaigns.state.sending');
+      case 'open':
+        return i18n('cc-communications-campaigns.state.open');
+      case 'closed':
+        return i18n('cc-communications-campaigns.state.closed');
+      case 'rejected':
+        return i18n('cc-communications-campaigns.state.rejected');
+      default:
+        return state;
+    }
+  }
+
   /** @param {CommunicationsChannelCode} code */
   _getChannelLabel(code) {
     switch (code) {
@@ -182,10 +218,10 @@ export class CcCommunicationsCampaigns extends LitElement {
       <tr>
         <th scope="row">
           <span class="template-key ${classMap({ skeleton })}">${campaign.templateKey}</span>
-          <span class="category ${classMap({ skeleton })}">${campaign.category}</span>
+          <span class="category ${classMap({ skeleton })}">${this._getCategoryLabel(campaign.category)}</span>
         </th>
         <td>
-          <cc-badge weight="outlined" ?skeleton=${skeleton}>${campaign.state}</cc-badge>
+          <cc-badge weight="outlined" ?skeleton=${skeleton}>${this._getStateLabel(campaign.state)}</cc-badge>
         </td>
         <td>
           <span class=${classMap({ skeleton })}>

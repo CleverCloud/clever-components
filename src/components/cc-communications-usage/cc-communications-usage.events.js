@@ -5,7 +5,7 @@ import { CcEvent } from '../../lib/events.js';
  */
 
 /**
- * Dispatched when another period is selected.
+ * Dispatched when another period is selected, or to load the current one again after an error.
  * @extends {CcEvent<CommunicationsUsagePeriod>}
  */
 export class CcCommunicationsUsagePeriodChangeEvent extends CcEvent {

@@ -573,6 +573,8 @@ export const translations = {
   'cc-clipboard.copy.empty': `Copier dans le presse-papier`,
   //#endregion
   //#region cc-communications-campaigns
+  'cc-communications-campaigns.category.announcement': `Annonce`,
+  'cc-communications-campaigns.category.service': `Service`,
   'cc-communications-campaigns.channel.chat': `Chat`,
   'cc-communications-campaigns.channel.console-notification': `Notification console`,
   'cc-communications-campaigns.channel.email': `E-mail`,
@@ -594,6 +596,11 @@ export const translations = {
   'cc-communications-campaigns.loaded': /** @param {{count: number}} _ */ ({ count }) =>
     `${formatNumber(lang, count)} ${plural(count, 'campagne')} affichée${count > 1 ? 's' : ''}`,
   'cc-communications-campaigns.number': /** @param {{value: number}} _ */ ({ value }) => formatNumber(lang, value),
+  'cc-communications-campaigns.state.closed': `Close`,
+  'cc-communications-campaigns.state.draft': `Brouillon`,
+  'cc-communications-campaigns.state.open': `Ouverte`,
+  'cc-communications-campaigns.state.rejected': `Refusée`,
+  'cc-communications-campaigns.state.sending': `En cours d'envoi`,
   'cc-communications-campaigns.table.a11y-name': `Tableau des campagnes, défilable`,
   'cc-communications-campaigns.table.caption': `Dernières campagnes avec leur état et le nombre de messages envoyés, en échec et en attente`,
   //#endregion
@@ -683,6 +690,7 @@ export const translations = {
   'cc-communications-usage.quotas.hour': `Dernière heure`,
   'cc-communications-usage.range': /** @param {{from: string, to: string}} _ */ ({ from, to }) =>
     `Du ${formatDatetime(from)} au ${formatDatetime(to)}`,
+  'cc-communications-usage.retry': `Réessayer`,
   'cc-communications-usage.updating': `Mise à jour…`,
   //#endregion
   //#region cc-datetime-relative

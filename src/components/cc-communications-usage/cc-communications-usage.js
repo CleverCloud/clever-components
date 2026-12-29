@@ -13,6 +13,7 @@ import { accessibilityStyles } from '../../styles/accessibility.js';
 import { skeletonStyles } from '../../styles/skeleton.js';
 import { i18n } from '../../translations/translation.js';
 import '../cc-block/cc-block.js';
+import '../cc-button/cc-button.js';
 import '../cc-icon/cc-icon.js';
 import '../cc-notice/cc-notice.js';
 import '../cc-toggle/cc-toggle.js';
@@ -124,6 +125,7 @@ function getLocalDateOfUtcDay(utcDay) {
  * ## Details
  *
  * * The period is chosen with a toggle. Choosing another one dispatches `cc-communications-usage-period-change`, the component keeps its current period until the new state is set.
+ * * When the usage could not be loaded, a button dispatches the same event with the current period to try again.
  * * Quotas are rolling windows (last hour, last 24 hours), they do not depend on the period.
  * * A quota gets a warning look from 80 % and an error look from 100 %. Numbers and a text are always displayed so the level never relies on colour alone.
  * * Charts are drawn on a canvas: each one comes with a collapsed data table as its text equivalent.
@@ -364,6 +366,10 @@ export class CcCommunicationsUsage extends LitElement {
     }
   }
 
+  _onRetry() {
+    this.dispatchEvent(new CcCommunicationsUsagePeriodChangeEvent(this.state.period));
+  }
+
   connectedCallback() {
     super.connectedCallback();
     // The charts were destroyed when the component was disconnected
@@ -405,7 +411,14 @@ export class CcCommunicationsUsage extends LitElement {
         <div slot="content" class="content" aria-busy=${reloading ? 'true' : 'false'}>
           <p class="updating" role="status">${reloading ? i18n('cc-communications-usage.updating') : ''}</p>
           ${this.state.type === 'error'
-            ? html`<cc-notice intent="warning" message=${i18n('cc-communications-usage.error')}></cc-notice>`
+            ? html`
+                <cc-notice intent="warning" message=${i18n('cc-communications-usage.error')}></cc-notice>
+                <div>
+                  <cc-button outlined primary @cc-click=${this._onRetry}
+                    >${i18n('cc-communications-usage.retry')}</cc-button
+                  >
+                </div>
+              `
             : this._renderUsage(this.state.type === 'loading' ? SKELETON_USAGE : this.state.usage, skeleton, reloading)}
         </div>
       </cc-block>
