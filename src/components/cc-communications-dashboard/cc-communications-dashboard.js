@@ -160,6 +160,24 @@ export class CcCommunicationsDashboard extends LitElement {
     }
   }
 
+  /** @param {CommunicationsChannelCode} code */
+  _getChannelDescription(code) {
+    switch (code) {
+      case 'email':
+        return i18n('cc-communications-dashboard.channel.email.description');
+      case 'webhook':
+        return i18n('cc-communications-dashboard.channel.webhook.description');
+      case 'chat':
+        return i18n('cc-communications-dashboard.channel.chat.description');
+      case 'console_notification':
+        return i18n('cc-communications-dashboard.channel.console-notification.description');
+      case 'notice':
+        return i18n('cc-communications-dashboard.channel.notice.description');
+      default:
+        return '';
+    }
+  }
+
   render() {
     return html`
       <cc-addon-header .state=${this._getHeaderState()}></cc-addon-header>
@@ -240,31 +258,34 @@ export class CcCommunicationsDashboard extends LitElement {
           ${channels.map(
             (channel) => html`
               <cc-info-row label=${this._getChannelLabel(channel.code)}>
-                <div class="channel-status">
-                  <cc-badge
-                    intent=${channel.available ? 'success' : 'warning'}
-                    weight="outlined"
-                    .icon=${channel.available ? iconAvailable : iconUnavailable}
-                    ?skeleton=${skeleton}
-                  >
-                    ${channel.available
-                      ? i18n('cc-communications-dashboard.channel.available')
-                      : i18n('cc-communications-dashboard.channel.unavailable')}
-                  </cc-badge>
-                  ${channel.usedByProduct != null
-                    ? html`
-                        <cc-badge
-                          intent=${channel.usedByProduct ? 'info' : 'neutral'}
-                          weight="outlined"
-                          .icon=${channel.usedByProduct ? iconAvailable : iconNotUsed}
-                          ?skeleton=${skeleton}
-                        >
-                          ${channel.usedByProduct
-                            ? i18n('cc-communications-dashboard.channel.used')
-                            : i18n('cc-communications-dashboard.channel.not-used')}
-                        </cc-badge>
-                      `
-                    : ''}
+                <div class="channel">
+                  <div class="channel-status">
+                    <cc-badge
+                      intent=${channel.available ? 'success' : 'warning'}
+                      weight="outlined"
+                      .icon=${channel.available ? iconAvailable : iconUnavailable}
+                      ?skeleton=${skeleton}
+                    >
+                      ${channel.available
+                        ? i18n('cc-communications-dashboard.channel.available')
+                        : i18n('cc-communications-dashboard.channel.unavailable')}
+                    </cc-badge>
+                    ${channel.usedByProduct != null
+                      ? html`
+                          <cc-badge
+                            intent=${channel.usedByProduct ? 'info' : 'neutral'}
+                            weight="outlined"
+                            .icon=${channel.usedByProduct ? iconAvailable : iconNotUsed}
+                            ?skeleton=${skeleton}
+                          >
+                            ${channel.usedByProduct
+                              ? i18n('cc-communications-dashboard.channel.used')
+                              : i18n('cc-communications-dashboard.channel.not-used')}
+                          </cc-badge>
+                        `
+                      : ''}
+                  </div>
+                  <p class="channel-description">${this._getChannelDescription(channel.code)}</p>
                 </div>
               </cc-info-row>
             `,
@@ -285,10 +306,20 @@ export class CcCommunicationsDashboard extends LitElement {
           grid-template-columns: minmax(0, 1fr);
         }
 
+        .channel {
+          display: grid;
+          gap: var(--cc-spacing-3, 0.5em);
+        }
+
         .channel-status {
           display: flex;
           flex-wrap: wrap;
           gap: var(--cc-spacing-3, 0.5em);
+        }
+
+        .channel-description {
+          color: var(--cc-color-text-weak, #404040);
+          margin: 0;
         }
 
         .info-content {
