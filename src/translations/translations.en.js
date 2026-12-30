@@ -215,6 +215,7 @@ export const translations = {
   'cc-addon-credentials-content.code.open-api-url': `OpenAPI URL`,
   'cc-addon-credentials-content.code.password': `Password`,
   'cc-addon-credentials-content.code.port': `Port`,
+  'cc-addon-credentials-content.code.resource-id': `Resource ID`,
   'cc-addon-credentials-content.code.swagger-url': `Swagger UI`,
   'cc-addon-credentials-content.code.tenant-namespace': `Tenant/Namespace`,
   'cc-addon-credentials-content.code.token': `Token`,
@@ -559,6 +560,24 @@ export const translations = {
   'cc-clipboard.copy': /** @param {{text: string}} _ */ ({ text }) =>
     `Copy to clipboard - ${text.substring(0, 5).trim()}${text.length >= 5 ? '…' : ''}`,
   'cc-clipboard.copy.empty': `Copy to clipboard`,
+  //#endregion
+  //#region cc-communications-dashboard
+  'cc-communications-dashboard.channel.available': `Available`,
+  'cc-communications-dashboard.channel.chat': `Chat`,
+  'cc-communications-dashboard.channel.console-notification': `Console notification`,
+  'cc-communications-dashboard.channel.email': `Email`,
+  'cc-communications-dashboard.channel.not-used': `Not used by the linked product`,
+  'cc-communications-dashboard.channel.notice': `Notice`,
+  'cc-communications-dashboard.channel.unavailable': `Unavailable`,
+  'cc-communications-dashboard.channel.used': `Used by the linked product`,
+  'cc-communications-dashboard.channel.webhook': `Webhook`,
+  'cc-communications-dashboard.channels.error': `Something went wrong while loading channel types`,
+  'cc-communications-dashboard.channels.heading': `Channel types`,
+  'cc-communications-dashboard.product.heading': `Linked product`,
+  'cc-communications-dashboard.product.none': `None yet`,
+  'cc-communications-dashboard.status.heading': `Status`,
+  'cc-communications-dashboard.status.suspended': `Suspended`,
+  'cc-communications-dashboard.status.suspended.warning': `No new campaign can start and queued messages are on hold until the suspension is lifted. Direct sends through the API may also be refused.`,
   //#endregion
   //#region cc-datetime-relative
   'cc-datetime-relative.distance': /** @param {{date: string|number}} _ */ ({ date }) => formatDistanceToNow(date),

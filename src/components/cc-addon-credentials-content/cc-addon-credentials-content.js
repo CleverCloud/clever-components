@@ -28,6 +28,7 @@ const credentialsToDisplayAsString = new Set([
   'swagger-url',
   'url',
   'key-id',
+  'resource-id',
 ]);
 /** @type {Set<AddonCredential['code']>} */
 const credentialsToDisplayAsInput = new Set([
@@ -137,6 +138,8 @@ export class CcAddonCredentialsContent extends LitElement {
         return i18n('cc-addon-credentials-content.code.initial-user');
       case 'open-api-url':
         return i18n('cc-addon-credentials-content.code.open-api-url');
+      case 'resource-id':
+        return i18n('cc-addon-credentials-content.code.resource-id');
       case 'swagger-url':
         return i18n('cc-addon-credentials-content.code.swagger-url');
       case 'url':

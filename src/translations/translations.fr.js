@@ -226,6 +226,7 @@ export const translations = {
   'cc-addon-credentials-content.code.open-api-url': `URL OpenAPI`,
   'cc-addon-credentials-content.code.password': `Mot de passe`,
   'cc-addon-credentials-content.code.port': `Port`,
+  'cc-addon-credentials-content.code.resource-id': `ID de la ressource`,
   'cc-addon-credentials-content.code.swagger-url': `Swagger UI`,
   'cc-addon-credentials-content.code.tenant-namespace': `Tenant/Namespace`,
   'cc-addon-credentials-content.code.token': `Token`,
@@ -570,6 +571,24 @@ export const translations = {
   'cc-clipboard.copy': /** @param {{text: string}} _ */ ({ text }) =>
     `Copier dans le presse-papier - ${text.substring(0, 5).trim()}${text.length >= 5 ? '…' : ''}`,
   'cc-clipboard.copy.empty': `Copier dans le presse-papier`,
+  //#endregion
+  //#region cc-communications-dashboard
+  'cc-communications-dashboard.channel.available': `Disponible`,
+  'cc-communications-dashboard.channel.chat': `Chat`,
+  'cc-communications-dashboard.channel.console-notification': `Notification console`,
+  'cc-communications-dashboard.channel.email': `E-mail`,
+  'cc-communications-dashboard.channel.not-used': `Non utilisé par le produit lié`,
+  'cc-communications-dashboard.channel.notice': `Notice`,
+  'cc-communications-dashboard.channel.unavailable': `Indisponible`,
+  'cc-communications-dashboard.channel.used': `Utilisé par le produit lié`,
+  'cc-communications-dashboard.channel.webhook': `Webhook`,
+  'cc-communications-dashboard.channels.error': `Une erreur est survenue pendant le chargement des types de canaux`,
+  'cc-communications-dashboard.channels.heading': `Types de canaux`,
+  'cc-communications-dashboard.product.heading': `Produit lié`,
+  'cc-communications-dashboard.product.none': `Aucun pour le moment`,
+  'cc-communications-dashboard.status.heading': `Statut`,
+  'cc-communications-dashboard.status.suspended': `Suspendu`,
+  'cc-communications-dashboard.status.suspended.warning': `Aucune nouvelle campagne ne peut démarrer et les messages en file d'attente sont bloqués jusqu'à la levée de la suspension. Les envois directs par l'API peuvent aussi être refusés.`,
   //#endregion
   //#region cc-datetime-relative
   'cc-datetime-relative.distance': /** @param {{date: string|number}} _ */ ({ date }) => formatDistanceToNow(date),

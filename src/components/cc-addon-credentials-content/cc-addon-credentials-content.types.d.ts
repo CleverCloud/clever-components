@@ -54,4 +54,5 @@ type AddonCredentialCode =
   | 'url'
   | 'key-id'
   | 'key-secret'
+  | 'resource-id'
   | 'download-file';
