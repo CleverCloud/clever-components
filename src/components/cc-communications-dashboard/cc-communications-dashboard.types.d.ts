@@ -1,4 +1,15 @@
 import { Zone } from '@clevercloud/client/cc-api-commands/zone/zone.types.js';
+import {
+  CommunicationsCampaign,
+  CommunicationsCampaignsState,
+} from '../cc-communications-campaigns/cc-communications-campaigns.types.js';
+import {
+  CommunicationsChannelUsage,
+  CommunicationsQuota,
+  CommunicationsUsageBucket,
+  CommunicationsUsagePeriod,
+  CommunicationsUsageState,
+} from '../cc-communications-usage/cc-communications-usage.types.js';
 
 export type CommunicationsDashboardHeaderState =
   | CommunicationsDashboardHeaderStateLoading
@@ -105,6 +116,10 @@ export interface CommunicationsChannel {
   usedByProduct: boolean | null;
 }
 
+export type CommunicationsDashboardUsageState = CommunicationsUsageState;
+
+export type CommunicationsDashboardCampaignsState = CommunicationsCampaignsState;
+
 export interface GetCommunicationCommandInput {
   ownerId: string;
   /** The `realId` of the add-on. */
@@ -132,4 +147,44 @@ export interface CommunicationResponse {
     available: boolean;
     usedByProduct: boolean | null;
   }>;
+}
+
+export interface GetCommunicationUsageCommandInput {
+  ownerId: string;
+  /** The `realId` of the add-on. */
+  communicationId: string;
+  period: CommunicationsUsagePeriod;
+}
+
+/** Response of `GET /tenants/{id}/communications/{communicationId}/usage`. */
+export interface CommunicationUsageResponse {
+  period: CommunicationsUsagePeriod;
+  /** RFC 3339 date, the start of the first bucket. */
+  from: string;
+  /** RFC 3339 date, now. */
+  to: string;
+  /** Always the ten quotas, in a fixed order. */
+  quotas: Array<CommunicationsQuota>;
+  /** Totals over the period, always the five channels, in the same order. */
+  channels: Array<CommunicationsChannelUsage>;
+  /** Contiguous, oldest first, the last one still running: 24 hours for `day`, 7 or 30 UTC days otherwise. */
+  buckets: Array<CommunicationsUsageBucket>;
+}
+
+export interface GetCommunicationCampaignsCommandInput {
+  ownerId: string;
+  /** The `realId` of the add-on. */
+  communicationId: string;
+  /** From 1 to 100, the API uses 20 when omitted. */
+  limit?: number;
+  /** The `nextCursor` of the previous page. */
+  cursor?: string;
+}
+
+/** Response of `GET /tenants/{id}/communications/{communicationId}/usage/campaigns`. */
+export interface CommunicationCampaignsResponse {
+  /** Newest first, rehearsals excluded. */
+  items: Array<CommunicationsCampaign & { closedAt: string | null }>;
+  /** `null` on the last page. */
+  nextCursor: string | null;
 }

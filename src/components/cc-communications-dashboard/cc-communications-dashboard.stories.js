@@ -1,6 +1,7 @@
 import { getAssetUrl } from '../../lib/assets-url.js';
 import { ZONE } from '../../stories/fixtures/zones.js';
 import { makeStory } from '../../stories/lib/make-story.js';
+import { changeQuotas, createUsage } from '../cc-communications-usage/communications-usage.fixtures.js';
 import '../cc-notice/cc-notice.js';
 import './cc-communications-dashboard.js';
 
@@ -14,6 +15,7 @@ const conf = { component: 'cc-communications-dashboard' };
 
 /**
  * @import { CcCommunicationsDashboard } from './cc-communications-dashboard.js'
+ * @import { CommunicationsCampaign } from '../cc-communications-campaigns/cc-communications-campaigns.types.js'
  * @import { CommunicationsChannel, CommunicationsCredentials, CommunicationsHeader, CommunicationsInfo } from './cc-communications-dashboard.types.js'
  */
 
@@ -51,6 +53,28 @@ const channels = [
   { code: 'notice', available: true, usedByProduct: false },
 ];
 
+/** @type {Array<CommunicationsCampaign>} */
+const campaigns = [
+  {
+    id: 'campaign_00000000-0000-4000-8000-000000000002',
+    templateKey: 'monthly-newsletter',
+    category: 'announcement',
+    channels: ['email', 'notice'],
+    state: 'sending',
+    createdAt: '2026-12-28T08:30:00Z',
+    messages: { pending: 420, sent: 1580, failed: 0 },
+  },
+  {
+    id: 'campaign_00000000-0000-4000-8000-000000000001',
+    templateKey: 'maintenance-announcement',
+    category: 'service',
+    channels: ['email', 'webhook', 'console_notification'],
+    state: 'closed',
+    createdAt: '2026-12-20T14:00:00Z',
+    messages: { pending: 0, sent: 120, failed: 2 },
+  },
+];
+
 const admin = {
   id: 'addon_XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX',
   name: header.name,
@@ -63,6 +87,8 @@ const loadedItem = {
   infoState: { type: 'loaded', ...info },
   credentialsState: { type: 'loaded', ...credentials },
   channelsState: { type: 'loaded', channels },
+  usageState: { type: 'loaded', period: 'day', usage: createUsage('day') },
+  campaignsState: { type: 'loaded', campaigns, hasMore: false },
   adminState: { type: 'loaded', ...admin },
 };
 
@@ -121,7 +147,55 @@ export const dataLoadedWithoutToken = makeStory(conf, {
   items: [{ ...loadedItem, credentialsState: { type: 'loaded', ...credentials, token: null } }],
 });
 
+export const dataLoadedWithQuotaNearLimit = makeStory(conf, {
+  items: [
+    {
+      ...loadedItem,
+      usageState: {
+        type: 'loaded',
+        period: 'day',
+        usage: createUsage('day', { quotas: changeQuotas({ emailsPerHour: [1700, 2000] }) }),
+      },
+    },
+  ],
+});
+
+export const dataLoadedWithQuotaOverLimit = makeStory(conf, {
+  items: [
+    {
+      ...loadedItem,
+      usageState: {
+        type: 'loaded',
+        period: 'day',
+        usage: createUsage('day', { quotas: changeQuotas({ emailsPerDay: [25000, 20000], chatsPerDay: [3, 0] }) }),
+      },
+    },
+  ],
+});
+
+export const dataLoadedWithoutUsage = makeStory(conf, {
+  items: [
+    { ...loadedItem, usageState: { type: 'loaded', period: 'week', usage: createUsage('week', { empty: true }) } },
+  ],
+});
+
+export const dataLoadedWithMoreCampaigns = makeStory(conf, {
+  items: [{ ...loadedItem, campaignsState: { type: 'loaded', campaigns, hasMore: true } }],
+});
+
+export const emptyWithoutCampaigns = makeStory(conf, {
+  items: [{ ...loadedItem, campaignsState: { type: 'loaded', campaigns: [], hasMore: false } }],
+});
+
 export const skeleton = makeStory(conf, { items: [{}] });
+
+export const updatingUsagePeriod = makeStory(conf, {
+  items: [{ ...loadedItem, usageState: { type: 'reloading', period: 'month', usage: createUsage('day') } }],
+});
+
+export const waitingWithMoreCampaigns = makeStory(conf, {
+  items: [{ ...loadedItem, campaignsState: { type: 'loading-more', campaigns, hasMore: true } }],
+});
 
 export const updatingName = makeStory(conf, {
   items: [{ ...loadedItem, adminState: { type: 'updating-name', ...admin } }],
@@ -142,6 +216,8 @@ export const error = makeStory(conf, {
       infoState: { type: 'error' },
       credentialsState: { type: 'error' },
       channelsState: { type: 'error' },
+      usageState: { type: 'error', period: 'day' },
+      campaignsState: { type: 'error' },
       adminState: { type: 'error' },
     },
   ],
@@ -161,6 +237,18 @@ export const errorWithCredentials = makeStory(conf, {
 
 export const errorWithChannels = makeStory(conf, {
   items: [{ ...loadedItem, channelsState: { type: 'error' } }],
+});
+
+export const errorWithUsage = makeStory(conf, {
+  items: [{ ...loadedItem, usageState: { type: 'error', period: 'day' } }],
+});
+
+export const errorWithCampaigns = makeStory(conf, {
+  items: [{ ...loadedItem, campaignsState: { type: 'error' } }],
+});
+
+export const errorWithMoreCampaigns = makeStory(conf, {
+  items: [{ ...loadedItem, campaignsState: { type: 'load-more-error', campaigns, hasMore: true } }],
 });
 
 export const errorWithAdmin = makeStory(conf, {

@@ -40,6 +40,8 @@ import {
   CcCellarObjectShowEvent,
   CcCellarObjectUploadEvent,
 } from '../components/cc-cellar-object-list/cc-cellar-object-list.events.js';
+import { CcCommunicationsCampaignsLoadMoreEvent } from '../components/cc-communications-campaigns/cc-communications-campaigns.events.js';
+import { CcCommunicationsUsagePeriodChangeEvent } from '../components/cc-communications-usage/cc-communications-usage.events.js';
 import {
   CcDomainAddEvent,
   CcDomainDeleteEvent,
@@ -269,6 +271,8 @@ declare global {
     'cc-click': CcClickEvent;
     'cc-close': CcCloseEvent;
     'cc-close-request': CcCloseRequestEvent;
+    'cc-communications-campaigns-load-more': CcCommunicationsCampaignsLoadMoreEvent;
+    'cc-communications-usage-period-change': CcCommunicationsUsagePeriodChangeEvent;
     'cc-confirm': CcConfirmEvent;
     'cc-deployment-cancel': CcDeploymentCancelEvent;
     'cc-domain-add': CcDomainAddEvent;
