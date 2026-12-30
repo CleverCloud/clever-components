@@ -5,6 +5,20 @@ title: 'Changelog'
 
 # Changelog
 
+## [29.1.0](https://github.com/CleverCloud/clever-components/compare/29.0.0...29.1.0) (2026-12-30)
+
+
+### 🚀 Features
+
+* **cc-communications-dashboard:** init component ([0140151](https://github.com/CleverCloud/clever-components/commit/014015185a6aafd7484d34471ea5529130a0e585))
+* **cc-communications-dashboard:** say what each channel is ([b9446f4](https://github.com/CleverCloud/clever-components/commit/b9446f445b215eaf1d5d98502423592bd4f78303))
+* **cc-communications-dashboard:** show quotas, usage and campaigns ([038aefb](https://github.com/CleverCloud/clever-components/commit/038aefba97db9f9c6ffb1cec3c15e9551da0b8a7))
+
+
+### 🐛 Bug Fixes
+
+* **cc-communications-dashboard:** name states and categories, retry the usage ([71f34d9](https://github.com/CleverCloud/clever-components/commit/71f34d9e3faf16063d5c5f46970ef517741a4975))
+
 ## [29.0.0](https://github.com/CleverCloud/clever-components/compare/28.1.0...29.0.0) (2026-12-23)
 
 
