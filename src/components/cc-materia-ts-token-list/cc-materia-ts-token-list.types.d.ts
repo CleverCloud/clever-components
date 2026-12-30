@@ -14,10 +14,12 @@ export interface MateriaTsTokenListStateError {
 
 export interface MateriaTsTokenListStateLoaded extends MateriaTsManagedToken {
   type: 'loaded';
+  additionalTokens: Array<MateriaTsAdditionalTokenState>;
 }
 
 export interface MateriaTsTokenListStateUpdatingRenewalPeriod extends MateriaTsManagedToken {
   type: 'updating-renewal-period';
+  additionalTokens: Array<MateriaTsAdditionalTokenState>;
 }
 
 export interface MateriaTsManagedToken {
@@ -33,4 +35,46 @@ export interface MateriaTsManagedToken {
   minRenewalPeriod: number;
   /** Longest renewal period users can set, in days. */
   maxRenewalPeriod: number;
+}
+
+export type MateriaTsAdditionalTokenState =
+  | MateriaTsAdditionalTokenStateIdle
+  | MateriaTsAdditionalTokenStateRevoking
+  | MateriaTsAdditionalTokenStateUpdatingTags;
+
+export interface MateriaTsAdditionalTokenStateIdle extends MateriaTsAdditionalToken {
+  type: 'idle';
+}
+
+export interface MateriaTsAdditionalTokenStateRevoking extends MateriaTsAdditionalToken {
+  type: 'revoking';
+}
+
+export interface MateriaTsAdditionalTokenStateUpdatingTags extends MateriaTsAdditionalToken {
+  type: 'updating-tags';
+}
+
+export interface MateriaTsTokenTagsUpdate {
+  tokenId: string;
+  /** The new tags, replacing the previous ones. */
+  tags: Array<string>;
+}
+
+export interface MateriaTsAdditionalToken {
+  id: string;
+  /** Whether the token reads series or writes them. */
+  kind: 'READ' | 'WRITE';
+  name: string;
+  description?: string;
+  tags: Array<string>;
+  /** Warp 10 labels: a read token only reads the series carrying all of them, a write token sets them. */
+  labels: Record<string, string>;
+  /** Whether the token can be used. A token both revoked and expired is `EXPIRED`. */
+  status: 'ACTIVE' | 'EXPIRED' | 'REVOKED';
+  /** ISO date of the creation. */
+  creationDate: string;
+  /** ISO date of the expiration. */
+  expirationDate: string;
+  /** The token itself, to send to Warp 10. */
+  token: string;
 }
